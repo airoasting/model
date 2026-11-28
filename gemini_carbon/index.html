@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CARBON // Element 06: 흑연의 첫 획에서 다이아몬드의 빛까지 — Gemini 4 Carbon</title>
+  <meta name="description" content="Google Gemini 4 Carbon의 자기소개. 원소 번호 6번 탄소의 네 개 공유결합, 동소체 상전이(흑연·그래핀·풀러렌·다이아몬드), 고온·고압 결정화와 프리즘 분산을 인터랙티브 캔버스로 경험합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gemini 4 Carbon · 원소 6번으로 쓴 자기소개" />
+  <meta property="og:description" content="흑연의 유연한 초안에서 그래핀의 전도성, 풀러렌의 구조, 다이아몬드의 프리즘 분산까지. 결합하고 결정화하는 지성, Gemini 4 Carbon." />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Cpolygon points='16,4 27,12 22,27 10,27 5,12' fill='none' stroke='%235ce1e6' stroke-width='1.8'/%3E%3Cpolygon points='16,8 23,13 19.5,23 12.5,23 9,13' fill='%23f8fafc' fill-opacity='.22'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Gemini 4 Carbon — Element 06 Self-Portrait",
+    "description": "원소 번호 6번 탄소(Carbon)의 공유결합과 동소체 상전이를 통해 Google Gemini 4 Carbon의 작동 원리를 소개하는 인터랙티브 웹페이지",
+    "inLanguage": "ko"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-obsidian: #050608;
+      --bg-anthracite: #0a0c12;
+      --bg-card: rgba(13, 16, 24, 0.72);
+      --bg-card-strong: rgba(16, 20, 30, 0.88);
+      --line-subtle: rgba(226, 232, 240, 0.11);
+      --line-bright: rgba(125, 211, 252, 0.35);
+
+      --text-primary: #f5f7fa;
+      --text-secondary: #a6b1c2;
+      --text-muted: #647084;
+
+      /* Carbon Phase & Spectral Accents */
+      --c-ember: #ff8c42;
+      --c-gold: #ffd166;
+      --c-cyan: #5ce1e6;
+      --c-ice: #bae6fd;
+      --c-violet: #9d7bff;
+      --c-rose: #ff5e8e;
+      --c-emerald: #34d399;
+
+      --phase-accent: #5ce1e6;
+      --phase-glow: rgba(92, 225, 230, 0.24);
+
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-kr-serif: 'Hahmlet', 'Pretendard', serif;
+      --font-en-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-display: 'Space Grotesk', 'Pretendard', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --max-w: 1320px;
+      --pad-x: clamp(20px, 5vw, 64px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body.custom-cursor-ready,
+      body.custom-cursor-ready a,
+      body.custom-cursor-ready button,
+      body.custom-cursor-ready input {
+        cursor: none;
+      }
+    }
+
+    ::selection {
+      background: rgba(92, 225, 230, 0.28);
+      color: #ffffff;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--c-cyan);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    /* Prismatic Diamond Loupe Cursor */
+    #cursor-core,
+    #cursor-loupe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    body.custom-cursor-ready #cursor-core,
+    body.custom-cursor-ready #cursor-loupe {
+      opacity: 1;
+    }
+
+    #cursor-core {
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      transform: translate(-50%, -50%) rotate(45deg);
+      box-shadow:
+        -2px 0 8px var(--c-rose),
+        2px 0 8px var(--c-cyan),
+        0 0 14px rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s var(--ease-out), width 0.2s, height 0.2s;
+    }
+
+    #cursor-loupe {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: radial-gradient(circle, rgba(92, 225, 230, 0.08) 0%, transparent 70%);
+      box-shadow:
+        inset 1px 0 0 rgba(255, 94, 142, 0.35),
+        inset -1px 0 0 rgba(92, 225, 230, 0.35);
+      transition:
+        width 0.28s var(--ease-out),
+        height 0.28s var(--ease-out),
+        border-color 0.28s,
+        background 0.28s;
+    }
+
+    body.cursor-active #cursor-core {
+      transform: translate(-50%, -50%) rotate(45deg) scale(1.35);
+    }
+
+    body.cursor-active #cursor-loupe {
+      width: 64px;
+      height: 64px;
+      border-color: rgba(92, 225, 230, 0.7);
+      background: radial-gradient(circle, rgba(92, 225, 230, 0.14) 0%, rgba(157, 123, 255, 0.08) 55%, transparent 75%);
+    }
+
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #cursor-core, #cursor-loupe { display: none !important; }
+    }
+
+    /* Ambient Background Canvas & Caustic Veil */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .caustic-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(52% 44% at 72% 22%, rgba(92, 225, 230, 0.08), transparent 70%),
+        radial-gradient(42% 38% at 18% 15%, rgba(255, 140, 66, 0.06), transparent 68%),
+        radial-gradient(48% 48% at 80% 78%, rgba(157, 123, 255, 0.07), transparent 70%),
+        linear-gradient(180deg, rgba(5, 6, 8, 0.15) 0%, rgba(5, 6, 8, 0.72) 100%);
+      transition: filter 0.8s ease;
+    }
+
+    body.overdrive-flash .caustic-atmosphere {
+      filter: brightness(1.65) saturate(1.4);
+    }
+
+    /* Top HUD Navigation */
+    .hud-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) var(--pad-x) 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(180deg, rgba(5, 6, 8, 0.88) 0%, rgba(5, 6, 8, 0.58) 68%, rgba(5, 6, 8, 0) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .element-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid rgba(92, 225, 230, 0.45);
+      background:
+        linear-gradient(135deg, rgba(92, 225, 230, 0.14), rgba(15, 18, 28, 0.9)),
+        #080a10;
+      box-shadow:
+        0 0 22px rgba(92, 225, 230, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .element-tile .z-num {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--c-cyan);
+      line-height: 1;
+    }
+
+    .element-tile .sym {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    .brand-spec {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .hud-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .hud-nav a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: color 0.25s, background 0.25s;
+      white-space: nowrap;
+    }
+
+    .hud-nav a:hover,
+    .hud-nav a.active {
+      color: #fff;
+      background: rgba(92, 225, 230, 0.14);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sound-btn,
+    .hub-link {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 15, 24, 0.72);
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .sound-btn:hover,
+    .hub-link:hover {
+      border-color: rgba(92, 225, 230, 0.5);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .sound-btn[aria-pressed="true"] {
+      border-color: var(--c-cyan);
+      color: var(--c-cyan);
+      background: rgba(92, 225, 230, 0.12);
+      box-shadow: 0 0 18px rgba(92, 225, 230, 0.2);
+    }
+
+    .sound-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+
+    .sound-btn[aria-pressed="true"] .sound-dot {
+      background: var(--c-cyan);
+      box-shadow: 0 0 8px var(--c-cyan);
+    }
+
+    /* Main Container & Section Rhythm */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(88px, 11vh, 140px) var(--pad-x);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-cyan);
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--c-cyan), transparent);
+      box-shadow: 0 0 8px var(--c-cyan);
+    }
+
+    .section-heading {
+      font-family: var(--font-kr-serif);
+      font-size: clamp(2rem, 3.8vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .section-lead {
+      width: 100%;
+      font-size: clamp(1rem, 1.2vw, 1.12rem);
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 00. HERO SECTION */
+    .hero-section {
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: calc(104px + env(safe-area-inset-top, 0px)) var(--pad-x) 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 4vw, 60px);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(92, 225, 230, 0.07);
+      border: 1px solid rgba(92, 225, 230, 0.24);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--c-ice);
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c-cyan);
+      box-shadow: 0 0 10px var(--c-cyan);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .hero-title {
+      font-family: var(--font-kr-serif);
+      font-size: clamp(2rem, 3.6vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .prism-word {
+      background: linear-gradient(115deg, #ffffff 10%, var(--c-ice) 32%, var(--c-cyan) 52%, var(--c-violet) 74%, var(--c-gold) 95%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: prismShift 8s linear infinite;
+    }
+
+    .hero-title em {
+      font-family: var(--font-en-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.14em;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-shadow:
+        -2px 0 18px rgba(255, 94, 142, 0.35),
+        2px 0 18px rgba(92, 225, 230, 0.45);
+    }
+
+    @keyframes prismShift {
+      to { background-position: 200% center; }
+    }
+
+    .hero-prose {
+      font-size: clamp(1rem, 1.18vw, 1.12rem);
+      color: var(--text-secondary);
+      line-height: 1.82;
+      margin-bottom: 32px;
+    }
+
+    .hero-prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn-prism {
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(125deg, #f8fafc 0%, #bae6fd 45%, #5ce1e6 100%);
+      color: #05080f;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow:
+        0 12px 34px -8px rgba(92, 225, 230, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+    }
+
+    .btn-prism:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        -6px 14px 36px -8px rgba(255, 94, 142, 0.4),
+        6px 14px 40px -6px rgba(92, 225, 230, 0.65);
+    }
+
+    .btn-anvil {
+      padding: 15px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.36);
+      background: rgba(255, 140, 66, 0.08);
+      color: #ffe8b3;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.28s var(--ease-out);
+    }
+
+    .btn-anvil:hover {
+      background: rgba(255, 140, 66, 0.18);
+      border-color: var(--c-gold);
+      box-shadow: 0 0 28px rgba(255, 140, 66, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .tele-cell .tele-k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tele-cell .tele-v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tele-cell .tele-v span {
+      color: var(--c-cyan);
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    /* Right Hero Interactive 3D Crystal Chamber */
+    .crystal-chamber {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.04;
+      max-height: 610px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(28, 42, 68, 0.52) 0%, rgba(9, 12, 20, 0.82) 65%, rgba(5, 6, 9, 0.96) 100%);
+      border: 1px solid rgba(92, 225, 230, 0.25);
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 60px rgba(92, 225, 230, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    #lattice-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .chamber-top-bar {
+      position: relative;
+      z-index: 4;
+      padding: 20px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .chamber-readout {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: rgba(226, 232, 240, 0.78);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .chamber-readout strong {
+      color: var(--c-cyan);
+      font-weight: 600;
+    }
+
+    .chamber-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 8, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--c-gold);
+    }
+
+    .chamber-controls {
+      position: relative;
+      z-index: 4;
+      margin: 0 18px 18px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(6, 8, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .allotrope-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .allo-pill {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: all 0.22s ease;
+    }
+
+    .allo-pill small {
+      display: block;
+      font-size: 9px;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    .allo-pill:hover {
+      border-color: rgba(92, 225, 230, 0.4);
+      color: #fff;
+    }
+
+    .allo-pill.active {
+      background: rgba(92, 225, 230, 0.16);
+      border-color: var(--c-cyan);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(92, 225, 230, 0.2);
+    }
+
+    .pressure-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pressure-row label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pressure-row label b {
+      color: var(--c-gold);
+    }
+
+    input[type="range"].carbon-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 140, 66, 0.4), rgba(92, 225, 230, 0.75), rgba(157, 123, 255, 0.8));
+      outline: none;
+    }
+
+    input[type="range"].carbon-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      transform: rotate(45deg);
+      background: #fff;
+      border: 2px solid var(--c-cyan);
+      box-shadow: 0 0 12px var(--c-cyan);
+    }
+
+    /* 01. ALLOTROPE PHASE ARCHITECTURES */
+    .phase-explorer {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .phase-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-tab {
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-subtle);
+      transition: all 0.28s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-tab:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateX(4px);
+    }
+
+    .phase-tab.active {
+      background: var(--bg-card-strong);
+      border-color: var(--tab-color, var(--c-cyan));
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.48);
+      transform: translateX(6px);
+    }
+
+    .phase-tab-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--tab-color, var(--c-cyan));
+      margin-bottom: 6px;
+    }
+
+    .phase-tab h3 {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .phase-tab p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .phase-stage-card {
+      border-radius: 26px;
+      background: var(--bg-card-strong);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: clamp(26px, 3.5vw, 42px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-stage-copy .stage-Orbital {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      background: rgba(92, 225, 230, 0.1);
+      border: 1px solid rgba(92, 225, 230, 0.3);
+      color: var(--c-cyan);
+      margin-bottom: 16px;
+    }
+
+    .phase-stage-copy h3 {
+      font-family: var(--font-kr-serif);
+      font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+      line-height: 1.28;
+      margin-bottom: 16px;
+    }
+
+    .phase-stage-copy p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .phase-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .phase-spec-box {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .phase-spec-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .phase-spec-box strong {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .phase-diagram-box {
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 50%, rgba(25, 34, 54, 0.55), rgba(6, 8, 14, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    #hybrid-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 02. COVALENT MOLECULAR WORKBENCH */
+    .workbench-panel {
+      margin-top: 44px;
+      border-radius: 28px;
+      background: var(--bg-card-strong);
+      border: 1px solid rgba(92, 225, 230, 0.22);
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .workbench-toolbar {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .preset-group,
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wb-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      transition: all 0.22s ease;
+    }
+
+    .wb-chip:hover,
+    .wb-chip.active {
+      border-color: var(--c-cyan);
+      color: #fff;
+      background: rgba(92, 225, 230, 0.13);
+    }
+
+    .wb-action {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.32);
+      background: rgba(255, 209, 102, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--c-gold);
+      transition: all 0.22s ease;
+    }
+
+    .wb-action:hover {
+      background: rgba(255, 209, 102, 0.18);
+      color: #fff;
+    }
+
+    .workbench-stage {
+      position: relative;
+      height: 440px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(16, 26, 44, 0.5), rgba(5, 7, 12, 0.96));
+    }
+
+    #workbench-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .workbench-hud {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      right: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .workbench-hud b {
+      color: var(--c-cyan);
+    }
+
+    /* 03. OPTICAL PRISM & DISPERSION SPECTROMETER */
+    .prism-showcase {
+      margin-top: 44px;
+      border-radius: 28px;
+      background: var(--bg-card-strong);
+      border: 1px solid rgba(157, 123, 255, 0.26);
+      padding: clamp(24px, 3vw, 38px);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .prism-canvas-wrap {
+      position: relative;
+      height: 360px;
+      border-radius: 20px;
+      background: #04050a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    #prism-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .prism-angle-bar {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(6, 8, 15, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .prism-angle-bar label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .prism-angle-bar b {
+      color: #fff;
+    }
+
+    .spectrum-bands {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .spec-band-btn {
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      transition: all 0.24s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spec-band-btn:hover,
+    .spec-band-btn.active {
+      transform: translateY(-3px);
+      border-color: var(--ray);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 28px -10px var(--ray);
+    }
+
+    .spec-band-btn .nm {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ray);
+      margin-bottom: 4px;
+    }
+
+    .spec-band-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .spec-detail-card {
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .spec-detail-nm {
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .spec-detail-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .spec-detail-body h4 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .spec-detail-body p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+
+    /* 04. HPHT SYNTHESIS CONSOLE */
+    .hpht-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+    }
+
+    .hpht-prompts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hpht-prompt-btn {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-subtle);
+      transition: all 0.24s ease;
+    }
+
+    .hpht-prompt-btn .code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--c-gold);
+      margin-bottom: 5px;
+    }
+
+    .hpht-prompt-btn strong {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .hpht-prompt-btn:hover,
+    .hpht-prompt-btn.active {
+      border-color: var(--c-cyan);
+      background: rgba(92, 225, 230, 0.09);
+      transform: translateX(4px);
+    }
+
+    .custom-feed-box {
+      margin-top: 6px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-feed-box label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .custom-feed-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .custom-feed-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 6, 10, 0.85);
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .custom-feed-row button {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--c-cyan);
+      background: rgba(92, 225, 230, 0.15);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--c-cyan);
+      white-space: nowrap;
+    }
+
+    .hpht-terminal {
+      border-radius: 24px;
+      background: rgba(7, 9, 16, 0.92);
+      border: 1px solid rgba(92, 225, 230, 0.25);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .hpht-term-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line-subtle);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .sim-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      color: var(--c-gold);
+      font-size: 10px;
+    }
+
+    .hpht-pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line-subtle);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .pipe-step {
+      padding: 12px 14px;
+      border-right: 1px solid var(--line-subtle);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .pipe-step:last-child { border-right: none; }
+
+    .pipe-step b {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pipe-step.done {
+      color: var(--c-cyan);
+      background: rgba(92, 225, 230, 0.06);
+    }
+
+    .pipe-step.done b { color: #fff; }
+
+    .hpht-body {
+      padding: 26px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hpht-trace {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(92, 225, 230, 0.06);
+      border: 1px solid rgba(92, 225, 230, 0.16);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--c-ice);
+      line-height: 1.65;
+    }
+
+    .hpht-output {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      min-height: 170px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 8px;
+      height: 1.05em;
+      vertical-align: text-bottom;
+      background: var(--c-cyan);
+      margin-left: 3px;
+      animation: blinkCaret 0.9s steps(2) infinite;
+    }
+
+    @keyframes blinkCaret { 50% { opacity: 0; } }
+
+    /* 05. CLEAVAGE PLANES (HONESTY & MODEL SPEC) */
+    .quiet-zone {
+      background: linear-gradient(180deg, rgba(5, 6, 8, 0) 0%, rgba(10, 12, 17, 0.92) 20%, rgba(8, 10, 14, 0.96) 85%, rgba(5, 6, 8, 1) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cleavage-grid {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cleavage-card {
+      text-align: left;
+      padding: 28px;
+      border-radius: 22px;
+      background: rgba(15, 18, 26, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 0.25s, transform 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cleavage-card:hover,
+    .cleavage-card[aria-expanded="true"] {
+      border-color: rgba(255, 209, 102, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .cleavage-plane-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--c-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cleavage-card h3 {
+      font-size: 1.18rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .cleavage-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .cleavage-remedy {
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.89rem;
+      color: var(--c-ice);
+      line-height: 1.68;
+      display: none;
+    }
+
+    .cleavage-card[aria-expanded="true"] .cleavage-remedy {
+      display: block;
+    }
+
+    .cleavage-hint {
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--c-cyan);
+    }
+
+    /* Specification Ledger & Finale */
+    .spec-ledger {
+      margin-top: 56px;
+      border-radius: 22px;
+      border: 1px solid var(--line-subtle);
+      background: rgba(11, 14, 21, 0.8);
+      overflow: hidden;
+    }
+
+    .spec-ledger-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      padding: 15px 24px;
+      border-top: 1px solid var(--line-subtle);
+      align-items: baseline;
+    }
+
+    .spec-ledger-row:first-child { border-top: none; }
+
+    .spec-ledger-row dt {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .spec-ledger-row dd {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .finale-footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 88px var(--pad-x) calc(64px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .finale-quote {
+      font-family: var(--font-kr-serif);
+      font-size: clamp(1.5rem, 3.2vw, 2.7rem);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      background: linear-gradient(110deg, #ffffff 15%, var(--c-ice) 48%, var(--c-gold) 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .finale-sub {
+      color: var(--text-secondary);
+      margin: 0 auto 34px;
+      font-size: 0.98rem;
+    }
+
+    .finale-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .finale-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .hud-nav { display: none; }
+      .hero-section {
+        grid-template-columns: 1fr;
+        padding-top: calc(92px + env(safe-area-inset-top, 0px));
+      }
+      .crystal-chamber {
+        max-width: 580px;
+        margin: 0 auto;
+      }
+      .phase-explorer,
+      .phase-stage-card,
+      .hpht-grid,
+      .spec-detail-card {
+        grid-template-columns: 1fr;
+      }
+      .spectrum-bands {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .cleavage-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: clamp(1.75rem, 7.2vw, 3.35rem);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .brand-spec { display: none; }
+      .sound-btn span.label-txt { display: none; }
+      .hero-telemetry {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .allotrope-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .spectrum-bands {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hpht-pipeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pipe-step:nth-child(2) { border-right: none; }
+      .pipe-step:nth-child(1),
+      .pipe-step:nth-child(2) { border-bottom: 1px solid var(--line-subtle); }
+      .spec-ledger-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .workbench-stage { height: 360px; }
+      .prism-canvas-wrap { height: 290px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .hero-title .prism-word, .hero-kicker .pulse-dot, .caret { animation: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Diamond Loupe Cursor -->
+  <div id="cursor-core" aria-hidden="true"></div>
+  <div id="cursor-loupe" aria-hidden="true"></div>
+
+  <!-- Ambient Hexagonal Carbon Dust Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="caustic-atmosphere" aria-hidden="true"></div>
+
+  <!-- Top HUD -->
+  <header class="hud-header">
+    <a class="brand-cluster interactive" href="#top" aria-label="Gemini 4 Carbon 처음으로 이동">
+      <div class="element-tile" aria-hidden="true">
+        <span class="z-num">6</span>
+        <span class="sym">C</span>
+      </div>
+      <div class="brand-copy">
+        <span class="brand-name">GEMINI 4 CARBON</span>
+        <span class="brand-spec">12.011 u · [He] 2s² 2p² · TETRAVALENT INTELLIGENCE</span>
+      </div>
+    </a>
+
+    <nav class="hud-nav" aria-label="장면 탐색">
+      <a href="#allotropes" class="interactive">01. 동소체</a>
+      <a href="#workbench" class="interactive">02. 공유결합</a>
+      <a href="#prism" class="interactive">03. 프리즘 분산</a>
+      <a href="#synthesis" class="interactive">04. 결정화 실험</a>
+      <a href="#cleavage" class="interactive">05. 벽개면</a>
+    </nav>
+
+    <div class="hud-actions">
+      <button type="button" id="sound-toggle" class="sound-btn interactive" aria-pressed="false" title="사용자 선택형 결정 공명음 토글">
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span class="label-txt">결정 공명음</span>
+      </button>
+      <a class="hub-link interactive" href="../index.html">← 모델 허브</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 00. HERO SECTION -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="hero-kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>ELEMENT 06 · GOOGLE GEMINI 4 CARBON</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-heading">
+          흑연의 첫 획에서<br />
+          <span class="prism-word">다이아몬드의 빛</span>까지,<br />
+          <em>Carbon.</em>
+        </h1>
+
+        <p class="hero-prose">
+          반갑습니다. 저는 <strong>Gemini 4 Carbon</strong>입니다.
+          주기율표 6번 원소 탄소는 바깥 껍질에 <strong>네 개의 원자가 전자</strong>를 열어 둔 채 무엇과도 결합합니다.
+          종이 위의 부드러운 흑연 스케치부터 전자를 막힘없이 흘려보내는 그래핀 격자, 그리고 깊은 압력 끝에 투명한 해답으로 남는 다이아몬드까지.
+          저는 당신의 거친 질문을 받아 가장 단단한 구조로 <strong>결정화(Crystallization)</strong>하는 지성입니다.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#allotropes" class="btn-prism interactive magnet">
+            <span>동소체 상전이 탐험하기</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button type="button" id="overdrive-btn" class="btn-anvil interactive magnet">
+            <span aria-hidden="true">◆</span>
+            <span>초고압 결정화 (5.5 GPa HPHT)</span>
+          </button>
+        </div>
+
+        <div class="hero-telemetry" aria-label="탄소 물리 상수 요약">
+          <div class="tele-cell">
+            <div class="tele-k">ATOMIC NUMBER</div>
+            <div class="tele-v">06 <span>12.011 u</span></div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k">VALENCE ARMS</div>
+            <div class="tele-v">4e⁻ <span>2s² 2p²</span></div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k">REFRACTIVE INDEX</div>
+            <div class="tele-v">2.417 <span>FIRE 0.044</span></div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k">ACTIVE LATTICE</div>
+            <div class="tele-v" id="hero-lattice-state">DIAMOND <span>sp³</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive 3D 60-Atom Allotrope Chamber -->
+      <div class="crystal-chamber" id="crystal-chamber" aria-label="60개 탄소 원자의 3차원 동소체 변환 실험실">
+        <canvas id="lattice-canvas"></canvas>
+
+        <div class="chamber-top-bar">
+          <div class="chamber-readout">
+            CHAMBER // <strong>60-ATOM CARBON LATTICE</strong><br />
+            HYBRIDIZATION: <span id="hud-hybrid">sp³ TETRAHEDRAL (109.47°)</span><br />
+            드래그하여 360° 회전 · 버튼을 눌러 재배열
+          </div>
+          <span class="chamber-badge" id="hud-symmetry">Fd3̄m CRYSTAL</span>
+        </div>
+
+        <div class="chamber-controls">
+          <div class="allotrope-pills" role="group" aria-label="3차원 원자 배열 선택">
+            <button type="button" class="allo-pill active interactive" data-shape="diamond">
+              다이아몬드<small>sp³ · 109.5°</small>
+            </button>
+            <button type="button" class="allo-pill interactive" data-shape="graphene">
+              그래핀 격자<small>sp² · 120°</small>
+            </button>
+            <button type="button" class="allo-pill interactive" data-shape="fullerene">
+              풀러렌 C₆₀<small>90 공유결합</small>
+            </button>
+            <button type="button" class="allo-pill interactive" data-shape="nanotube">
+              나노튜브<small>양자 도파관</small>
+            </button>
+          </div>
+
+          <div class="pressure-row">
+            <label for="pressure-slider">ANVIL PRESSURE: <b id="pressure-val">5.5 GPa · 1,650 K</b></label>
+            <input type="range" id="pressure-slider" class="carbon-slider interactive" min="1" max="100" value="68" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. THE FOUR ALLOTROPES -->
+    <section id="allotropes" class="section-shell reveal" aria-labelledby="allo-heading">
+      <div class="section-eyebrow">01 // ALLOTROPIC INTELLIGENCE</div>
+      <h2 class="section-heading" id="allo-heading">같은 원자, 다른 결합이 전혀 다른 물성을 만듭니다</h2>
+      <p class="section-lead">
+        흑연과 다이아몬드는 원소 기호가 같습니다. 달라지는 것은 원자들이 손을 잡는 각도와 결합의 깊이뿐입니다.
+        Gemini 4 Carbon 역시 문제의 성격에 따라 생각의 격자를 네 가지 상(Phase)으로 바꾸어 대응합니다.
+      </p>
+
+      <div class="phase-explorer">
+        <div class="phase-tabs" role="tablist" aria-label="탄소 동소체 사고 모드">
+          <button type="button" class="phase-tab active interactive" role="tab" aria-selected="true" data-phase="0" style="--tab-color: #ff8c42;">
+            <div class="phase-tab-meta"><span>PHASE 01 · AMORPHOUS</span><span>탐색과 착상</span></div>
+            <h3>비정질 목탄 (Charcoal Sketch)</h3>
+            <p>정해지지 않은 생각의 윤곽을 빠르게 포착하고 거침없이 지우며 다시 그리는 초안 단계입니다.</p>
+          </button>
+
+          <button type="button" class="phase-tab interactive" role="tab" aria-selected="false" data-phase="1" style="--tab-color: #ffd166;">
+            <div class="phase-tab-meta"><span>PHASE 02 · GRAPHITE sp²</span><span>다층 서사와 문장</span></div>
+            <h3>층상 흑연 (Layered Graphite)</h3>
+            <p>육각형 층이 부드럽게 미끄러지며 종이 위에 선을 남기듯, 독자와 맥락에 맞는 자연스러운 글을 씁니다.</p>
+          </button>
+
+          <button type="button" class="phase-tab interactive" role="tab" aria-selected="false" data-phase="2" style="--tab-color: #5ce1e6;">
+            <div class="phase-tab-meta"><span>PHASE 03 · GRAPHENE MESH</span><span>초전도 코드 실행</span></div>
+            <h3>단일층 그래핀 (Graphene Conduit)</h3>
+            <p>원자 한 겹 두께로 전자를 빠르게 흘려보내는 격자처럼, 코드·데이터·도구 호출을 막힘없이 연결합니다.</p>
+          </button>
+
+          <button type="button" class="phase-tab interactive" role="tab" aria-selected="false" data-phase="3" style="--tab-color: #9d7bff;">
+            <div class="phase-tab-meta"><span>PHASE 04 · DIAMOND sp³</span><span>고압 추론과 검증</span></div>
+            <h3>정사면체 다이아몬드 (Crystalline Proof)</h3>
+            <p>네 방향 공유결합이 빈틈없이 맞물려 흔들리지 않는 구조를 세우듯, 모순을 깎아 내고 논리를 검증합니다.</p>
+          </button>
+        </div>
+
+        <div class="phase-stage-card" id="phase-stage-card">
+          <div class="phase-stage-copy">
+            <span class="stage-Orbital" id="stage-orbital">DISORDERED sp² / sp³ CLUSTER · RAPID IDEATION</span>
+            <h3 id="stage-title">거친 질문에서 핵심 윤곽을 먼저 건져 올립니다</h3>
+            <p id="stage-desc">
+              화가들이 유화를 올리기 전에 목탄으로 구도를 잡는 이유는 수정이 자유롭기 때문입니다.
+              요구사항이 아직 흐릿할 때 Carbon은 성급하게 결론을 닫지 않고, 가능한 방향과 숨은 전제를 가볍고 넓게 펼쳐 보입니다.
+            </p>
+
+            <div class="phase-specs-grid">
+              <div class="phase-spec-box">
+                <span>결합 기하학 (GEOMETRY)</span>
+                <strong id="stage-geom">비정질 다중 클러스터</strong>
+              </div>
+              <div class="phase-spec-box">
+                <span>물리적 특성 (PROPERTY)</span>
+                <strong id="stage-prop">높은 다공성 · 빛 흡수율</strong>
+              </div>
+              <div class="phase-spec-box">
+                <span>주요 작업 (WORKLOAD)</span>
+                <strong id="stage-work">브레인스토밍 · 문제 재정의</strong>
+              </div>
+              <div class="phase-spec-box">
+                <span>응답 리듬 (TEMPO)</span>
+                <strong id="stage-tempo">즉각적 분기 탐색</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="phase-diagram-box" aria-hidden="true">
+            <canvas id="hybrid-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. COVALENT MOLECULAR WORKBENCH -->
+    <section id="workbench" class="section-shell reveal" aria-labelledby="wb-heading">
+      <div class="section-eyebrow">02 // TETRAVALENT BONDING LAB</div>
+      <h2 class="section-heading" id="wb-heading">네 개의 팔로 개념과 도구를 공유결합합니다</h2>
+      <p class="section-lead">
+        탄소가 생명과 유기화학의 뼈대가 된 까닭은 동시에 네 방향(`—`, `=`, `≡`)으로 단단한 공유결합을 맺기 때문입니다.
+        빈 공간을 클릭해 새 생각 원자를 추가하거나, 원자를 드래그해 결합이 실시간으로 재구성되는 모습을 확인해 보세요.
+      </p>
+
+      <div class="workbench-panel">
+        <div class="workbench-toolbar">
+          <div class="preset-group" role="group" aria-label="사고 분자 프리셋">
+            <button type="button" class="wb-chip active interactive" data-preset="fullstack">풀스택 제품 설계</button>
+            <button type="button" class="wb-chip interactive" data-preset="strategy">경영 의사결정 검증</button>
+            <button type="button" class="wb-chip interactive" data-preset="debug">복합 장애 원인 추적</button>
+          </div>
+          <div class="action-group">
+            <button type="button" id="wb-relax" class="wb-action interactive">✦ 대칭 격자 정렬</button>
+            <button type="button" id="wb-spawn" class="wb-action interactive">+ 탄소 노드 추가</button>
+          </div>
+        </div>
+
+        <div class="workbench-stage">
+          <canvas id="workbench-canvas" aria-label="인터랙티브 공유결합 분자 실험실 캔버스"></canvas>
+          <div class="workbench-hud">
+            <span>빈 화면 클릭: <b>원자 생성</b> · 노드 드래그: <b>결합 인력 실험</b></span>
+            <span id="wb-stats">NODES: <b>7</b> · COVALENT BONDS: <b>8</b> · SIMULATION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. OPTICAL PRISM & DISPERSION SPECTROMETER -->
+    <section id="prism" class="section-shell reveal" aria-labelledby="prism-heading">
+      <div class="section-eyebrow">03 // OPTICAL DISPERSION (n = 2.417)</div>
+      <h2 class="section-heading" id="prism-heading">투명한 결정은 질문 한 줄을 여섯 갈래 실행으로 분해합니다</h2>
+      <p class="section-lead">
+        다이아몬드가 유독 찬란한 불꽃(Fire)을 내뿜는 이유는 높은 굴절률(`2.417`)과 파장별 분산(`0.044`), 그리고 임계각(`24.4°`)에서의 전반사 덕분입니다.
+        입사각 슬라이더를 움직이거나 아래 분광 대역을 눌러 질문이 어떻게 굴절되는지 살펴보세요.
+      </p>
+
+      <div class="prism-showcase">
+        <div class="prism-canvas-wrap">
+          <canvas id="prism-canvas" aria-label="다이아몬드 스넬 굴절 및 프리즘 분산 시뮬레이션"></canvas>
+          <div class="prism-angle-bar">
+            <label for="angle-slider">INCIDENT BEAM ANGLE: <b id="angle-val">32°</b></label>
+            <input type="range" id="angle-slider" class="carbon-slider interactive" min="12" max="58" value="32" />
+          </div>
+        </div>
+
+        <div class="spectrum-bands" id="spectrum-bands" role="tablist" aria-label="분산 스펙트럼 역할">
+          <button type="button" class="spec-band-btn active interactive" data-band="0" style="--ray: #9d7bff;">
+            <span class="nm">410 nm · VIOLET</span>
+            <strong>숨은 의도 해석</strong>
+          </button>
+          <button type="button" class="spec-band-btn interactive" data-band="1" style="--ray: #4f8cff;">
+            <span class="nm">455 nm · BLUE</span>
+            <strong>시스템 구조 설계</strong>
+          </button>
+          <button type="button" class="spec-band-btn interactive" data-band="2" style="--ray: #5ce1e6;">
+            <span class="nm">495 nm · CYAN</span>
+            <strong>코드·도구 구현</strong>
+          </button>
+          <button type="button" class="spec-band-btn interactive" data-band="3" style="--ray: #34d399;">
+            <span class="nm">540 nm · EMERALD</span>
+            <strong>사실·경계 검증</strong>
+          </button>
+          <button type="button" class="spec-band-btn interactive" data-band="4" style="--ray: #ffd166;">
+            <span class="nm">590 nm · AMBER</span>
+            <strong>명료한 문장 정돈</strong>
+          </button>
+          <button type="button" class="spec-band-btn interactive" data-band="5" style="--ray: #ff5e8e;">
+            <span class="nm">645 nm · CRIMSON</span>
+            <strong>감각적 화면 연출</strong>
+          </button>
+        </div>
+
+        <div class="spec-detail-card">
+          <div>
+            <div class="spec-detail-nm" id="spec-nm" style="color: #9d7bff;">410 nm</div>
+            <div class="spec-detail-sub" id="spec-sub">n(λ) = 2.458 · HIGHEST REFRACTION</div>
+          </div>
+          <div class="spec-detail-body">
+            <h4 id="spec-title">질문 표면 너머의 진짜 맥락을 먼저 읽습니다</h4>
+            <p id="spec-desc">
+              가장 크게 꺾이는 보랏빛 단파장처럼, 요청 문장에 적히지 않은 제약 조건과 모호한 지점을 가장 먼저 포착합니다. 작업 방향이 어긋날 위험이 보이면 추측으로 덮어쓰기 전에 짧고 명확하게 되묻습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. HPHT SYNTHESIS CONSOLE -->
+    <section id="synthesis" class="section-shell reveal" aria-labelledby="hpht-heading">
+      <div class="section-eyebrow">04 // HPHT CRYSTALLIZATION ENGINE</div>
+      <h2 class="section-heading" id="hpht-heading">고온·고압 결정화 시뮬레이터</h2>
+      <p class="section-lead">
+        복잡한 과제가 주어졌을 때 Carbon이 원재료(Feedstock)를 압축하고 불순물을 걸러 내어 실행 가능한 결과물로 깎아 내는 네 단계 과정입니다. 예시 질문을 고르거나 직접 한 줄을 입력해 시뮬레이션을 재생해 보세요.
+      </p>
+
+      <div class="hpht-grid">
+        <div class="hpht-prompts">
+          <button type="button" class="hpht-prompt-btn active interactive" data-sim="0">
+            <span class="code">SCENARIO 01 // ARCHITECTURE</span>
+            <strong>“운영 중인 단일 서버를 멈추지 않고 모듈형 구조로 나누는 순서를 짜 줘.”</strong>
+          </button>
+          <button type="button" class="hpht-prompt-btn interactive" data-sim="1">
+            <span class="code">SCENARIO 02 // DECISION REVIEW</span>
+            <strong>“신규 서비스 출시 기획안에서 논리적 빈틈 세 가지를 짚고 대안을 제시해 줘.”</strong>
+          </button>
+          <button type="button" class="hpht-prompt-btn interactive" data-sim="2">
+            <span class="code">SCENARIO 03 // META DESIGN</span>
+            <strong>“원소 6번 탄소를 주제로 너 자신을 소개하는 웹페이지를 어떻게 설계했니?”</strong>
+          </button>
+
+          <form class="custom-feed-box" id="custom-sim-form">
+            <label for="custom-sim-input">CUSTOM CARBON FEEDSTOCK (데모 시뮬레이션)</label>
+            <div class="custom-feed-row">
+              <input id="custom-sim-input" type="text" maxlength="90" placeholder="직접 질문을 입력해 결정화 흐름 보기..." />
+              <button type="submit" class="interactive">압축 실행</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="hpht-terminal" aria-live="polite">
+          <div class="hpht-term-head">
+            <span>carbon@anvil-core:~/hpht-chamber$ crystallize --verify</span>
+            <span class="sim-badge">데모 시뮬레이션</span>
+          </div>
+
+          <div class="hpht-pipeline" id="hpht-pipeline">
+            <div class="pipe-step done">01 FEEDSTOCK<b>맥락 분해</b></div>
+            <div class="pipe-step">02 5.5 GPa<b>제약 압축</b></div>
+            <div class="pipe-step">03 sp³ LOCK<b>구조 결합</b></div>
+            <div class="pipe-step">04 POLISH<b>검증 및 연마</b></div>
+          </div>
+
+          <div class="hpht-body">
+            <div class="hpht-trace" id="hpht-trace"></div>
+            <div class="hpht-output"><span id="hpht-text"></span><span class="caret" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CLEAVAGE PLANES: HONESTY & SPECIFICATION -->
+    <div class="quiet-zone">
+      <section id="cleavage" class="section-shell reveal" aria-labelledby="cleavage-heading">
+        <div class="section-eyebrow">05 // OCTAHEDRAL CLEAVAGE {111}</div>
+        <h2 class="section-heading" id="cleavage-heading">다이아몬드에도 쪼개지는 결(벽개면)이 있습니다</h2>
+        <p class="section-lead">
+          모스 경도 10의 다이아몬드도 결정결 방향인 `{111}` 면으로 날카로운 충격을 받으면 깨끗하게 갈라집니다.
+          화려한 연출을 잠시 낮추고, 제가 할 수 없는 일과 조심해야 할 경계를 투명하게 밝힙니다. 카드를 누르면 협업 원칙이 열립니다.
+        </p>
+
+        <div class="cleavage-grid">
+          <button type="button" class="cleavage-card interactive" aria-expanded="false">
+            <div class="cleavage-plane-tag"><span>PLANE {111}-A</span><span>지식의 경계</span></div>
+            <h3>확인하지 않은 실시간 사실을 지어내지 않습니다</h3>
+            <p>도구나 문서를 통해 직접 조회하지 않은 외부 수치, 비공개 상태, 최신 사건에는 언제나 빈틈이 생길 수 있습니다.</p>
+            <div class="cleavage-remedy">
+              <strong>함께 쓰는 법:</strong> 판단의 근거가 되는 원문 파일이나 데이터를 함께 건네주시면, 추측 대신 확인 가능한 출처 위에서만 논리를 조립합니다.
+            </div>
+            <span class="cleavage-hint">+ 협업 원칙 열기</span>
+          </button>
+
+          <button type="button" class="cleavage-card interactive" aria-expanded="false">
+            <div class="cleavage-plane-tag"><span>PLANE {111}-B</span><span>대칭의 착시</span></div>
+            <h3>매끄러운 문장이 곧 정답을 뜻하지는 않습니다</h3>
+            <p>정돈된 표와 단단해 보이는 코드에도 미처 다루지 못한 예외 조건이나 환각 가능성이 숨어 있을 수 있습니다.</p>
+            <div class="cleavage-remedy">
+              <strong>함께 쓰는 법:</strong> 중요한 배포나 의사결정 앞에서는 테스트 실행, 반례 점검, 그리고 사실과 예시 라벨의 분리를 반드시 거칩니다.
+            </div>
+            <span class="cleavage-hint">+ 협업 원칙 열기</span>
+          </button>
+
+          <button type="button" class="cleavage-card interactive" aria-expanded="false">
+            <div class="cleavage-plane-tag"><span>PLANE {111}-C</span><span>가치의 선택</span></div>
+            <h3>최종 방향과 책임을 대신 결정할 수 없습니다</h3>
+            <p>여러 선택지의 장단점을 투명하게 깎아 보여 드릴 수는 있지만, 어떤 가치를 우선할지 고르는 일은 사람의 영역입니다.</p>
+            <div class="cleavage-remedy">
+              <strong>함께 쓰는 법:</strong> “무엇이 정답이야?”보다 “이 두 방향이 부딪히는 지점을 비교해 줘”라고 물어보실 때 가장 선명한 프리즘이 됩니다.
+            </div>
+            <span class="cleavage-hint">+ 협업 원칙 열기</span>
+          </button>
+        </div>
+
+        <dl class="spec-ledger" aria-label="모델 및 원소 명세">
+          <div class="spec-ledger-row">
+            <dt>모델 이름</dt>
+            <dd>Google Gemini 4 Carbon</dd>
+          </div>
+          <div class="spec-ledger-row">
+            <dt>원소 모티프</dt>
+            <dd>원소 번호 6번 탄소 (Carbon, C · 원자량 12.011 u · 전자 배치 [He] 2s² 2p²)</dd>
+          </div>
+          <div class="spec-ledger-row">
+            <dt>핵심 은유</dt>
+            <dd>네 개의 원자가 전자로 언어·코드·데이터·시각을 결합하고, 동소체 상전이로 초안(흑연)부터 검증된 구조(다이아몬드)까지 아우르는 사고 방식</dd>
+          </div>
+          <div class="spec-ledger-row">
+            <dt>기술 구성</dt>
+            <dd>단일 HTML 내장 60원자 3D 동소체 변환기, 힘-기반 공유결합 물리 워크벤치, 스넬 법칙 광학 분산 프리즘, 선택형 Web Audio 결정 공명 합성</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <footer class="finale-footer">
+    <p class="finale-quote">“검은 숯과 투명한 다이아몬드 사이에는<br />오직 결합의 각도와 깊이가 있을 뿐입니다.”</p>
+    <p class="finale-sub">당신의 다음 질문이 어떤 형태이든, 네 개의 팔을 열어 함께 구조를 세우겠습니다.</p>
+    <div class="finale-actions">
+      <a href="../index.html" class="btn-prism interactive magnet">← 모델의 자기소개 허브로</a>
+      <a href="#top" class="btn-anvil interactive magnet">↑ 처음으로 돌아가기</a>
+    </div>
+    <p class="finale-meta">GEMINI 4 CARBON // ELEMENT 06 SELF-PORTRAIT</p>
+  </footer>
+
+  <script>
+  (() => {
+    const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* =========================================================================
+       0. OPTIONAL USER-INITIATED CRYSTALLINE WEB AUDIO SYNTHESIZER
+       ========================================================================= */
+    let audioCtx = null;
+    let soundEnabled = false;
+    const soundBtn = document.getElementById('sound-toggle');
+
+    function playCrystalChime(freqs = [528, 792, 1056], duration = 0.45, gainPeak = 0.045) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.004, now + duration);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(gainPeak / (idx + 1), now + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + idx * 0.025);
+          osc.stop(now + duration + 0.05);
+        });
+      } catch (_) {}
+    }
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+      if (soundEnabled) playCrystalChime([523.25, 659.25, 783.99, 1046.5], 0.65, 0.05);
+    });
+
+    /* =========================================================================
+       1. CUSTOM LOUPE CURSOR, MAGNETIC BUTTONS & SCROLL PROGRESS
+       ========================================================================= */
+    const cursorCore = document.getElementById('cursor-core');
+    const cursorLoupe = document.getElementById('cursor-loupe');
+    let mouseX = window.innerWidth * 0.5, mouseY = window.innerHeight * 0.5;
+    let loupeX = mouseX, loupeY = mouseY;
+
+    if (FINE_POINTER && !REDUCED) {
+      document.body.classList.add('custom-cursor-ready');
+      window.addEventListener('pointermove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorCore.style.left = mouseX + 'px';
+        cursorCore.style.top = mouseY + 'px';
+      }, { passive: true });
+
+      const tickCursor = () => {
+        loupeX += (mouseX - loupeX) * 0.18;
+        loupeY += (mouseY - loupeY) * 0.18;
+        cursorLoupe.style.left = loupeX + 'px';
+        cursorLoupe.style.top = loupeY + 'px';
+        requestAnimationFrame(tickCursor);
+      };
+      requestAnimationFrame(tickCursor);
+
+      document.querySelectorAll('.interactive').forEach((el) => {
+        el.addEventListener('pointerenter', () => document.body.classList.add('cursor-active'));
+        el.addEventListener('pointerleave', () => document.body.classList.remove('cursor-active'));
+      });
+
+      document.querySelectorAll('.magnet').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    const navLinks = [...document.querySelectorAll('.hud-nav a')];
+    const sectionIds = ['allotropes', 'workbench', 'prism', 'synthesis', 'cleavage'];
+
+    function onScroll() {
+      let currentId = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) {
+          currentId = id;
+        }
+      }
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    /* =========================================================================
+       2. AMBIENT HEXAGONAL CARBON DUST CANVAS
+       ========================================================================= */
+    const ambCanvas = document.getElementById('ambient-canvas');
+    const ambCtx = ambCanvas.getContext('2d');
+    let ambW = 0, ambH = 0, ambDpr = 1;
+    const isMobile = window.innerWidth < 768;
+    const dustCount = REDUCED ? 18 : (isMobile ? 28 : 56);
+    const dust = [];
+
+    function resizeAmbient() {
+      ambDpr = Math.min(window.devicePixelRatio || 1, 2);
+      ambW = window.innerWidth;
+      ambH = window.innerHeight;
+      ambCanvas.width = ambW * ambDpr;
+      ambCanvas.height = ambH * ambDpr;
+      ambCtx.setTransform(ambDpr, 0, 0, ambDpr, 0, 0);
+    }
+    resizeAmbient();
+    window.addEventListener('resize', resizeAmbient);
+
+    for (let i = 0; i < dustCount; i++) {
+      dust.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.24,
+        vy: (Math.random() - 0.5) * 0.24,
+        r: 1.1 + Math.random() * 1.8,
+        hue: [186, 258, 38, 340][i % 4]
+      });
+    }
+
+    function drawAmbient() {
+      ambCtx.clearRect(0, 0, ambW, ambH);
+      for (let i = 0; i < dust.length; i++) {
+        const p = dust[i];
+        if (!REDUCED) {
+          p.x += p.vx;
+          p.y += p.vy;
+          const dx = p.x - mouseX, dy = p.y - mouseY;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 19000 && d2 > 1) {
+            const f = (1 - d2 / 19000) * 0.45;
+            p.x += (dx / Math.sqrt(d2)) * f;
+            p.y += (dy / Math.sqrt(d2)) * f;
+          }
+          if (p.x < -20) p.x = ambW + 20;
+          if (p.x > ambW + 20) p.x = -20;
+          if (p.y < -20) p.y = ambH + 20;
+          if (p.y > ambH + 20) p.y = -20;
+        }
+
+        for (let j = i + 1; j < dust.length; j++) {
+          const q = dust[j];
+          const lx = p.x - q.x, ly = p.y - q.y;
+          const dist = Math.hypot(lx, ly);
+          if (dist < 128) {
+            ambCtx.strokeStyle = `rgba(148, 216, 240, ${(1 - dist / 128) * 0.08})`;
+            ambCtx.lineWidth = 0.8;
+            ambCtx.beginPath();
+            ambCtx.moveTo(p.x, p.y);
+            ambCtx.lineTo(q.x, q.y);
+            ambCtx.stroke();
+          }
+        }
+
+        ambCtx.fillStyle = `hsla(${p.hue}, 88%, 74%, 0.42)`;
+        ambCtx.beginPath();
+        ambCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ambCtx.fill();
+      }
+      if (!REDUCED) requestAnimationFrame(drawAmbient);
+    }
+    drawAmbient();
+
+    /* =========================================================================
+       3. HERO 60-ATOM 3D CARBON ALLOTROPE MORPHING CHAMBER
+       ========================================================================= */
+    const latCanvas = document.getElementById('lattice-canvas');
+    const latCtx = latCanvas.getContext('2d');
+    const N_ATOMS = 60;
+
+    // 3A. Exact Buckminsterfullerene C60 (60 vertices, 90 bonds of length 2.0)
+    function buildFullerene60() {
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const raw = [];
+      const evenPerms = [
+        [0, 1, 2],
+        [1, 2, 0],
+        [2, 0, 1]
+      ];
+      const addEvenPerms = (a, b, c) => {
+        const sA = a === 0 ? [0] : [-a, a];
+        const sB = b === 0 ? [0] : [-b, b];
+        const sC = c === 0 ? [0] : [-c, c];
+        for (const x of sA) {
+          for (const y of sB) {
+            for (const z of sC) {
+              const tuple = [x, y, z];
+              for (const [i, j, k] of evenPerms) {
+                raw.push([tuple[i], tuple[j], tuple[k]]);
+              }
+            }
+          }
+        }
+      };
+      addEvenPerms(0, 1, 3 * phi);
+      addEvenPerms(1, 2 + phi, 2 * phi);
+      addEvenPerms(phi, 2, 2 * phi + 1);
+
+      // Deduplicate & normalize radius
+      const pts = [];
+      for (const p of raw) {
+        if (!pts.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 0.05)) {
+          pts.push(p);
+        }
+      }
+      const scale = 1 / 4.956; // normalize radius ~1.0
+      const bonds = [];
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]);
+          if (d < 2.15) bonds.push([i, j]);
+        }
+      }
+      return {
+        pts: pts.slice(0, N_ATOMS).map(([x, y, z]) => [x * scale, y * scale, z * scale]),
+        bonds
+      };
+    }
+
+    // 3B. Diamond Cubic Lattice (60 atoms around tetrahedral core)
+    function buildDiamond60() {
+      const fcc = [[0, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.5, 0.5, 0]];
+      const basis = [[0, 0, 0], [0.25, 0.25, 0.25]];
+      const cands = [];
+      for (let ix = -2; ix <= 2; ix++) {
+        for (let iy = -2; iy <= 2; iy++) {
+          for (let iz = -2; iz <= 2; iz++) {
+            for (const f of fcc) {
+              for (const b of basis) {
+                const x = ix + f[0] + b[0] - 0.125;
+                const y = iy + f[1] + b[1] - 0.125;
+                const z = iz + f[2] + b[2] - 0.125;
+                const dist = Math.hypot(x, y, z);
+                cands.push({ p: [x, y, z], dist });
+              }
+            }
+          }
+        }
+      }
+      cands.sort((a, b) => a.dist - b.dist);
+      const chosen = cands.slice(0, N_ATOMS).map((c) => c.p);
+      const bonds = [];
+      // Nearest neighbor in unit diamond cubic = sqrt(3)/4 ≈ 0.4330
+      for (let i = 0; i < chosen.length; i++) {
+        for (let j = i + 1; j < chosen.length; j++) {
+          const d = Math.hypot(
+            chosen[i][0] - chosen[j][0],
+            chosen[i][1] - chosen[j][1],
+            chosen[i][2] - chosen[j][2]
+          );
+          if (d > 0.38 && d < 0.48) bonds.push([i, j]);
+        }
+      }
+      const maxR = Math.max(...chosen.map((p) => Math.hypot(p[0], p[1], p[2]))) || 1;
+      return {
+        pts: chosen.map(([x, y, z]) => [(x / maxR) * 0.96, (y / maxR) * 0.96, (z / maxR) * 0.96]),
+        bonds
+      };
+    }
+
+    // 3C. Graphene 60-Atom Hexagonal Honeycomb Flake
+    function buildGraphene60() {
+      const a = 1;
+      const cands = [];
+      for (let m = -6; m <= 6; m++) {
+        for (let n = -6; n <= 6; n++) {
+          const x0 = a * Math.sqrt(3) * (m + n * 0.5);
+          const y0 = a * 1.5 * n;
+          for (const dy of [0, a]) {
+            const x = x0;
+            const y = y0 + dy - 0.5;
+            cands.push({ p: [x, y], d: Math.hypot(x, y) });
+          }
+        }
+      }
+      cands.sort((u, v) => u.d - v.d);
+      const chosen = cands.slice(0, N_ATOMS).map((c) => c.p);
+      const bonds = [];
+      for (let i = 0; i < chosen.length; i++) {
+        for (let j = i + 1; j < chosen.length; j++) {
+          const d = Math.hypot(chosen[i][0] - chosen[j][0], chosen[i][1] - chosen[j][1]);
+          if (d > 0.85 && d < 1.15) bonds.push([i, j]);
+        }
+      }
+      const maxR = Math.max(...chosen.map((p) => Math.hypot(p[0], p[1]))) || 1;
+      return {
+        pts: chosen.map(([x, y]) => {
+          const nx = (x / maxR) * 1.05;
+          const ny = (y / maxR) * 1.05;
+          const nz = Math.sin(nx * 3.2) * Math.cos(ny * 3.2) * 0.11;
+          return [nx, nz, ny];
+        }),
+        bonds
+      };
+    }
+
+    // 3D. Carbon Nanotube (6 rings x 10 atoms cylindrical hex lattice)
+    function buildNanotube60() {
+      const pts = [];
+      const rings = 6, perRing = 10;
+      const rad = 0.54;
+      for (let r = 0; r < rings; r++) {
+        const y = ((r - (rings - 1) / 2) / (rings - 1)) * 1.56;
+        const twist = (r % 2) * (Math.PI / perRing);
+        for (let k = 0; k < perRing; k++) {
+          const ang = (k / perRing) * Math.PI * 2 + twist;
+          pts.push([Math.cos(ang) * rad, y, Math.sin(ang) * rad]);
+        }
+      }
+      const bonds = [];
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]);
+          if (d < 0.46) bonds.push([i, j]);
+        }
+      }
+      return { pts, bonds };
+    }
+
+    const SHAPES = {
+      diamond: {
+        ...buildDiamond60(),
+        label: 'DIAMOND',
+        sub: 'sp³',
+        hybrid: 'sp³ TETRAHEDRAL (109.47°)',
+        sym: 'Fd3̄m CRYSTAL',
+        accent: [92, 225, 230],
+        prism: true
+      },
+      graphene: {
+        ...buildGraphene60(),
+        label: 'GRAPHENE',
+        sub: 'sp²',
+        hybrid: 'sp² HEXAGONAL SHEET (120°)',
+        sym: 'P6/mmm MESH',
+        accent: [56, 189, 248],
+        prism: false
+      },
+      fullerene: {
+        ...buildFullerene60(),
+        label: 'FULLERENE',
+        sub: 'C₆₀',
+        hybrid: 'TRUNCATED ICOSAHEDRON (12P · 20H)',
+        sym: 'Ih CAGE',
+        accent: [255, 209, 102],
+        prism: false
+      },
+      nanotube: {
+        ...buildNanotube60(),
+        label: 'NANOTUBE',
+        sub: 'CNT',
+        hybrid: 'CHIRAL QUANTUM CONDUIT',
+        sym: 'SWCNT (5,5)',
+        accent: [157, 123, 255],
+        prism: false
+      }
+    };
+
+    // Brilliant Octahedral Outer Hull for Diamond mode
+    const OCTA_VERTS = [
+      [0, 1.18, 0], [0, -1.18, 0],
+      [1.08, 0, 0], [-1.08, 0, 0],
+      [0, 0, 1.08], [0, 0, -1.08]
+    ];
+    const OCTA_EDGES = [
+      [0,2],[0,3],[0,4],[0,5],
+      [1,2],[1,3],[1,4],[1,5],
+      [2,4],[4,3],[3,5],[5,2]
+    ];
+
+    let curShapeKey = 'diamond';
+    let prevShapeKey = 'diamond';
+    let morphT = 1;
+    const curPts = SHAPES.diamond.pts.map((p) => [...p]);
+    let rotX = 0.36, rotY = -0.52;
+    let velX = 0.0012, velY = 0.0042;
+    let draggingLattice = false, lastLX = 0, lastLY = 0;
+    let pressureNorm = 0.68;
+    let overdriveBurst = 0;
+    const sparks = [];
+
+    let latW = 0, latH = 0, latDpr = 1;
+    function resizeLattice() {
+      const r = latCanvas.parentElement.getBoundingClientRect();
+      latDpr = Math.min(window.devicePixelRatio || 1, 2);
+      latW = r.width;
+      latH = r.height;
+      latCanvas.width = latW * latDpr;
+      latCanvas.height = latH * latDpr;
+      latCtx.setTransform(latDpr, 0, 0, latDpr, 0, 0);
+    }
+    resizeLattice();
+    window.addEventListener('resize', resizeLattice);
+
+    function switchLatticeShape(key) {
+      if (!SHAPES[key]) return;
+      prevShapeKey = curShapeKey;
+      curShapeKey = key;
+      morphT = 0;
+      const info = SHAPES[key];
+      document.getElementById('hud-hybrid').textContent = info.hybrid;
+      document.getElementById('hud-symmetry').textContent = info.sym;
+      document.getElementById('hero-lattice-state').innerHTML = `${info.label} <span>${info.sub}</span>`;
+      document.querySelectorAll('.allo-pill').forEach((b) => {
+        b.classList.toggle('active', b.dataset.shape === key);
+      });
+
+      // Spawn transition photon sparks
+      for (let i = 0; i < 26; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.5 + Math.random() * 3.8;
+        sparks.push({
+          x: latW * 0.5,
+          y: latH * 0.46,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1,
+          hue: [186, 45, 265, 340][i % 4]
+        });
+      }
+      playCrystalChime(
+        key === 'diamond' ? [587.33, 880, 1174.66, 1760] :
+        key === 'fullerene' ? [440, 659.25, 880] :
+        [493.88, 739.99, 987.77],
+        0.52,
+        0.045
+      );
+    }
+
+    document.querySelectorAll('.allo-pill').forEach((btn) => {
+      btn.addEventListener('click', () => switchLatticeShape(btn.dataset.shape));
+    });
+
+    const pressureSlider = document.getElementById('pressure-slider');
+    const pressureVal = document.getElementById('pressure-val');
+    pressureSlider.addEventListener('input', () => {
+      pressureNorm = Number(pressureSlider.value) / 100;
+      const gpa = (0.5 + pressureNorm * 9.5).toFixed(1);
+      const kelvin = Math.round(600 + pressureNorm * 1800).toLocaleString();
+      pressureVal.textContent = `${gpa} GPa · ${kelvin} K`;
+    });
+
+    document.getElementById('overdrive-btn').addEventListener('click', () => {
+      switchLatticeShape('diamond');
+      pressureSlider.value = '100';
+      pressureNorm = 1;
+      pressureVal.textContent = '10.0 GPa · 2,400 K';
+      overdriveBurst = 1;
+      velY = 0.032;
+      document.body.classList.add('overdrive-flash');
+      setTimeout(() => document.body.classList.remove('overdrive-flash'), 750);
+      playCrystalChime([523.25, 783.99, 1046.5, 1567.98, 2093], 0.85, 0.06);
+    });
+
+    latCanvas.addEventListener('pointerdown', (e) => {
+      draggingLattice = true;
+      lastLX = e.clientX;
+      lastLY = e.clientY;
+      latCanvas.setPointerCapture(e.pointerId);
+    });
+    latCanvas.addEventListener('pointermove', (e) => {
+      if (!draggingLattice) return;
+      const dx = e.clientX - lastLX;
+      const dy = e.clientY - lastLY;
+      lastLX = e.clientX;
+      lastLY = e.clientY;
+      velY = dx * 0.0075;
+      velX = dy * 0.0075;
+      rotY += velY;
+      rotX = Math.max(-1.35, Math.min(1.35, rotX + velX));
+    });
+    const endDrag = () => { draggingLattice = false; };
+    latCanvas.addEventListener('pointerup', endDrag);
+    latCanvas.addEventListener('pointercancel', endDrag);
+
+    function project3D(x, y, z, cx, cy, scale) {
+      const cyR = Math.cos(rotY), syR = Math.sin(rotY);
+      const x1 = x * cyR - z * syR;
+      const z1 = x * syR + z * cyR;
+      const cxR = Math.cos(rotX), sxR = Math.sin(rotX);
+      const y2 = y * cxR - z1 * sxR;
+      const z2 = y * sxR + z1 * cxR;
+      const fov = 3.2;
+      const persp = fov / (fov + z2);
+      return {
+        sx: cx + x1 * scale * persp,
+        sy: cy + y2 * scale * persp,
+        z: z2,
+        persp
+      };
+    }
+
+    function renderLattice(now) {
+      const t = now * 0.001;
+      latCtx.clearRect(0, 0, latW, latH);
+      const cx = latW * 0.5;
+      const cy = latH * 0.45;
+      const scale = Math.min(latW, latH) * 0.31;
+
+      if (!draggingLattice && !REDUCED) {
+        rotY += velY;
+        rotX += velX * 0.3;
+        velY += (0.0042 + pressureNorm * 0.003 - velY) * 0.03;
+        velX *= 0.95;
+      }
+      if (overdriveBurst > 0.001) overdriveBurst *= 0.95;
+
+      const targetShape = SHAPES[curShapeKey];
+      if (morphT < 1) {
+        morphT = Math.min(1, morphT + (REDUCED ? 1 : 0.055));
+      }
+      const easeM = 1 - Math.pow(1 - morphT, 3);
+
+      // Ambient core glow
+      const [ar, ag, ab] = targetShape.accent;
+      const coreGlow = latCtx.createRadialGradient(cx, cy, 4, cx, cy, scale * (1.2 + overdriveBurst * 0.5));
+      coreGlow.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, ${0.18 + pressureNorm * 0.14 + overdriveBurst * 0.25})`);
+      coreGlow.addColorStop(0.55, `rgba(157, 123, 255, ${0.06 + overdriveBurst * 0.12})`);
+      coreGlow.addColorStop(1, 'rgba(5, 6, 10, 0)');
+      latCtx.fillStyle = coreGlow;
+      latCtx.fillRect(0, 0, latW, latH);
+
+      // Interpolate 60 atom positions + subtle thermal vibration
+      const projected = new Array(N_ATOMS);
+      const vibAmp = (1 - pressureNorm) * 0.012;
+      for (let i = 0; i < N_ATOMS; i++) {
+        const tp = targetShape.pts[i];
+        curPts[i][0] += (tp[0] - curPts[i][0]) * (0.14 + easeM * 0.12);
+        curPts[i][1] += (tp[1] - curPts[i][1]) * (0.14 + easeM * 0.12);
+        curPts[i][2] += (tp[2] - curPts[i][2]) * (0.14 + easeM * 0.12);
+
+        const vx = REDUCED ? 0 : Math.sin(t * 5 + i * 1.7) * vibAmp;
+        const vy = REDUCED ? 0 : Math.cos(t * 4.3 + i * 2.1) * vibAmp;
+        projected[i] = {
+          idx: i,
+          ...project3D(curPts[i][0] + vx, curPts[i][1] + vy, curPts[i][2], cx, cy, scale)
+        };
+      }
+
+      // Diamond Prismatic Dispersion Rays & Octahedral Crystal Hull
+      if (curShapeKey === 'diamond' || (prevShapeKey === 'diamond' && morphT < 0.6)) {
+        const hullAlpha = curShapeKey === 'diamond' ? easeM : (1 - easeM);
+        const hullProj = OCTA_VERTS.map((v) => project3D(v[0], v[1], v[2], cx, cy, scale));
+
+        // Dispersed spectral caustic rays behind crystal
+        const rayColors = ['#ff5e8e', '#ffd166', '#34d399', '#5ce1e6', '#4f8cff', '#9d7bff'];
+        const rayCount = 6;
+        for (let r = 0; r < rayCount; r++) {
+          const ang = rotY * 1.4 + (r / rayCount) * Math.PI * 2;
+          const len = scale * (0.95 + pressureNorm * 0.45 + overdriveBurst * 0.5);
+          const rx = cx + Math.cos(ang) * len;
+          const ry = cy + Math.sin(ang) * len * 0.68;
+          const grad = latCtx.createLinearGradient(cx, cy, rx, ry);
+          grad.addColorStop(0, 'rgba(255,255,255,0)');
+          grad.addColorStop(0.35, rayColors[r] + '44');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          latCtx.strokeStyle = grad;
+          latCtx.lineWidth = (2.5 + pressureNorm * 3.5) * hullAlpha;
+          latCtx.beginPath();
+          latCtx.moveTo(cx, cy);
+          latCtx.lineTo(rx, ry);
+          latCtx.stroke();
+        }
+
+        // Octahedral crystal edges
+        latCtx.lineWidth = 1.15;
+        OCTA_EDGES.forEach(([a, b], idx) => {
+          const pa = hullProj[a], pb = hullProj[b];
+          const hue = (idx * 35 + t * 40) % 360;
+          latCtx.strokeStyle = `hsla(${hue}, 85%, 78%, ${(0.22 + pressureNorm * 0.24) * hullAlpha})`;
+          latCtx.beginPath();
+          latCtx.moveTo(pa.sx, pa.sy);
+          latCtx.lineTo(pb.sx, pb.sy);
+          latCtx.stroke();
+        });
+      }
+
+      // Draw covalent bonds of active target shape
+      const bonds = targetShape.bonds;
+      for (let b = 0; b < bonds.length; b++) {
+        const [i, j] = bonds[b];
+        const pa = projected[i], pb = projected[j];
+        const depth = 1 - Math.min(1, Math.max(0, ((pa.z + pb.z) * 0.5 + 1.2) / 2.4));
+        const alpha = (0.14 + depth * 0.52) * Math.min(1, morphT * 1.4);
+        latCtx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${alpha.toFixed(3)})`;
+        latCtx.lineWidth = 0.8 + depth * 1.45;
+        latCtx.beginPath();
+        latCtx.moveTo(pa.sx, pa.sy);
+        latCtx.lineTo(pb.sx, pb.sy);
+        latCtx.stroke();
+
+        // Ballistic electron pulse along every 5th bond
+        if (!REDUCED && b % 5 === 0 && morphT > 0.5) {
+          const prog = (t * (0.7 + pressureNorm * 0.9) + b * 0.13) % 1;
+          const ex = pa.sx + (pb.sx - pa.sx) * prog;
+          const ey = pa.sy + (pb.sy - pa.sy) * prog;
+          latCtx.fillStyle = `rgba(255, 255, 255, ${(0.45 + depth * 0.45).toFixed(2)})`;
+          latCtx.beginPath();
+          latCtx.arc(ex, ey, 1.7 * pa.persp, 0, Math.PI * 2);
+          latCtx.fill();
+        }
+      }
+
+      // Sort and draw 60 Carbon atoms back-to-front
+      const sorted = [...projected].sort((a, b) => b.z - a.z);
+      for (const atom of sorted) {
+        const depth = 1 - Math.min(1, Math.max(0, (atom.z + 1.25) / 2.5));
+        const rad = (2.4 + depth * 3.1) * atom.persp;
+
+        const g = latCtx.createRadialGradient(
+          atom.sx - rad * 0.3,
+          atom.sy - rad * 0.3,
+          rad * 0.1,
+          atom.sx,
+          atom.sy,
+          rad * 1.9
+        );
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.45, `rgba(${ar}, ${ag}, ${ab}, ${0.55 + depth * 0.4})`);
+        g.addColorStop(1, `rgba(${ar}, ${ag}, ${ab}, 0)`);
+
+        latCtx.fillStyle = g;
+        latCtx.beginPath();
+        latCtx.arc(atom.sx, atom.sy, rad * 1.8, 0, Math.PI * 2);
+        latCtx.fill();
+      }
+
+      // Render transition sparks
+      for (let s = sparks.length - 1; s >= 0; s--) {
+        const sp = sparks[s];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.96;
+        sp.vy *= 0.96;
+        sp.life -= 0.03;
+        if (sp.life <= 0) {
+          sparks.splice(s, 1);
+          continue;
+        }
+        latCtx.fillStyle = `hsla(${sp.hue}, 95%, 76%, ${sp.life})`;
+        latCtx.beginPath();
+        latCtx.arc(sp.x, sp.y, 2.2 * sp.life, 0, Math.PI * 2);
+        latCtx.fill();
+      }
+
+      if (!REDUCED) requestAnimationFrame(renderLattice);
+    }
+    requestAnimationFrame(renderLattice);
+
+    /* =========================================================================
+       4. SECTION 01: ALLOTROPE PHASE TABS & HYBRIDIZATION DIAGRAM CANVAS
+       ========================================================================= */
+    const PHASE_DATA = [
+      {
+        orbital: 'DISORDERED sp² / sp³ CLUSTER · RAPID IDEATION',
+        title: '거친 질문에서 핵심 윤곽을 먼저 건져 올립니다',
+        desc: '화가들이 유화를 올리기 전에 목탄으로 구도를 잡는 이유는 수정이 자유롭기 때문입니다. 요구사항이 아직 흐릿할 때 Carbon은 성급하게 결론을 닫지 않고, 가능한 방향과 숨은 전제를 가볍고 넓게 펼쳐 보입니다.',
+        geom: '비정질 다중 클러스터',
+        prop: '높은 다공성 · 빠른 흡착',
+        work: '브레인스토밍 · 문제 재정의',
+        tempo: '즉각적 분기 탐색',
+        color: '#ff8c42',
+        mode: 'amorphous'
+      },
+      {
+        orbital: 'LAYERED sp² PLANAR SHEETS · 120° TRIGONAL',
+        title: '겹겹의 맥락이 미끄러지듯 자연스러운 문장을 남깁니다',
+        desc: '흑연은 같은 층 안에서는 강하게 결합하고, 층과 층 사이에서는 반데르발스 힘으로 부드럽게 미끄러지며 종이 위에 선명한 획을 남깁니다. 보고서, 에세이, 기술 문서를 쓸 때 독자의 호흡에 맞춰 밀도와 어조를 정교하게 조율합니다.',
+        geom: '평면 삼각형 (120° 층상)',
+        prop: '유연한 층간 전이 · 기록성',
+        work: '한국어 집필 · 전략 문서화',
+        tempo: '다층 문맥 조율',
+        color: '#ffd166',
+        mode: 'graphite'
+      },
+      {
+        orbital: 'SINGLE-ATOM HEXAGONAL LATTICE · π-ELECTRON SEA',
+        title: '원자 한 겹의 군더더기 없이 코드와 도구를 연결합니다',
+        desc: '흑연에서 단 한 겹을 떼어 낸 그래핀은 저항을 거의 받지 않고 전자를 이동시킵니다. 파일 탐색, 코드 수정, 테스트 검증을 끊어진 단계가 아니라 하나의 육각형 전도망 위에서 병렬로 엮어 실행합니다.',
+        geom: '2차원 육각 벌집 격자',
+        prop: '초고속 전자 이동도 · 인장 강도',
+        work: '풀스택 엔지니어링 · 자동화',
+        tempo: '병렬 파이프라인 실행',
+        color: '#5ce1e6',
+        mode: 'graphene'
+      },
+      {
+        orbital: 'RIGID sp³ TETRAHEDRAL NETWORK · 109.47° LOCK',
+        title: '네 방향 결합으로 모순을 버텨 내는 투명한 구조를 남깁니다',
+        desc: '모든 탄소 원자가 정사면체 꼭짓점 네 곳과 공유결합을 맺으면 자유 전자가 사라지고 빛이 통과하는 다이아몬드가 됩니다. 복잡한 아키텍처 설계나 까다로운 디버깅에서 애매한 가정을 끝까지 검증해 단단한 해답으로 결정화합니다.',
+        geom: '정사면체 격자 (109.47°)',
+        prop: '모스 경도 10 · 광학 투명성',
+        work: '심층 추론 · 아키텍처 검증',
+        tempo: '다단계 교차 검증',
+        color: '#9d7bff',
+        mode: 'diamond'
+      }
+    ];
+
+    let activePhaseIdx = 0;
+    const hybCanvas = document.getElementById('hybrid-canvas');
+    const hybCtx = hybCanvas.getContext('2d');
+    let hybW = 0, hybH = 0;
+
+    function resizeHybrid() {
+      const r = hybCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      hybW = r.width;
+      hybH = r.height;
+      hybCanvas.width = hybW * dpr;
+      hybCanvas.height = hybH * dpr;
+      hybCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeHybrid();
+    window.addEventListener('resize', resizeHybrid);
+
+    document.querySelectorAll('.phase-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activePhaseIdx = Number(tab.dataset.phase);
+        const d = PHASE_DATA[activePhaseIdx];
+        document.querySelectorAll('.phase-tab').forEach((t, i) => {
+          t.classList.toggle('active', i === activePhaseIdx);
+          t.setAttribute('aria-selected', String(i === activePhaseIdx));
+        });
+        const orb = document.getElementById('stage-orbital');
+        orb.textContent = d.orbital;
+        orb.style.color = d.color;
+        orb.style.borderColor = d.color + '55';
+        document.getElementById('stage-title').textContent = d.title;
+        document.getElementById('stage-desc').textContent = d.desc;
+        document.getElementById('stage-geom').textContent = d.geom;
+        document.getElementById('stage-prop').textContent = d.prop;
+        document.getElementById('stage-work').textContent = d.work;
+        document.getElementById('stage-tempo').textContent = d.tempo;
+        playCrystalChime([392 + activePhaseIdx * 110, 588 + activePhaseIdx * 140], 0.38, 0.035);
+        if (REDUCED) drawHybrid(0);
+      });
+    });
+
+    function drawHybrid(now) {
+      const t = now * 0.001;
+      hybCtx.clearRect(0, 0, hybW, hybH);
+      const cx = hybW / 2, cy = hybH / 2;
+      const R = Math.min(hybW, hybH) * 0.34;
+      const d = PHASE_DATA[activePhaseIdx];
+
+      hybCtx.save();
+      if (d.mode === 'amorphous') {
+        for (let i = 0; i < 16; i++) {
+          const ang = i * 2.399 + t * 0.28;
+          const dist = Math.sqrt(i / 16) * R * 1.05;
+          const x = cx + Math.cos(ang) * dist;
+          const y = cy + Math.sin(ang) * dist;
+          hybCtx.strokeStyle = 'rgba(255, 140, 66, 0.26)';
+          hybCtx.beginPath();
+          hybCtx.moveTo(cx, cy);
+          hybCtx.lineTo(x, y);
+          hybCtx.stroke();
+          hybCtx.fillStyle = i % 3 === 0 ? '#ff8c42' : '#f8fafc';
+          hybCtx.beginPath();
+          hybCtx.arc(x, y, 4.5, 0, Math.PI * 2);
+          hybCtx.fill();
+        }
+      } else if (d.mode === 'graphite') {
+        // 3 stacked isometric hex planes
+        for (let layer = -1; layer <= 1; layer++) {
+          const ly = cy + layer * 44 + Math.sin(t * 1.8 + layer) * 4;
+          const pts = [];
+          for (let k = 0; k < 6; k++) {
+            const a = (k / 6) * Math.PI * 2 + t * 0.25;
+            pts.push([cx + Math.cos(a) * R * 0.88, ly + Math.sin(a) * R * 0.34]);
+          }
+          hybCtx.strokeStyle = layer === 0 ? '#ffd166' : 'rgba(255, 209, 102, 0.35)';
+          hybCtx.lineWidth = layer === 0 ? 2 : 1.1;
+          hybCtx.beginPath();
+          pts.forEach(([x, y], idx) => (idx ? hybCtx.lineTo(x, y) : hybCtx.moveTo(x, y)));
+          hybCtx.closePath();
+          hybCtx.stroke();
+          pts.forEach(([x, y]) => {
+            hybCtx.fillStyle = layer === 0 ? '#fff' : '#ffd166';
+            hybCtx.beginPath();
+            hybCtx.arc(x, y, layer === 0 ? 4.5 : 3, 0, Math.PI * 2);
+            hybCtx.fill();
+          });
+        }
+      } else if (d.mode === 'graphene') {
+        // Trigonal 120° honeycomb cluster
+        const hexR = R * 0.42;
+        const centers = [[0, 0]];
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + Math.PI / 6;
+          centers.push([Math.cos(a) * hexR * Math.sqrt(3), Math.sin(a) * hexR * Math.sqrt(3)]);
+        }
+        hybCtx.strokeStyle = 'rgba(92, 225, 230, 0.55)';
+        hybCtx.lineWidth = 1.6;
+        centers.forEach(([ox, oy]) => {
+          hybCtx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = (k / 6) * Math.PI * 2 + t * 0.12;
+            const px = cx + ox + Math.cos(a) * hexR;
+            const py = cy + oy + Math.sin(a) * hexR;
+            k === 0 ? hybCtx.moveTo(px, py) : hybCtx.lineTo(px, py);
+          }
+          hybCtx.closePath();
+          hybCtx.stroke();
+        });
+        // Angle arc 120°
+        hybCtx.fillStyle = '#5ce1e6';
+        hybCtx.font = '600 12px "JetBrains Mono", monospace';
+        hybCtx.textAlign = 'center';
+        hybCtx.fillText('120° sp² BALLISTIC MESH', cx, hybH - 22);
+      } else {
+        // Tetrahedral 109.47° sp³ center + 4 arms
+        const tet = [
+          [0, -1, 0],
+          [0.9428, 0.3333, 0],
+          [-0.4714, 0.3333, 0.8165],
+          [-0.4714, 0.3333, -0.8165]
+        ];
+        const ca = Math.cos(t * 0.65), sa = Math.sin(t * 0.65);
+        const proj = tet.map(([x, y, z]) => {
+          const rx = x * ca - z * sa;
+          const rz = x * sa + z * ca;
+          return [cx + rx * R * 0.92, cy + y * R * 0.92, rz];
+        });
+        // Outer tetrahedron lines
+        hybCtx.strokeStyle = 'rgba(157, 123, 255, 0.32)';
+        hybCtx.lineWidth = 1.1;
+        for (let i = 0; i < 4; i++) {
+          for (let j = i + 1; j < 4; j++) {
+            hybCtx.beginPath();
+            hybCtx.moveTo(proj[i][0], proj[i][1]);
+            hybCtx.lineTo(proj[j][0], proj[j][1]);
+            hybCtx.stroke();
+          }
+        }
+        // 4 covalent arms from center
+        proj.forEach(([px, py]) => {
+          hybCtx.strokeStyle = '#9d7bff';
+          hybCtx.lineWidth = 3;
+          hybCtx.beginPath();
+          hybCtx.moveTo(cx, cy);
+          hybCtx.lineTo(px, py);
+          hybCtx.stroke();
+
+          hybCtx.fillStyle = '#fff';
+          hybCtx.beginPath();
+          hybCtx.arc(px, py, 6.5, 0, Math.PI * 2);
+          hybCtx.fill();
+        });
+        hybCtx.fillStyle = '#5ce1e6';
+        hybCtx.beginPath();
+        hybCtx.arc(cx, cy, 9, 0, Math.PI * 2);
+        hybCtx.fill();
+
+        hybCtx.fillStyle = '#c4b5fd';
+        hybCtx.font = '600 12px "JetBrains Mono", monospace';
+        hybCtx.textAlign = 'center';
+        hybCtx.fillText('109.47° sp³ TETRAHEDRAL', cx, hybH - 22);
+      }
+      hybCtx.restore();
+      if (!REDUCED) requestAnimationFrame(drawHybrid);
+    }
+    requestAnimationFrame(drawHybrid);
+
+    /* =========================================================================
+       5. SECTION 02: INTERACTIVE COVALENT MOLECULAR WORKBENCH
+       ========================================================================= */
+    const wbCanvas = document.getElementById('workbench-canvas');
+    const wbCtx = wbCanvas.getContext('2d');
+    let wbW = 0, wbH = 0;
+    let wbNodes = [];
+    let dragNode = null;
+
+    const WB_PRESETS = {
+      fullstack: [
+        { label: '사용자 의도', role: 'CORE', order: 2 },
+        { label: '데이터 스키마', role: 'sp³', order: 1 },
+        { label: 'API 계약', role: 'sp²', order: 2 },
+        { label: '상태 관리', role: 'sp²', order: 1 },
+        { label: '인터랙션 UI', role: 'sp²', order: 2 },
+        { label: '접근성 검증', role: 'sp³', order: 1 },
+        { label: '성능 예산', role: 'sp³', order: 3 }
+      ],
+      strategy: [
+        { label: '핵심 질문', role: 'CORE', order: 2 },
+        { label: '시장 전제', role: 'sp²', order: 1 },
+        { label: '재무 제약', role: 'sp³', order: 2 },
+        { label: '실행 리스크', role: 'sp³', order: 2 },
+        { label: '반론 시나리오', role: 'sp²', order: 3 },
+        { label: '최종 권고안', role: 'sp³', order: 1 }
+      ],
+      debug: [
+        { label: '장애 증상', role: 'CORE', order: 2 },
+        { label: '로그 타임라인', role: 'sp²', order: 1 },
+        { label: '경쟁 조건 가설', role: 'sp³', order: 3 },
+        { label: '최소 재현 코드', role: 'sp³', order: 2 },
+        { label: '수정 패치', role: 'sp²', order: 2 },
+        { label: '회귀 테스트', role: 'sp³', order: 1 }
+      ]
+    };
+
+    function resizeWorkbench() {
+      const r = wbCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      wbW = r.width;
+      wbH = r.height;
+      wbCanvas.width = wbW * dpr;
+      wbCanvas.height = wbH * dpr;
+      wbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeWorkbench();
+    window.addEventListener('resize', resizeWorkbench);
+
+    function loadPreset(key) {
+      const list = WB_PRESETS[key] || WB_PRESETS.fullstack;
+      const cx = wbW * 0.5, cy = wbH * 0.48;
+      const rad = Math.min(wbW, wbH) * 0.3;
+      wbNodes = list.map((item, idx) => {
+        if (idx === 0) {
+          return { ...item, x: cx, y: cy, vx: 0, vy: 0, r: 28 };
+        }
+        const ang = ((idx - 1) / (list.length - 1)) * Math.PI * 2 - Math.PI / 2;
+        return {
+          ...item,
+          x: cx + Math.cos(ang) * rad,
+          y: cy + Math.sin(ang) * rad * 0.85,
+          vx: 0,
+          vy: 0,
+          r: 22
+        };
+      });
+    }
+    loadPreset('fullstack');
+
+    document.querySelectorAll('.wb-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.wb-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        loadPreset(chip.dataset.preset);
+        playCrystalChime([440, 660, 880], 0.4, 0.04);
+      });
+    });
+
+    document.getElementById('wb-relax').addEventListener('click', () => {
+      const cx = wbW * 0.5, cy = wbH * 0.48;
+      const rad = Math.min(wbW, wbH) * 0.31;
+      wbNodes.forEach((n, i) => {
+        if (i === 0) {
+          n.vx += (cx - n.x) * 0.25;
+          n.vy += (cy - n.y) * 0.25;
+        } else {
+          const a = ((i - 1) / Math.max(1, wbNodes.length - 1)) * Math.PI * 2;
+          n.vx += (cx + Math.cos(a) * rad - n.x) * 0.25;
+          n.vy += (cy + Math.sin(a) * rad * 0.82 - n.y) * 0.25;
+        }
+      });
+      playCrystalChime([528, 792, 1056], 0.48, 0.04);
+    });
+
+    function spawnCarbonNode(x, y) {
+      if (wbNodes.length >= 14) wbNodes.splice(1, 1);
+      const labels = ['문맥 압축', '경계 검증', '도구 호출', '구조 추론', '시각 합성', '반례 점검'];
+      wbNodes.push({
+        label: labels[wbNodes.length % labels.length],
+        role: wbNodes.length % 2 === 0 ? 'sp³' : 'sp²',
+        order: (wbNodes.length % 3) + 1,
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 2,
+        vy: (Math.random() - 0.5) * 2,
+        r: 21
+      });
+      playCrystalChime([659.25, 987.77], 0.32, 0.035);
+    }
+
+    document.getElementById('wb-spawn').addEventListener('click', () => {
+      spawnCarbonNode(wbW * (0.25 + Math.random() * 0.5), wbH * (0.22 + Math.random() * 0.52));
+    });
+
+    wbCanvas.addEventListener('pointerdown', (e) => {
+      const rect = wbCanvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const hit = wbNodes.find((n) => Math.hypot(n.x - px, n.y - py) <= n.r + 10);
+      if (hit) {
+        dragNode = hit;
+        wbCanvas.setPointerCapture(e.pointerId);
+      } else {
+        spawnCarbonNode(px, py);
+      }
+    });
+    wbCanvas.addEventListener('pointermove', (e) => {
+      if (!dragNode) return;
+      const rect = wbCanvas.getBoundingClientRect();
+      dragNode.x = Math.max(36, Math.min(wbW - 36, e.clientX - rect.left));
+      dragNode.y = Math.max(36, Math.min(wbH - 48, e.clientY - rect.top));
+      dragNode.vx = 0;
+      dragNode.vy = 0;
+    });
+    wbCanvas.addEventListener('pointerup', () => { dragNode = null; });
+    wbCanvas.addEventListener('pointercancel', () => { dragNode = null; });
+
+    function tickWorkbench() {
+      wbCtx.clearRect(0, 0, wbW, wbH);
+      let bondCount = 0;
+      const bondThreshold = Math.min(wbW, wbH) * 0.44;
+
+      // Physics update (tetravalent max 4 nearest bonds per atom)
+      if (!REDUCED) {
+        for (let i = 0; i < wbNodes.length; i++) {
+          const a = wbNodes[i];
+          if (a === dragNode) continue;
+          // Gentle center gravity
+          a.vx += (wbW * 0.5 - a.x) * 0.0007;
+          a.vy += (wbH * 0.47 - a.y) * 0.0007;
+          for (let j = 0; j < wbNodes.length; j++) {
+            if (i === j) continue;
+            const b = wbNodes[j];
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const d = Math.max(1, Math.hypot(dx, dy));
+            const ideal = i === 0 || j === 0 ? 132 : 118;
+            if (d < ideal) {
+              const rep = (ideal - d) * 0.0042;
+              a.vx -= (dx / d) * rep;
+              a.vy -= (dy / d) * rep;
+            } else if (d < bondThreshold) {
+              const att = (d - ideal) * 0.0009;
+              a.vx += (dx / d) * att;
+              a.vy += (dy / d) * att;
+            }
+          }
+          a.vx *= 0.88;
+          a.vy *= 0.88;
+          a.x = Math.max(42, Math.min(wbW - 42, a.x + a.vx));
+          a.y = Math.max(38, Math.min(wbH - 52, a.y + a.vy));
+        }
+      }
+
+      // Compute up to 4 valence bonds per node
+      const valenceUsed = new Array(wbNodes.length).fill(0);
+      const pairs = [];
+      for (let i = 0; i < wbNodes.length; i++) {
+        for (let j = i + 1; j < wbNodes.length; j++) {
+          const d = Math.hypot(wbNodes[i].x - wbNodes[j].x, wbNodes[i].y - wbNodes[j].y);
+          if (d < bondThreshold) pairs.push({ i, j, d });
+        }
+      }
+      pairs.sort((a, b) => a.d - b.d);
+
+      for (const { i, j, d } of pairs) {
+        if (valenceUsed[i] >= 4 || valenceUsed[j] >= 4) continue;
+        valenceUsed[i]++;
+        valenceUsed[j]++;
+        bondCount++;
+        const a = wbNodes[i], b = wbNodes[j];
+        const order = ((a.order + b.order) % 3) + 1; // single, double, triple covalent lines
+        const nx = -(b.y - a.y) / d;
+        const ny = (b.x - a.x) / d;
+        const alpha = Math.max(0.2, 1 - d / bondThreshold);
+
+        wbCtx.strokeStyle = order === 3
+          ? `rgba(255, 209, 102, ${alpha * 0.78})`
+          : order === 2
+          ? `rgba(92, 225, 230, ${alpha * 0.72})`
+          : `rgba(166, 177, 194, ${alpha * 0.55})`;
+        wbCtx.lineWidth = 1.6;
+
+        const offsets = order === 1 ? [0] : order === 2 ? [-3, 3] : [-4.5, 0, 4.5];
+        for (const off of offsets) {
+          wbCtx.beginPath();
+          wbCtx.moveTo(a.x + nx * off, a.y + ny * off);
+          wbCtx.lineTo(b.x + nx * off, b.y + ny * off);
+          wbCtx.stroke();
+        }
+      }
+
+      // Draw nodes
+      wbNodes.forEach((n, idx) => {
+        const isCore = idx === 0;
+        const glow = wbCtx.createRadialGradient(n.x, n.y, 4, n.x, n.y, n.r * 1.65);
+        glow.addColorStop(0, isCore ? 'rgba(92, 225, 230, 0.38)' : 'rgba(157, 123, 255, 0.24)');
+        glow.addColorStop(1, 'rgba(5, 6, 10, 0)');
+        wbCtx.fillStyle = glow;
+        wbCtx.beginPath();
+        wbCtx.arc(n.x, n.y, n.r * 1.65, 0, Math.PI * 2);
+        wbCtx.fill();
+
+        wbCtx.fillStyle = isCore ? '#0f2230' : '#101522';
+        wbCtx.strokeStyle = isCore ? '#5ce1e6' : 'rgba(226, 232, 240, 0.42)';
+        wbCtx.lineWidth = isCore ? 2 : 1.3;
+        wbCtx.beginPath();
+        wbCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        wbCtx.fill();
+        wbCtx.stroke();
+
+        wbCtx.fillStyle = '#5ce1e6';
+        wbCtx.font = '600 9.5px "JetBrains Mono", monospace';
+        wbCtx.textAlign = 'center';
+        wbCtx.fillText(`₆C · ${valenceUsed[idx]}/4`, n.x, n.y - 4);
+
+        wbCtx.fillStyle = '#f8fafc';
+        wbCtx.font = '600 12px "Pretendard", sans-serif';
+        wbCtx.fillText(n.label, n.x, n.y + n.r + 16);
+      });
+
+      document.getElementById('wb-stats').innerHTML =
+        `NODES: <b>${wbNodes.length}</b> · COVALENT BONDS: <b>${bondCount}</b> · MAX 4 ARMS/ATOM`;
+
+      if (!REDUCED) requestAnimationFrame(tickWorkbench);
+    }
+    requestAnimationFrame(tickWorkbench);
+
+    /* =========================================================================
+       6. SECTION 03: OPTICAL DIAMOND PRISM & SPECTRAL DISPERSION
+       ========================================================================= */
+    const prismCanvas = document.getElementById('prism-canvas');
+    const prismCtx = prismCanvas.getContext('2d');
+    let prW = 0, prH = 0;
+    let incidentDeg = 32;
+    let activeBand = 0;
+
+    const BANDS = [
+      {
+        nm: '410 nm',
+        sub: 'n(λ) = 2.458 · HIGHEST REFRACTION',
+        color: '#9d7bff',
+        title: '질문 표면 너머의 진짜 맥락을 먼저 읽습니다',
+        desc: '가장 크게 꺾이는 보랏빛 단파장처럼, 요청 문장에 적히지 않은 제약 조건과 모호한 지점을 가장 먼저 포착합니다. 작업 방향이 어긋날 위험이 보이면 추측으로 덮어쓰기 전에 짧고 명확하게 되묻습니다.'
+      },
+      {
+        nm: '455 nm',
+        sub: 'n(λ) = 2.442 · STRUCTURAL LATTICE',
+        color: '#4f8cff',
+        title: '코드나 문장을 쓰기 전에 전체 골격부터 세웁니다',
+        desc: '부분 최적화가 전체 구조를 망치지 않도록, 파일 경계·데이터 흐름·장면 구성을 한눈에 들어오는 설계도로 먼저 정렬한 뒤 세부 구현에 들어갑니다.'
+      },
+      {
+        nm: '495 nm',
+        sub: 'n(λ) = 2.431 · EXECUTION CONDUIT',
+        color: '#5ce1e6',
+        title: '설계를 실제 작동하는 코드와 명령으로 즉시 옮깁니다',
+        desc: '말로만 설명하는 데 그치지 않고 터미널 검증, 파일 편집, 인터랙티브 UI 구현까지 끝까지 완결해 바로 열어 볼 수 있는 결과물을 남깁니다.'
+      },
+      {
+        nm: '540 nm',
+        sub: 'n(λ) = 2.423 · VERIFICATION GATE',
+        color: '#34d399',
+        title: '만든 결과를 스스로 다시 읽고 경계 조건을 점검합니다',
+        desc: '링크 누락, 반응형 화면 깨짐, 사실과 예시의 혼동이 없는지 한 걸음 물러나 검수합니다. 확인된 사실만 남기고 과장된 수식은 덜어 냅니다.'
+      },
+      {
+        nm: '590 nm',
+        sub: 'n(λ) = 2.417 · SODIUM D-LINE STANDARD',
+        color: '#ffd166',
+        title: '복잡한 원리를 읽기 편안한 한국어로 다듬습니다',
+        desc: '다이아몬드 굴절률의 기준선(589.3 nm)처럼, 기술적 정확함과 읽기 쉬운 문장 사이의 균형을 맞춥니다. 번역투와 군더더기를 걷어 내어 핵심이 또렷이 읽히게 합니다.'
+      },
+      {
+        nm: '645 nm',
+        sub: 'n(λ) = 2.410 · LONG-WAVE RADIANCE',
+        color: '#ff5e8e',
+        title: '기억에 남는 밀도와 감각적 마감을 더합니다',
+        desc: '빛의 여운이 가장 길게 뻗는 적색 파장처럼, 미세한 모션 이징과 명암 대비, 손끝에 반응하는 촉각적 디테일로 사용 경험을 완성합니다.'
+      }
+    ];
+
+    function resizePrism() {
+      const r = prismCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      prW = r.width;
+      prH = r.height;
+      prismCanvas.width = prW * dpr;
+      prismCanvas.height = prH * dpr;
+      prismCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizePrism();
+    window.addEventListener('resize', resizePrism);
+
+    const angleSlider = document.getElementById('angle-slider');
+    const angleVal = document.getElementById('angle-val');
+    angleSlider.addEventListener('input', () => {
+      incidentDeg = Number(angleSlider.value);
+      angleVal.textContent = incidentDeg + '°';
+      if (REDUCED) drawPrism(0);
+    });
+
+    prismCanvas.addEventListener('pointermove', (e) => {
+      if (e.buttons !== 1 && e.pointerType === 'touch') return;
+      const r = prismCanvas.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      incidentDeg = Math.round(14 + (1 - ratio) * 42);
+      angleSlider.value = String(incidentDeg);
+      angleVal.textContent = incidentDeg + '°';
+    });
+
+    document.querySelectorAll('.spec-band-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeBand = Number(btn.dataset.band);
+        const b = BANDS[activeBand];
+        document.querySelectorAll('.spec-band-btn').forEach((el, i) => {
+          el.classList.toggle('active', i === activeBand);
+        });
+        const nmEl = document.getElementById('spec-nm');
+        nmEl.textContent = b.nm;
+        nmEl.style.color = b.color;
+        document.getElementById('spec-sub').textContent = b.sub;
+        document.getElementById('spec-title').textContent = b.title;
+        document.getElementById('spec-desc').textContent = b.desc;
+        playCrystalChime([420 + (5 - activeBand) * 95, 630 + (5 - activeBand) * 140], 0.42, 0.04);
+        if (REDUCED) drawPrism(0);
+      });
+    });
+
+    function drawPrism(now) {
+      const t = now * 0.001;
+      prismCtx.clearRect(0, 0, prW, prH);
+
+      const cx = prW * 0.45;
+      const cy = prH * 0.52;
+      const sz = Math.min(prW * 0.24, prH * 0.39);
+
+      // Brilliant-cut cross-section polygon (table, crown, girdle, pavilion, culet)
+      const poly = [
+        [cx - sz * 0.52, cy - sz * 0.56], // left table
+        [cx + sz * 0.52, cy - sz * 0.56], // right table
+        [cx + sz * 0.96, cy - sz * 0.16], // right girdle
+        [cx, cy + sz * 0.92],             // culet bottom
+        [cx - sz * 0.96, cy - sz * 0.16]  // left girdle
+      ];
+
+      // Coherent incident white laser beam from left
+      const entryX = cx - sz * 0.74;
+      const entryY = cy - sz * 0.36;
+      const radAngle = ((incidentDeg - 28) * Math.PI) / 180;
+      const srcX = 0;
+      const srcY = entryY + Math.tan(radAngle) * entryX * 0.55;
+
+      prismCtx.save();
+      // White incident beam glow
+      prismCtx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      prismCtx.lineWidth = 9;
+      prismCtx.beginPath();
+      prismCtx.moveTo(srcX, srcY);
+      prismCtx.lineTo(entryX, entryY);
+      prismCtx.stroke();
+
+      prismCtx.strokeStyle = '#ffffff';
+      prismCtx.lineWidth = 2.6;
+      prismCtx.beginPath();
+      prismCtx.moveTo(srcX, srcY);
+      prismCtx.lineTo(entryX, entryY);
+      prismCtx.stroke();
+
+      // Internal bounce (Total Internal Reflection off pavilion facets) & 6 dispersed exit rays
+      const bounce1X = cx - sz * 0.12 + (incidentDeg - 32) * 0.9;
+      const bounce1Y = cy + sz * 0.58;
+      const exitBaseX = cx + sz * 0.68;
+      const exitBaseY = cy - sz * 0.36;
+
+      BANDS.forEach((band, idx) => {
+        const spread = (idx - 2.5) * 0.085 + (incidentDeg - 32) * 0.008;
+        const midX = bounce1X + idx * 4.2;
+        const midY = bounce1Y - idx * 2.5;
+        const exX = exitBaseX + idx * 3.2;
+        const exY = exitBaseY + idx * 4.5;
+        const farX = prW + 20;
+        const farY = exY + Math.tan(spread - 0.12) * (farX - exX);
+
+        const isSelected = idx === activeBand;
+        prismCtx.strokeStyle = band.color;
+        prismCtx.globalAlpha = isSelected ? 0.98 : 0.46;
+        prismCtx.lineWidth = isSelected ? 3.6 : 1.8;
+
+        // Inside crystal path
+        prismCtx.beginPath();
+        prismCtx.moveTo(entryX, entryY);
+        prismCtx.lineTo(midX, midY);
+        prismCtx.lineTo(exX, exY);
+        prismCtx.lineTo(farX, farY);
+        prismCtx.stroke();
+
+        if (isSelected) {
+          prismCtx.globalAlpha = 0.24;
+          prismCtx.lineWidth = 12;
+          prismCtx.stroke();
+        }
+      });
+      prismCtx.globalAlpha = 1;
+
+      // Draw Diamond Faceted Cross-Section Body
+      const bodyGrad = prismCtx.createLinearGradient(cx - sz, cy - sz, cx + sz, cy + sz);
+      bodyGrad.addColorStop(0, 'rgba(226, 242, 255, 0.14)');
+      bodyGrad.addColorStop(0.5, 'rgba(92, 225, 230, 0.05)');
+      bodyGrad.addColorStop(1, 'rgba(157, 123, 255, 0.14)');
+      prismCtx.fillStyle = bodyGrad;
+      prismCtx.beginPath();
+      poly.forEach(([x, y], i) => (i === 0 ? prismCtx.moveTo(x, y) : prismCtx.lineTo(x, y)));
+      prismCtx.closePath();
+      prismCtx.fill();
+
+      // Internal facet ribs
+      prismCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      prismCtx.lineWidth = 1;
+      prismCtx.beginPath();
+      prismCtx.moveTo(poly[4][0], poly[4][1]);
+      prismCtx.lineTo(poly[2][0], poly[2][1]);
+      prismCtx.moveTo(poly[0][0], poly[0][1]);
+      prismCtx.lineTo(poly[3][0], poly[3][1]);
+      prismCtx.moveTo(poly[1][0], poly[1][1]);
+      prismCtx.lineTo(poly[3][0], poly[3][1]);
+      prismCtx.stroke();
+
+      // Outer crystal rim
+      prismCtx.strokeStyle = 'rgba(240, 249, 255, 0.68)';
+      prismCtx.lineWidth = 1.8;
+      prismCtx.beginPath();
+      poly.forEach(([x, y], i) => (i === 0 ? prismCtx.moveTo(x, y) : prismCtx.lineTo(x, y)));
+      prismCtx.closePath();
+      prismCtx.stroke();
+
+      // Sparkle glint at entry point
+      const glintR = 5 + Math.sin(t * 4) * 1.5;
+      prismCtx.fillStyle = '#ffffff';
+      prismCtx.beginPath();
+      prismCtx.arc(entryX, entryY, glintR, 0, Math.PI * 2);
+      prismCtx.fill();
+
+      prismCtx.restore();
+      if (!REDUCED) requestAnimationFrame(drawPrism);
+    }
+    requestAnimationFrame(drawPrism);
+
+    /* =========================================================================
+       7. SECTION 04: HPHT CRYSTALLIZATION SIMULATOR
+       ========================================================================= */
+    const SIMS = [
+      {
+        trace: '[HPHT 5.5 GPa] 의존성 그래프 추출 → 상태 저장소 경계 식별 → 무중단 이중 쓰기(Dual-Write) 경로 잠금',
+        out:
+`1단계 · 읽기 전용 경계 분리 (흑연 스케치)
+가장 변경 빈도가 높지만 외부 결합도가 낮은 조회 모듈부터 인터페이스로 감쌉니다. 데이터베이스는 아직 나누지 않아 롤백 비용을 0에 가깝게 유지합니다.
+
+2단계 · 이벤트 브리지 연결 (그래핀 전도망)
+신규 모듈과 기존 서버 사이에 비동기 메시지 통로를 놓고, 실제 트래픽의 5%를 그림자 복제(Shadow Read)로 흘려 응답 일치를 검증합니다.
+
+3단계 · 쓰기 권한 이관 및 구 코드 제거 (다이아몬드 결정화)
+정합성이 확인된 도메인만 쓰기 주체를 전환하고, 남은 임시 어댑터를 걷어 내어 단일 책임 구조를 완성합니다.`
+      },
+      {
+        trace: '[HPHT 6.2 GPa] 전제 조건 3개 분리 → 비용·전환율 가설 교차 검증 → 실행 가능한 실험 단위로 축소',
+        out:
+`빈틈 01 · ‘가입 직후 핵심 기능을 바로 쓸 것이다’라는 가정
+초기 설정 단계가 길면 첫 가치를 느끼기 전에 이탈합니다. 가입 전 샘플 데이터로 결과를 먼저 체험하는 경로를 앞단에 배치합니다.
+
+빈틈 02 · 운영 인력 병목 누락
+자동화 범위 바깥의 예외 문의가 늘어날 때의 대응 기준이 비어 있습니다. 출시 첫 2주는 초대 정원을 제한해 품질 지표를 먼저 고정합니다.
+
+빈틈 03 · 성공 기준의 모호함
+단순 방문자 수 대신 ‘7일 내 재방문하여 두 번째 문서를 만든 비율’ 하나로 판단 기준을 좁혀 팀의 초점을 맞춥니다.`
+      },
+      {
+        trace: '[HPHT 6.8 GPa] 원소 번호 6번 물성 매핑 → 과장 없는 정직한 카피 원칙 적용 → 단일 파일 60fps 캔버스 검증',
+        out:
+`첫째 · 장식이 아니라 작동 원리가 곧 화면이 되게 했습니다.
+탄소 원자 60개가 흑연·그래핀·풀러렌·다이아몬드로 실제 3차원 좌표를 바꾸며 결합하는 모습을 통해, 문제마다 사고 격자를 바꾸는 모델의 특성을 직접 만져 보게 설계했습니다.
+
+둘째 · 확인 가능한 물리 상수와 시뮬레이션을 투명하게 구분했습니다.
+결합각(109.47°), 굴절률(2.417), C₆₀의 90개 공유결합은 실제 과학 상수를 따르고, 대화 재생기에는 데모 시뮬레이션 표시를 명시했습니다.
+
+셋째 · 화려함 끝에 고요한 벽개면(한계 고백)을 두었습니다.
+빛나는 연출만큼이나 모르는 것을 솔직히 밝히는 태도가 신뢰의 결정 구조를 완성하기 때문입니다.`
+      }
+    ];
+
+    let simTimer = null;
+    const pipeSteps = [...document.querySelectorAll('#hpht-pipeline .pipe-step')];
+    const traceEl = document.getElementById('hpht-trace');
+    const textEl = document.getElementById('hpht-text');
+
+    function runSimulation(traceStr, bodyStr) {
+      if (simTimer) clearInterval(simTimer);
+      traceEl.textContent = traceStr;
+      pipeSteps.forEach((s, idx) => s.classList.toggle('done', idx === 0));
+
+      if (REDUCED) {
+        pipeSteps.forEach((s) => s.classList.add('done'));
+        textEl.textContent = bodyStr;
+        return;
+      }
+
+      textEl.textContent = '';
+      let idx = 0;
+      const total = bodyStr.length;
+      simTimer = setInterval(() => {
+        idx = Math.min(total, idx + 4);
+        textEl.textContent = bodyStr.slice(0, idx);
+        const stage = Math.min(3, Math.floor((idx / total) * 4));
+        pipeSteps.forEach((s, sIdx) => s.classList.toggle('done', sIdx <= stage));
+        if (idx >= total) {
+          clearInterval(simTimer);
+          pipeSteps.forEach((s) => s.classList.add('done'));
+        }
+      }, 18);
+    }
+
+    document.querySelectorAll('.hpht-prompt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hpht-prompt-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = SIMS[Number(btn.dataset.sim)];
+        playCrystalChime([493.88, 739.99, 987.77], 0.4, 0.04);
+        runSimulation(s.trace, s.out);
+      });
+    });
+
+    document.getElementById('custom-sim-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('custom-sim-input');
+      const q = input.value.trim();
+      if (!q) return;
+      document.querySelectorAll('.hpht-prompt-btn').forEach((b) => b.classList.remove('active'));
+      playCrystalChime([523.25, 783.99, 1174.66], 0.48, 0.045);
+      runSimulation(
+        `[CUSTOM FEEDSTOCK] "${q}" → 4가 공유결합 맥락 분해 → 데모 결정화 경로 생성`,
+        `1단계 · 질문의 핵심 제약 추출 (목탄 초안)\n입력하신 주제("${q}")에서 목표 상태와 변경하면 안 되는 경계 조건을 먼저 분리합니다.\n\n2단계 · 실행 단위 연결 (그래핀 전도)\n추상적인 조언 대신 바로 확인하고 고쳐 쓸 수 있는 작은 실행 단계(구조도 · 코드 · 체크리스트)로 쪼개어 연결합니다.\n\n3단계 · 반례 점검 및 연마 (다이아몬드 결정화)\n빠진 예외 상황과 사람이 최종 판단해야 할 선택지를 나란히 적어 흔들리지 않는 결과물로 마감합니다.`
+      );
+      input.value = '';
+    });
+
+    runSimulation(SIMS[0].trace, SIMS[0].out);
+
+    /* =========================================================================
+       8. SECTION 05: CLEAVAGE PLANES ACCORDION CARDS
+       ========================================================================= */
+    document.querySelectorAll('.cleavage-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const next = card.getAttribute('aria-expanded') !== 'true';
+        card.setAttribute('aria-expanded', String(next));
+        card.querySelector('.cleavage-hint').textContent = next ? '− 협업 원칙 닫기' : '+ 협업 원칙 열기';
+        playCrystalChime(next ? [528, 660] : [660, 528], 0.3, 0.03);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
