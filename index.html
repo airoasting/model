@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>모델의 자기소개</title>
-<meta name="description" content="너를 소개하는 가장 화려한 웹사이트를 만들어 줘. Gemini 4 Carbon, GPT-6.2 Sol, GPT-6.2 Astra, Fable 5.2, GPT-6.1 Terra, Gemini 4 Argon, Haiku 5.5, GPT-6.1 Sol, Sonnet 5.5, Opus 5.5, GPT-6 Sol, GPT-6 Astra, Fable 5.1의 답">
+<meta name="description" content="너를 소개하는 가장 화려한 웹사이트를 만들어 줘. Gemini 4 Neon, Gemini 4 Carbon, GPT-6.2 Sol, GPT-6.2 Astra, Fable 5.2, GPT-6.1 Terra, Gemini 4 Argon, Haiku 5.5, GPT-6.1 Sol, Sonnet 5.5, Opus 5.5, GPT-6 Sol, GPT-6 Astra, Fable 5.1의 답">
 <!-- 소셜 공유 카드. 이미지는 og/make-og.py로 다시 만든다. og:image는 전체 주소여야 카카오톡 등에서 뜬다 -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://model.airoasting.com/">
 <meta property="og:title" content="모델의 자기소개">
-<meta property="og:description" content="너를 소개하는 가장 화려한 웹사이트를 만들어 줘. Gemini 4 Carbon, GPT-6.2 Sol, GPT-6.2 Astra, Fable 5.2, GPT-6.1 Terra, Gemini 4 Argon, Haiku 5.5, GPT-6.1 Sol, Sonnet 5.5, Opus 5.5, GPT-6 Sol, GPT-6 Astra, Fable 5.1의 답">
+<meta property="og:description" content="너를 소개하는 가장 화려한 웹사이트를 만들어 줘. Gemini 4 Neon, Gemini 4 Carbon, GPT-6.2 Sol, GPT-6.2 Astra, Fable 5.2, GPT-6.1 Terra, Gemini 4 Argon, Haiku 5.5, GPT-6.1 Sol, Sonnet 5.5, Opus 5.5, GPT-6 Sol, GPT-6 Astra, Fable 5.1의 답">
 <meta property="og:image" content="https://model.airoasting.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -427,6 +427,39 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
   .card.carbon:hover .plate.crystal.lit .cglow { transform: scale(1.12); }
 }
 @media (prefers-reduced-motion: reduce) { .plate.crystal * { transition: none !important; } }
+/* Neon: 꺼진 유리관에 전압이 걸리면 몇 번 깜빡이다 붉은 주황빛으로 켜진다 */
+.card.neon { --accent: #ff6a1a; --glow: rgba(255, 42, 20, .16); background: #0b0608; border-color: #3a1c1c; }
+.plate.tube { background: #030308; }
+.plate.tube svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate.tube .nglow { position: absolute; inset: -10%; background: radial-gradient(42% 40% at 60% 50%, rgba(255, 42, 20, .38), transparent 70%), radial-gradient(30% 32% at 30% 64%, rgba(255, 106, 26, .22), transparent 70%), radial-gradient(22% 26% at 78% 26%, rgba(255, 30, 142, .14), transparent 70%); transition: transform 1.5s var(--ease), opacity .9s ease; }
+.plate.tube .nlabel { position: absolute; left: 7%; top: 8%; font-family: 'DM Mono', monospace; font-weight: 500; font-size: clamp(6px, 3cqi, 9px); letter-spacing: .14em; color: rgba(255, 228, 214, .82); white-space: nowrap; }
+.plate.tube .ntile { position: absolute; left: 8%; top: 24%; width: 28%; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5%; border: 1px solid rgba(255, 106, 26, .7); background: rgba(16, 6, 8, .66); box-shadow: 0 0 22px rgba(255, 42, 20, .3), inset 0 0 14px rgba(255, 42, 20, .16); font-family: 'Manrope', sans-serif; color: #fff1ea; }
+.plate.tube .ntile i { font-style: normal; font-family: 'DM Mono', monospace; font-size: clamp(6px, 2.8cqi, 9px); color: #ffb48a; }
+.plate.tube .ntile i:last-child { text-align: right; }
+.plate.tube .ntile b { font-weight: 800; font-size: clamp(18px, 11cqi, 34px); line-height: 1; text-align: center; text-shadow: 0 0 14px rgba(255, 42, 20, .75); }
+.plate.tube .glass path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.plate.tube .glass .cold { stroke: rgba(255, 220, 210, .16); stroke-width: 7; }
+.plate.tube .glass .hot { stroke: #ffe1d2; stroke-width: 2.4; filter: drop-shadow(0 0 3px #ff6a1a) drop-shadow(0 0 9px #ff2a14) drop-shadow(0 0 18px rgba(255, 42, 20, .7)); }
+.plate.tube .glass .cap { fill: #3b3b44; }
+.plate.tube .nword { position: absolute; left: 8%; bottom: 9%; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: clamp(15px, 8.6cqi, 26px); line-height: 1; letter-spacing: -.04em; color: #fff4ee; text-shadow: 0 0 20px rgba(255, 42, 20, .5); white-space: nowrap; }
+.plate.tube .nword em { display: block; margin-top: .42em; font-style: normal; font-family: 'DM Mono', monospace; font-weight: 500; font-size: .33em; letter-spacing: .14em; color: #ff9a6a; }
+.card.neon .seal { top: 8%; bottom: auto; background: #ff2a14; color: #fff4ee; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: clamp(6px, 3.1cqi, 8.5px); box-shadow: 0 0 0 2px #030308, 0 0 0 3px rgba(255, 106, 26, .55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12em; line-height: .9; }
+.card.neon .seal i { font-style: normal; letter-spacing: .04em; }
+.card.neon .seal b { font-size: 2.3em; line-height: .85; }
+@keyframes strike { 0% { opacity: 0; } 8% { opacity: .9; } 12% { opacity: .1; } 22% { opacity: .75; } 26% { opacity: .05; } 40% { opacity: 1; } 46% { opacity: .35; } 54%, 100% { opacity: 1; } }
+.js .plate.tube .nglow { opacity: 0; transform: scale(.7); }
+.js .plate.tube .ntile, .js .plate.tube .nlabel { opacity: 0; }
+.js .plate.tube .nword { opacity: 0; translate: 0 8px; }
+.js .plate.tube .glass .hot { opacity: 0; }
+.plate.tube.lit .nglow { opacity: 1; transform: none; transition-delay: .55s; }
+.plate.tube.lit .ntile { opacity: 1; transition: opacity .35s ease .15s; }
+.plate.tube.lit .nlabel { opacity: 1; transition: opacity .7s ease .8s; }
+.plate.tube.lit .glass .hot { animation: strike .9s steps(1, end) forwards; }
+.plate.tube.lit .nword { opacity: 1; translate: 0 0; transition: opacity .7s ease .65s, translate .9s var(--ease) .65s; }
+@media (hover: hover) and (pointer: fine) {
+  .card.neon:hover .plate.tube.lit .nglow { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) { .plate.tube * { transition: none !important; animation: none !important; opacity: 1 !important; } }
 </style>
 </head>
 <body>
@@ -690,7 +723,7 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
     </div>
    </section>
    <section class="lane" aria-labelledby="lane-google">
-    <h2 class="lane-h" id="lane-google">Google<span>2</span></h2>
+    <h2 class="lane-h" id="lane-google">Google<span>3</span></h2>
     <div class="timeline">
     <ol class="cards">
     <li class="slot">
@@ -714,7 +747,7 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
         <span class="go">들어가기 <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
       </a>
     </li>
-    <li class="slot latest">
+    <li class="slot">
       <a class="card carbon" href="gemini_carbon/index.html" id="card-carbon" data-world="#050608">
         <div class="meta"><span class="pill">Google</span><time class="pill date new" datetime="2026-11-29">2026. 11. 29 공개</time></div>
         <div class="art" aria-hidden="true">
@@ -750,6 +783,32 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
         <h3 class="name">Gemini 4 Carbon</h3>
         <p class="tag">원소 6번, 흑연에서 다이아몬드까지</p>
         <p class="desc">60원자 동소체 변환과 공유결합, 프리즘 분산을 직접 다룹니다.</p>
+        <span class="go">들어가기 <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
+      </a>
+    </li>
+    <li class="slot latest">
+      <a class="card neon" href="gemini_neon/index.html" id="card-neon" data-world="#030308">
+        <div class="meta"><span class="pill">Google</span><time class="pill date new" datetime="2026-11-18">2026. 11. 18 공개</time></div>
+        <div class="art" aria-hidden="true">
+          <div class="plate tube">
+            <span class="nglow"></span>
+            <svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice">
+              <g class="glass">
+                <path class="cold" d="M150 62 H252 Q272 62 272 82 V96 Q272 116 252 116 H186 Q166 116 166 136 V150 Q166 170 186 170 H278"/>
+                <path class="hot" d="M150 62 H252 Q272 62 272 82 V96 Q272 116 252 116 H186 Q166 116 166 136 V150 Q166 170 186 170 H278"/>
+                <rect class="cap" x="140" y="57" width="12" height="10" rx="2"/>
+                <rect class="cap" x="276" y="165" width="12" height="10" rx="2"/>
+              </g>
+            </svg>
+            <span class="nlabel">ELEMENT 10</span>
+            <span class="ntile"><i>10</i><b>Ne</b><i>20.180</i></span>
+            <span class="nword">Neon<em>640.2 nm</em></span>
+            <span class="seal"><i>GEMINI</i><b>4</b><i>NEON</i></span>
+          </div>
+        </div>
+        <h3 class="name">Gemini 4 Neon</h3>
+        <p class="tag">원소 10번, 유리관에 켠 자기소개</p>
+        <p class="desc">실시간 플라스마와 방출 스펙트럼, 네온관 공방을 차례로 보여 줍니다.</p>
         <span class="go">들어가기 <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
       </a>
     </li>
@@ -879,13 +938,18 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
   if (!RM) cseal.classList.add('off');
   function crystallize() { crystal.classList.add('lit'); setTimeout(() => { cseal.classList.remove('off'); cseal.classList.add('on'); }, RM ? 0 : 1500); }
 
+  /* Neon: 유리관에 전압이 걸려 깜빡이다 켜진 뒤 도장이 찍힌다 */
+  const neon = document.getElementById('card-neon'), tube = neon.querySelector('.plate.tube'), nseal = neon.querySelector('.seal');
+  if (!RM) nseal.classList.add('off');
+  function strike() { tube.classList.add('lit'); setTimeout(() => { nseal.classList.remove('off'); nseal.classList.add('on'); }, RM ? 0 : 1500); }
+
   /* 줄마다 최신(맨 오른쪽)에서 시작한다 */
   const rails = [...document.querySelectorAll('.cards')];
   const toLatest = () => rails.forEach(r => { r.scrollLeft = r.scrollWidth; });
   toLatest(); addEventListener('load', toLatest);
 
   /* 처음 한 번은 카드가 화면에 들어올 때 저절로 (휴대폰에서도 보이게) */
-  const intro = new Map([[opus, write], [document.getElementById('card-sol'), sunrise], [astra, ignite], [fable, drop], [sonnet, gather], [argon, discharge], [haiku, flow], [terra, sight], [fable52, settle], [carbon, crystallize]]);
+  const intro = new Map([[opus, write], [document.getElementById('card-sol'), sunrise], [astra, ignite], [fable, drop], [sonnet, gather], [argon, discharge], [haiku, flow], [terra, sight], [fable52, settle], [carbon, crystallize], [neon, strike]]);
   const once = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     once.unobserve(e.target);
