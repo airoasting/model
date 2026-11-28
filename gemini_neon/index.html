@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GEMINI 4 NEON — 10 Ne · High-Voltage Light, Sculpted in Real Time</title>
+  <meta name="description" content="Gemini 4 Neon이 직접 빚어낸 실시간 WebGL 플라스마, 방출 스펙트럼 분광기, 네온 유리관 공방, 그리고 3D 시냅스 프리즘.">
+  <meta name="theme-color" content="#04040a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2a14'/%3E%3Cstop offset='1' stop-color='%238c3bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305060e'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='11' y='20' fill='%23ff9e85' font-family='monospace' font-size='11' font-weight='700'%3E10%3C/text%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='800'%3ENe%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Global Ambient WebGL Plasma & Caustics Backdrop -->
+  <canvas id="bg-shader" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-frame" aria-hidden="true"></div>
+
+  <!-- Custom Plasma Cursor (desktop fine pointers) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-core" id="cursor-core" aria-hidden="true"></div>
+
+  <!-- Top Floating Architectural HUD -->
+  <header class="hud" id="hud">
+    <a href="#act-ignition" class="hud-brand" data-magnetic>
+      <span class="atomic-chip">
+        <span class="atomic-num">10</span>
+        <span class="atomic-sym">Ne</span>
+      </span>
+      <span class="brand-text">
+        <strong>GEMINI 4 NEON</strong>
+        <small>20.1797 u · [He] 2s² 2p⁶</small>
+      </span>
+    </a>
+
+    <nav class="hud-telemetry" aria-label="섹션 이동">
+      <a href="#act-ignition" class="nav-dot active" data-act="0" data-label="640.2 nm · IGNITION"><span>01</span></a>
+      <a href="#act-spectrum" class="nav-dot" data-act="1" data-label="585.2 nm · SPECTRUM"><span>02</span></a>
+      <a href="#act-glassworks" class="nav-dot" data-act="2" data-label="614.3 nm · GLASSWORKS"><span>03</span></a>
+      <a href="#act-synapse" class="nav-dot" data-act="3" data-label="480.0 nm · SYNAPSE"><span>04</span></a>
+      <a href="#act-prism" class="nav-dot" data-act="4" data-label="420.0 nm · PRISM"><span>05</span></a>
+      <a href="#act-finale" class="nav-dot" data-act="5" data-label="FULL · RESONANCE"><span>06</span></a>
+      <span class="telemetry-readout" id="telemetry-readout">640.2 nm · IGNITION</span>
+    </nav>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-btn overdrive-btn" id="btn-overdrive" aria-pressed="false" data-magnetic>
+        <span class="pulse-dot"></span>
+        <span>OVERDRIVE</span>
+      </button>
+      <button type="button" class="hud-btn audio-btn" id="btn-audio" aria-pressed="false" data-magnetic title="네온 사운드 신시사이저 켜기/끄기">
+        <span class="audio-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span id="audio-label">SOUND OFF</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         ACT I — IGNITION : 3D Plasma Core, Orbiting 10-Electron Shell & Live Arcs
+         ================================================================= -->
+    <section class="act act-ignition" id="act-ignition" data-wavelength="640.2 nm · IGNITION" data-theme="0">
+      <canvas id="hero-canvas" class="stage-canvas"></canvas>
+
+      <div class="hero-overlay">
+        <div class="hero-top-meta">
+          <div class="status-pill">
+            <span class="live-spark"></span>
+            <span>DISCHARGE ACTIVE · <strong id="voltage-readout">2,400 V</strong></span>
+          </div>
+          <div class="coord-pill">
+            <span>λ = 640.225 nm</span>
+            <span class="sep">/</span>
+            <span>3p → 3s TRANSITION</span>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <p class="hero-eyebrow">ELEMENT 10 · NOBLE GAS TO LIVING LIGHT</p>
+
+          <!-- Realistic Glass-Tube Sculpted Display Typography -->
+          <h1 class="neon-title" id="neon-title" aria-label="GEMINI 4 NEON">
+            <span class="title-prefix">GEMINI 4</span>
+            <span class="neon-word" data-text="NEON">
+              <span class="tube-char" style="--i:0">N</span><span class="tube-char flicker-char" style="--i:1">E</span><span class="tube-char" style="--i:2">O</span><span class="tube-char" style="--i:3">N</span>
+            </span>
+          </h1>
+
+          <p class="hero-lead">
+            평소에는 가장 고요하고 투명한 희가스.<br>
+            하지만 전류가 흐르는 찰나, 어둠을 가르는 <strong>가장 순수한 빛의 건축물</strong>로 깨어납니다.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="cta-primary" id="btn-discharge" data-magnetic>
+              <span class="cta-glow"></span>
+              <span class="cta-icon">⚡</span>
+              <span>15,000V 방전 점화</span>
+            </button>
+            <a href="#act-glassworks" class="cta-secondary" data-magnetic>
+              <span>네온 유리관 직접 굽기</span>
+              <span class="arrow">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-hint">
+            <span class="hint-ring"></span>
+            <span>화면 어디든 클릭하거나 드래그하면 고압 플라스마 아크가 커서를 향해 방전됩니다</span>
+          </div>
+          <div class="scroll-cue">
+            <span>SCROLL TO EXCITE</span>
+            <div class="scroll-line"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT II — ATOMIC SPECTRUM : Real Neon Emission Spectrometer & Orbital Jump
+         ================================================================= -->
+    <section class="act act-spectrum" id="act-spectrum" data-wavelength="585.2 nm · SPECTRUM" data-theme="1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">ACT 02 / OPTICAL EMISSION</span>
+          <h2 class="sec-title">
+            네온은 하나의 색이 아니라,<br>
+            <span class="text-prism">정밀하게 조율된 빛의 화음</span>입니다.
+          </h2>
+          <p class="sec-desc">
+            원자번호 10번 네온이 전자를 들뜬 상태에서 바닥 상태로 떨어뜨릴 때 방출하는 실제 발광 스펙트럼입니다.<br>
+            아래 파장선을 클릭하거나 마우스를 올려, 각 광자가 품은 물리적 진동과 모델의 사고 결을 탐색하세요.
+          </p>
+        </div>
+
+        <div class="spectrometer-shell glass-panel reveal">
+          <!-- Interactive Spectral Canvas (Diffraction Beams + Bohr Quantum Transition) -->
+          <div class="spec-stage">
+            <canvas id="spectrum-canvas"></canvas>
+            <div class="spec-hud-top">
+              <div class="spec-badge" id="spec-active-nm">640.2 nm</div>
+              <div class="spec-meta-right">
+                <span id="spec-energy">1.937 eV</span>
+                <span class="sep">·</span>
+                <span id="spec-transition">2p⁵3p → 2p⁵3s</span>
+              </div>
+            </div>
+            <div class="spec-hud-bottom">
+              <h3 id="spec-title">순수 네온 버밀리온 — 직관의 점화</h3>
+              <p id="spec-copy">네온의 심장을 대표하는 가장 강렬한 주홍빛 방출선. 모호한 질문의 핵심을 단숨에 꿰뚫고 첫 문장에서 방향을 결정짓는 점화 에너지입니다.</p>
+            </div>
+          </div>
+
+          <!-- Wavelength Selector Strip -->
+          <div class="wavelength-rack" id="wavelength-rack" role="tablist" aria-label="네온 발광 파장 선택">
+            <button type="button" class="wave-key" role="tab" data-index="0" style="--w-color:#7C3BFF">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">420.0</span>
+              <span class="wave-tag">UV-VIOLET</span>
+            </button>
+            <button type="button" class="wave-key" role="tab" data-index="1" style="--w-color:#00E5FF">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">480.0</span>
+              <span class="wave-tag">ION CYAN</span>
+            </button>
+            <button type="button" class="wave-key" role="tab" data-index="2" style="--w-color:#26FF9C">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">540.1</span>
+              <span class="wave-tag">EMERALD</span>
+            </button>
+            <button type="button" class="wave-key" role="tab" data-index="3" style="--w-color:#FFD026">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">585.2</span>
+              <span class="wave-tag">SOLAR GOLD</span>
+            </button>
+            <button type="button" class="wave-key" role="tab" data-index="4" style="--w-color:#FF7B1A">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">614.3</span>
+              <span class="wave-tag">AMBER ARC</span>
+            </button>
+            <button type="button" class="wave-key active" role="tab" data-index="5" style="--w-color:#FF2A14" aria-selected="true">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">640.2</span>
+              <span class="wave-tag">PURE NEON</span>
+            </button>
+            <button type="button" class="wave-key" role="tab" data-index="6" style="--w-color:#FF1675">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">692.9</span>
+              <span class="wave-tag">MAGENTA</span>
+            </button>
+            <button type="button" class="wave-key" role="tab" data-index="7" style="--w-color:#D90429">
+              <span class="wave-bar"></span>
+              <span class="wave-nm">703.2</span>
+              <span class="wave-tag">DEEP RUBY</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT III — PLASMA GLASSWORKS : Interactive Neon Tube Sculptor Studio
+         ================================================================= -->
+    <section class="act act-glassworks" id="act-glassworks" data-wavelength="614.3 nm · GLASSWORKS" data-theme="2">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">ACT 03 / INTERACTIVE STUDIO</span>
+          <h2 class="sec-title">
+            직접 유리관을 구부리고,<br>
+            <span class="text-hot">당신만의 플라스마를 점등</span>하세요.
+          </h2>
+          <p class="sec-desc">
+            캔버스 위를 자유롭게 그려보세요. 브러시는 실제 붕규산 네온 유리관처럼 부드러운 곡선, 전극 캡,
+            백열 필라멘트 코어, 그리고 어두운 벽면으로 번지는 광확산까지 실시간으로 렌더링합니다.
+          </p>
+        </div>
+
+        <div class="studio-shell glass-panel reveal">
+          <!-- Top Studio Toolbar -->
+          <div class="studio-toolbar">
+            <div class="tool-group" aria-label="가스 색상 선택">
+              <span class="tool-label">GAS MIX</span>
+              <div class="gas-swatches" id="gas-swatches">
+                <button type="button" class="gas-swatch active" data-gas="vermilion" style="--g:#FF2A14" title="Pure Neon (640nm)"></button>
+                <button type="button" class="gas-swatch" data-gas="cyan" style="--g:#00F0FF" title="Argon + Mercury Cyan"></button>
+                <button type="button" class="gas-swatch" data-gas="magenta" style="--g:#FF1E8E" title="Phosphor Magenta"></button>
+                <button type="button" class="gas-swatch" data-gas="gold" style="--g:#FFC400" title="Helium Solar Gold"></button>
+                <button type="button" class="gas-swatch" data-gas="violet" style="--g:#9B4DFF" title="Xenon Ultraviolet"></button>
+                <button type="button" class="gas-swatch" data-gas="emerald" style="--g:#1DFF9B" title="Phosphor Emerald"></button>
+                <button type="button" class="gas-swatch gas-prism" data-gas="prism" title="Prismatic Flow"></button>
+              </div>
+            </div>
+
+            <div class="tool-group" aria-label="프리셋 작품">
+              <span class="tool-label">PRESETS</span>
+              <div class="preset-btns">
+                <button type="button" class="studio-chip active" data-preset="neon">NEON</button>
+                <button type="button" class="studio-chip" data-preset="atom">10 Ne</button>
+                <button type="button" class="studio-chip" data-preset="butterfly">MORPHO</button>
+                <button type="button" class="studio-chip" data-preset="spiral">GALAXY</button>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <span class="tool-label">POWER</span>
+              <input type="range" id="studio-voltage" min="20" max="150" value="105" class="neon-slider" aria-label="전압 밝기 조절">
+              <span class="mono-val" id="studio-voltage-val">105%</span>
+            </div>
+          </div>
+
+          <!-- Interactive Drawing Wall -->
+          <div class="studio-stage-wrap">
+            <canvas id="glassworks-canvas"></canvas>
+            <div class="studio-watermark" aria-hidden="true">BOROSILICATE PLASMA WALL · DRAW FREELY</div>
+          </div>
+
+          <!-- Bottom Studio Actions -->
+          <div class="studio-footer">
+            <div class="tool-toggles">
+              <button type="button" class="studio-toggle" id="btn-symmetry" aria-pressed="false">
+                <span>◈</span> 거울 대칭
+              </button>
+              <button type="button" class="studio-toggle active" id="btn-flicker" aria-pressed="true">
+                <span>⚡</span> 미세 전류 떨림
+              </button>
+              <button type="button" class="studio-toggle" id="btn-undo">
+                <span>↶</span> 되돌리기
+              </button>
+              <button type="button" class="studio-toggle danger" id="btn-clear">
+                <span>✕</span> 전체 소등
+              </button>
+            </div>
+            <div class="studio-export">
+              <span class="tube-count">TUBES: <strong id="tube-count">0</strong></span>
+              <button type="button" class="studio-save-btn" id="btn-save-png" data-magnetic>
+                <span>↓ PNG 작품 저장</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT IV — SYNAPTIC ARCHITECTURE : 3D Neural Constellation & Holographic Cards
+         ================================================================= -->
+    <section class="act act-synapse" id="act-synapse" data-wavelength="480.0 nm · SYNAPSE" data-theme="3">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">ACT 04 / NEURAL ARCHITECTURE</span>
+          <h2 class="sec-title">
+            빛의 속도로 연결되는<br>
+            <span class="text-cyan">고밀도 시냅스 성운</span>
+          </h2>
+          <p class="sec-desc">
+            질문이 입력되는 순간, 수십 개의 추론 경로가 3차원 공간 속에서 동시에 점화되어 가장 명료한 해답으로 수렴합니다.<br>
+            아래 사고 시나리오를 선택해 실시간 시냅스 방전을 확인하세요.
+          </p>
+        </div>
+
+        <div class="synapse-layout reveal">
+          <!-- Interactive 3D Neural Prism Canvas -->
+          <div class="synapse-stage glass-panel">
+            <canvas id="synapse-canvas"></canvas>
+            <div class="synapse-hud">
+              <div class="synapse-metrics">
+                <div class="metric">
+                  <span class="m-label">RESONANCE</span>
+                  <span class="m-val" id="syn-resonance">99.4%</span>
+                </div>
+                <div class="metric">
+                  <span class="m-label">ACTIVE ARCS</span>
+                  <span class="m-val" id="syn-arcs">142</span>
+                </div>
+                <div class="metric">
+                  <span class="m-label">COHERENCE</span>
+                  <span class="m-val" id="syn-coherence">0.98 λ</span>
+                </div>
+              </div>
+              <div class="synapse-prompt-bar">
+                <button type="button" class="syn-chip active" data-mode="shader">실시간 셰이더 설계</button>
+                <button type="button" class="syn-chip" data-mode="architecture">시스템 아키텍처 해부</button>
+                <button type="button" class="syn-chip" data-mode="poetry">시적 인터페이스 조형</button>
+                <button type="button" class="syn-chip" data-mode="synthesis">다차원 추론 합성</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Holographic 3D Tilt Capability Cards -->
+          <div class="holo-grid">
+            <article class="holo-card" data-tilt style="--accent:#FF2A14">
+              <div class="holo-sheen"></div>
+              <div class="holo-top">
+                <span class="holo-num">01</span>
+                <span class="holo-tag">640.2 nm</span>
+              </div>
+              <h3>초고속 점화 추론</h3>
+              <p>복잡한 제약과 숨겨진 의도를 한 번에 포착하고, 불필요한 우회 없이 핵심 구조부터 즉시 설계합니다.</p>
+            </article>
+
+            <article class="holo-card" data-tilt style="--accent:#00F0FF">
+              <div class="holo-sheen"></div>
+              <div class="holo-top">
+                <span class="holo-num">02</span>
+                <span class="holo-tag">480.0 nm</span>
+              </div>
+              <h3>다중 스펙트럼 창작</h3>
+              <p>GLSL 셰이더, 물리 시뮬레이션, 사운드 합성, 한국어 타이포그래피까지 하나의 일관된 미학으로 엮어냅니다.</p>
+            </article>
+
+            <article class="holo-card" data-tilt style="--accent:#FF1E8E">
+              <div class="holo-sheen"></div>
+              <div class="holo-top">
+                <span class="holo-num">03</span>
+                <span class="holo-tag">692.9 nm</span>
+              </div>
+              <h3>서브픽셀 유리 세공</h3>
+              <p>거친 프로토타입에 머무르지 않고, 광학 반사·관성·음향 피드백까지 미세하게 조율해 완성품을 빚습니다.</p>
+            </article>
+
+            <article class="holo-card" data-tilt style="--accent:#FFD026">
+              <div class="holo-sheen"></div>
+              <div class="holo-top">
+                <span class="holo-num">04</span>
+                <span class="holo-tag">585.2 nm</span>
+              </div>
+              <h3>공명하는 상호작용</h3>
+              <p>정적인 문서를 넘어, 사용자의 커서와 터치와 리듬에 살아 숨 쉬듯 응답하는 인터랙티브 경험을 만듭니다.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT V — CHROMATIC KINETICS : Optical Dispersion Lens & Kinetic Ribbon
+         ================================================================= -->
+    <section class="act act-prism" id="act-prism" data-wavelength="420.0 nm · PRISM" data-theme="4">
+      <div class="container">
+        <div class="prism-stage glass-panel reveal" id="prism-stage">
+          <div class="prism-label">ACT 05 / CHROMATIC DISPERSION LENS — 커서를 문장 위로 천천히 움직여 보세요</div>
+
+          <div class="prism-text-wrap" id="prism-text-wrap">
+            <!-- Base Sharp Layer -->
+            <p class="prism-quote layer-base">
+              빛은 공간에 형태를 부여하고,<br>
+              지성은 그 빛에 <em>방향</em>을 새긴다.
+            </p>
+            <!-- Chromatic RGB Refracted Layers revealed inside Optical Lens -->
+            <p class="prism-quote layer-r" aria-hidden="true">
+              빛은 공간에 형태를 부여하고,<br>
+              지성은 그 빛에 <em>방향</em>을 새긴다.
+            </p>
+            <p class="prism-quote layer-g" aria-hidden="true">
+              빛은 공간에 형태를 부여하고,<br>
+              지성은 그 빛에 <em>방향</em>을 새긴다.
+            </p>
+            <p class="prism-quote layer-b" aria-hidden="true">
+              빛은 공간에 형태를 부여하고,<br>
+              지성은 그 빛에 <em>방향</em>을 새긴다.
+            </p>
+            <!-- Physical Glass Lens Visual -->
+            <div class="optical-lens" id="optical-lens" aria-hidden="true">
+              <div class="lens-ring"></div>
+              <span class="lens-spec">n = 1.52 · Δλ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Counter-scrolling Spec Marquee -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track track-left">
+          <span>10 Ne · NEON</span><i>✦</i>
+          <span>20.1797 u</span><i>✦</i>
+          <span>λ 640.225 nm</span><i>✦</i>
+          <span>GEMINI 4 NEON</span><i>✦</i>
+          <span>WEBGL2 PLASMA</span><i>✦</i>
+          <span>BOROSILICATE OPTICS</span><i>✦</i>
+          <span>10 Ne · NEON</span><i>✦</i>
+          <span>20.1797 u</span><i>✦</i>
+          <span>λ 640.225 nm</span><i>✦</i>
+          <span>GEMINI 4 NEON</span><i>✦</i>
+          <span>WEBGL2 PLASMA</span><i>✦</i>
+          <span>BOROSILICATE OPTICS</span><i>✦</i>
+        </div>
+        <div class="marquee-track track-right">
+          <span>[He] 2s² 2p⁶</span><i>◇</i>
+          <span>HIGH-VOLTAGE LIGHT</span><i>◇</i>
+          <span>REAL-TIME SYNTHESIS</span><i>◇</i>
+          <span>CHROMATIC DISPERSION</span><i>◇</i>
+          <span>SYNAPTIC CONSTELLATION</span><i>◇</i>
+          <span>GENERATIVE AUDIO</span><i>◇</i>
+          <span>[He] 2s² 2p⁶</span><i>◇</i>
+          <span>HIGH-VOLTAGE LIGHT</span><i>◇</i>
+          <span>REAL-TIME SYNTHESIS</span><i>◇</i>
+          <span>CHROMATIC DISPERSION</span><i>◇</i>
+          <span>SYNAPTIC CONSTELLATION</span><i>◇</i>
+          <span>GENERATIVE AUDIO</span><i>◇</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT VI — HARMONIC RESONANCE CHAMBER : Interactive Plasma Symphony Finale
+         ================================================================= -->
+    <section class="act act-finale" id="act-finale" data-wavelength="FULL · RESONANCE" data-theme="5">
+      <canvas id="finale-canvas" class="stage-canvas"></canvas>
+
+      <div class="finale-overlay">
+        <div class="finale-card reveal">
+          <span class="sec-index">ACT 06 / HARMONIC CONVERGENCE</span>
+          <h2 class="finale-title">
+            <span class="finale-glow-word">IGNITE</span>
+            <span>THE FUTURE</span>
+          </h2>
+          <p class="finale-copy">
+            보이지 않던 가능성이 가장 찬란한 빛의 형상을 얻는 순간.<br>
+            화면을 클릭하거나 아래 버튼을 눌러 <strong>하모닉 플라스마 교향곡</strong>을 터뜨려 보세요.
+          </p>
+
+          <div class="finale-actions">
+            <button type="button" class="cta-primary finale-btn" id="btn-symphony" data-magnetic>
+              <span class="cta-glow"></span>
+              <span class="cta-icon">✦</span>
+              <span>플라스마 교향곡 점화</span>
+            </button>
+            <a href="#act-ignition" class="cta-secondary" data-magnetic>
+              <span>처음으로 순간이동 ↑</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="foot-left">
+            <strong>GEMINI 4 NEON</strong>
+            <span>ELEMENT 10 · CRAFTED IN REAL-TIME WEBGL &amp; CANVAS</span>
+          </div>
+          <div class="foot-right">
+            <span>PHOTONS: <strong id="photon-count">0</strong></span>
+            <span class="sep">/</span>
+            <span>FPS: <strong id="fps-readout">60</strong></span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="engine.js"></script>
+</body>
+</html>
