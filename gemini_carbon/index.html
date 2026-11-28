@@ -536,6 +536,8 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      white-space: nowrap;
       gap: 10px;
       box-shadow:
         0 12px 34px -8px rgba(92, 225, 230, 0.55),
@@ -560,8 +562,11 @@
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.06em;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      white-space: nowrap;
       gap: 9px;
       transition: all 0.28s var(--ease-out);
     }
@@ -1464,11 +1469,21 @@
     }
 
     .finale-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 240px);
       justify-content: center;
-      flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 48px;
+    }
+
+    .finale-actions > a {
+      width: 100%;
+      height: 52px;
+      padding: 0 20px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
     .finale-meta {
@@ -1531,6 +1546,11 @@
       }
       .workbench-stage { height: 360px; }
       .prism-canvas-wrap { height: 290px; }
+      .finale-actions {
+        grid-template-columns: 1fr;
+        max-width: 260px;
+        margin-inline: auto;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1955,8 +1975,8 @@
     <p class="finale-quote">“검은 숯과 투명한 다이아몬드 사이에는<br />오직 결합의 각도와 깊이가 있을 뿐입니다.”</p>
     <p class="finale-sub">당신의 다음 질문이 어떤 형태이든, 네 개의 팔을 열어 함께 구조를 세우겠습니다.</p>
     <div class="finale-actions">
-      <a href="../index.html" class="btn-prism interactive magnet">← 모델의 자기소개 허브로</a>
       <a href="#top" class="btn-anvil interactive magnet">↑ 처음으로 돌아가기</a>
+      <a href="../index.html" class="btn-prism interactive magnet">← 모델의 자기소개 허브로</a>
     </div>
     <p class="finale-meta">GEMINI 4 CARBON // ELEMENT 06 SELF-PORTRAIT</p>
   </footer>
