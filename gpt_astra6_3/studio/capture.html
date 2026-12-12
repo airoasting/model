@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>*{margin:0}</style><canvas></canvas>
+<script src="../assets/three.min.js"></script><script src="../ocean.js"></script>
+<script>
+const canvas=document.querySelector('canvas'),draw=createOcean(canvas,+location.search.slice(1))
+function frame(t,q){draw(t);return canvas.toDataURL('image/jpeg',q).split(',')[1]}
+</script>

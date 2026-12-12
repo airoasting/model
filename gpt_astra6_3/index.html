@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPT-6.3 Astra · 물음고기 | 오케스트라 뮤직비디오</title>
+<meta name="description" content="붉은 물고기가 해를 지나 푸른 물속으로 헤엄칩니다. GPT-6.3 Astra의 44초 오케스트라 뮤직비디오 〈물음고기〉.">
+<meta property="og:title" content="물음고기 · GPT-6.3 Astra">
+<meta property="og:description" content="현악기와 목관악기의 선율을 따라 헤엄치는 물고기들. 44초 오케스트라 뮤직비디오.">
+<meta property="og:image" content="https://model.airoasting.com/gpt_astra6_3/assets/film-still.jpg">
+<link rel="stylesheet" href="theater.css?v=clean3">
+</head>
+<body>
+<main>
+<header>
+ <a class="back" href="../index.html#card-astra63" aria-label="모델의 자기소개 목록으로"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>모델의 자기소개</span></a>
+ <h1 class="model">GPT-6.3 <em>Astra</em></h1>
+ <a href="Astra-6.3.mp4?v=orchestra-v2" download="Astra-6.3-Orchestra-v2.mp4" aria-label="MP4 저장"><span>MP4 저장</span> <svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+</header>
+<section id="stage" class="idle" aria-label="물음고기 오케스트라 뮤직비디오">
+ <video id="film" src="Astra-6.3.mp4?v=orchestra-v2" poster="assets/film-still.jpg?v=2" playsinline preload="metadata" controls></video>
+ <audio id="track" src="assets/score.m4a?v=orchestra-v2" preload="none"></audio>
+ <canvas id="live" hidden aria-label="실시간 Three.js 애니메이션"></canvas>
+ <button id="screen" aria-label="재생"></button>
+ <div id="controls">
+  <button id="play" aria-label="재생"><svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg></button>
+  <time id="now">0:00</time>
+  <input id="seek" type="range" min="0" max="44" step="0.01" value="0" aria-label="재생 위치" aria-valuetext="44초 중 0초">
+  <time>0:44</time>
+  <button id="sound" aria-label="음소거"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+  <button id="full" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ </div>
+ <p id="notice" role="status" hidden></p>
+</section>
+<footer>
+ <div class="bar">
+  <h2 id="cue-title">장면 선택</h2>
+  <div id="modes" role="group" aria-label="재생 방식">
+   <button id="mp4" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>MP4 영상</button>
+   <button id="webgl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>실시간 3D</button>
+  </div>
+ </div>
+ <nav id="chapters" aria-labelledby="cue-title">
+  <button data-start="0" aria-label="0초부터 첫 물결 재생"><img src="assets/cue-0.jpg?v=2" width="640" height="360" alt=""><span>첫 물결<time>0:00</time></span></button>
+  <button data-start="8" aria-label="8초부터 교차 재생"><img src="assets/cue-1.jpg?v=2" width="640" height="360" alt=""><span>교차<time>0:08</time></span></button>
+  <button data-start="12" aria-label="12초부터 유영 재생"><img src="assets/cue-2.jpg?v=2" width="640" height="360" alt=""><span>유영<time>0:12</time></span></button>
+  <button data-start="20" aria-label="20초부터 붉은 구슬 재생"><img src="assets/cue-3.jpg?v=2" width="640" height="360" alt=""><span>붉은 구슬<time>0:20</time></span></button>
+  <button data-start="24" aria-label="24초부터 합주 재생"><img src="assets/cue-ensemble.jpg?v=2" width="640" height="360" alt=""><span>합주<time>0:24</time></span></button>
+  <button data-start="32" aria-label="32초부터 귀환 재생"><img src="assets/cue-4.jpg?v=2" width="640" height="360" alt=""><span>귀환<time>0:32</time></span></button>
+ </nav>
+ <form hidden id="encore">
+  <label for="word">앙코르에서 물고기가 그릴 글자</label>
+  <input id="word" required maxlength="3" placeholder="세 글자 이내" autocomplete="off" aria-label="군무로 쓸 세 글자 이내의 말">
+  <button type="submit">앙코르 ↗</button>
+ </form>
+</footer>
+</main>
+<script src="assets/three.min.js"></script>
+<script src="ocean.js?v=orchestra-v2"></script>
+<script src="player.js?v=clean3"></script>
+</body>
+</html>
