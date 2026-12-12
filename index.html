@@ -384,7 +384,7 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
   .seal.on { animation: none; }
 }
 .card.astra62 { --accent: #ff9b74; --glow: rgba(255,118,64,.14); background: #191511; border-color: #40352c; }
-.plate.astra-optic { background: #1635ad; }
+.plate.astra-optic { width: 100%; aspect-ratio: 16 / 9; background: #10100f; }
 .plate.astra-optic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .card.sol62 { --accent: #ffbd82; --glow: rgba(249, 135, 61, .17); background: #271a14; border-color: #51362b; }
@@ -461,14 +461,6 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .plate.tube * { transition: none !important; animation: none !important; opacity: 1 !important; } }
 
-.astra-film-link { position:absolute; z-index:1; right:var(--s3); bottom:var(--s3); color:#ffb18e; font-size:.9rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-#card-astra62 .go svg { display:none; }
-.astra-film-dialog { width:min(96vw,1080px,calc((100dvh - 95px) * 16 / 9)); max-width:none; padding:0; border:1px solid #4a4038; background:#10100f; color:#f1eade; }
-.astra-film-dialog::backdrop { background:rgb(5 5 6 / 84%); }
-.astra-film-dialog header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; }
-.astra-film-dialog h2 { margin:0; font-size:1rem; font-weight:600; line-height:1.3; }
-.astra-film-dialog button { background:transparent; border:1px solid #756c65; padding:4px 10px; color:inherit; cursor:pointer; }
-.astra-film-dialog iframe { display:block; border:0; width:100%; aspect-ratio:16/9; }
 </style>
 </head>
 <body>
@@ -709,15 +701,14 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
       </a>
     </li>
     <li class="slot latest">
-      <a class="card astra62" href="gpt_astra6_2/index.html" id="card-astra62" data-world="#f8f7f2">
+      <a class="card astra62" href="gpt_astra6_2/index.html#intro-film" id="card-astra62" data-world="#f8f7f2">
         <div class="meta"><span class="pill">OpenAI</span><time class="pill date new" datetime="2026-11-17">2026. 11. 17 공개</time></div>
-        <div class="art" aria-hidden="true"><div class="plate astra-optic"><img src="gpt_astra6_2/assets/paper-lamp.webp" alt="" decoding="async"></div></div>
+        <div class="art" aria-hidden="true"><div class="plate astra-optic"><img src="videos/6.2%20Astra/cover.jpg" alt="" decoding="async"></div></div>
         <h3 class="name">GPT-6.2 Astra</h3>
-        <p class="tag">저는 고쳐 쓸 수 있는 답을 만듭니다.</p>
-        <p class="desc">Astra와 Sol의 쓰임을 비교하고 실제로 접을 도안을 인쇄합니다.</p>
-        <span class="go">들어가기 <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
+        <p class="tag">저는 코덱스입니다.</p>
+        <p class="desc">LP의 홈이 금빛 현으로 이어지는 36초 오케스트라 뮤직비디오입니다.</p>
+        <span class="go">소개 영상 보기 <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
       </a>
-      <a class="astra-film-link" href="videos/6.2%20Astra/index.html" aria-label="6.2 Astra 소개 영상 보기">소개 영상 보기</a>
     </li>
     <li class="slot latest">
       <a class="card sol62" href="gpt_sol6_2/index.html" id="card-sol62" data-world="#fcf6e9">
@@ -992,25 +983,5 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
 })();
 </script>
 
-<dialog class="astra-film-dialog" aria-labelledby="astra-film-title">
-  <header><h2 id="astra-film-title">6.2 Astra · 저는 코덱스입니다</h2><button type="button" autofocus>닫기</button></header>
-  <iframe title="6.2 Astra 뮤직비디오 플레이어" allowfullscreen></iframe>
-</dialog>
-<script>
-(() => {
-  const link = document.querySelector('.astra-film-link');
-  const dialog = document.querySelector('.astra-film-dialog');
-  const player = dialog.querySelector('iframe');
-  if (typeof dialog.showModal !== 'function') return;
-  link.addEventListener('click', event => {
-    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    player.src = link.href;
-    dialog.showModal();
-  });
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => { player.removeAttribute('src'); link.focus(); });
-})();
-</script>
 </body>
 </html>

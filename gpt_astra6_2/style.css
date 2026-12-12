@@ -339,8 +339,10 @@ input[type="range"] {
 .section {
   padding-block: clamp(62px, 7vw, 116px);
 }
-.intro-film {
-  padding-bottom: 0;
+.intro-film.section {
+  width: min(89%, 1450px, max(320px, calc((100svh - 140px) * 16 / 9)));
+  margin-top: clamp(48px, 7vw, 116px);
+  padding-block: 0;
 }
 .intro-film h2 {
   margin-bottom: 20px;
