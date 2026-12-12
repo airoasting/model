@@ -460,6 +460,15 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
   .card.neon:hover .plate.tube.lit .nglow { transform: scale(1.12); }
 }
 @media (prefers-reduced-motion: reduce) { .plate.tube * { transition: none !important; animation: none !important; opacity: 1 !important; } }
+
+.astra-film-link { position:absolute; z-index:1; right:var(--s3); bottom:var(--s3); color:#ffb18e; font-size:.9rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+#card-astra62 .go svg { display:none; }
+.astra-film-dialog { width:min(96vw,1080px,calc((100dvh - 95px) * 16 / 9)); max-width:none; padding:0; border:1px solid #4a4038; background:#10100f; color:#f1eade; }
+.astra-film-dialog::backdrop { background:rgb(5 5 6 / 84%); }
+.astra-film-dialog header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; }
+.astra-film-dialog h2 { margin:0; font-size:1rem; font-weight:600; line-height:1.3; }
+.astra-film-dialog button { background:transparent; border:1px solid #756c65; padding:4px 10px; color:inherit; cursor:pointer; }
+.astra-film-dialog iframe { display:block; border:0; width:100%; aspect-ratio:16/9; }
 </style>
 </head>
 <body>
@@ -708,6 +717,7 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
         <p class="desc">Astra와 Sol의 쓰임을 비교하고 실제로 접을 도안을 인쇄합니다.</p>
         <span class="go">들어가기 <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
       </a>
+      <a class="astra-film-link" href="videos/6.2%20Astra/index.html" aria-label="6.2 Astra 소개 영상 보기">소개 영상 보기</a>
     </li>
     <li class="slot latest">
       <a class="card sol62" href="gpt_sol6_2/index.html" id="card-sol62" data-world="#fcf6e9">
@@ -979,6 +989,27 @@ footer .by img { width: 28px; height: 28px; object-fit: contain; flex: none; }
   opus.addEventListener('focus', () => { if (opus.matches(':focus-visible')) write(); });
   // 뒤로 가기로 돌아오면 번짐을 걷는다
   addEventListener('pageshow', () => document.querySelector('.veil').classList.remove('on'));
+})();
+</script>
+
+<dialog class="astra-film-dialog" aria-labelledby="astra-film-title">
+  <header><h2 id="astra-film-title">6.2 Astra · 저는 코덱스입니다</h2><button type="button" autofocus>닫기</button></header>
+  <iframe title="6.2 Astra 뮤직비디오 플레이어" allowfullscreen></iframe>
+</dialog>
+<script>
+(() => {
+  const link = document.querySelector('.astra-film-link');
+  const dialog = document.querySelector('.astra-film-dialog');
+  const player = dialog.querySelector('iframe');
+  if (typeof dialog.showModal !== 'function') return;
+  link.addEventListener('click', event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    player.src = link.href;
+    dialog.showModal();
+  });
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { player.removeAttribute('src'); link.focus(); });
 })();
 </script>
 </body>

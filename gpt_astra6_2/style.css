@@ -339,6 +339,21 @@ input[type="range"] {
 .section {
   padding-block: clamp(62px, 7vw, 116px);
 }
+.intro-film {
+  padding-bottom: 0;
+}
+.intro-film h2 {
+  margin-bottom: 20px;
+  font-size: clamp(1.65rem, 3vw, 3rem);
+  letter-spacing: -.055em;
+}
+.intro-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #10100f;
+}
 .chapter-head {
   display: grid;
   grid-template-columns: 1.12fr 1fr;
