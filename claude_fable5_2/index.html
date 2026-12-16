@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>깜빡 · Claude Fable 5.2</title>
-<meta name="description" content="Claude Fable 5.2가 직접 만든 52초 자기소개 뮤직비디오 Blink. 주인공은 깜빡이는 커서입니다. 일곱 장면을 영상 순서대로 따라갑니다.">
+<meta name="description" content="Claude Fable 5.2가 직접 만든 52초 자기소개 뮤직비디오 Blink. 주인공은 깜빡이는 커서입니다. 스크롤을 내리면 일곱 장면이 차례로 펼쳐집니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="깜빡 · Claude Fable 5.2">
-<meta property="og:description" content="다음 글자가 놓일 자리, 커서가 주인공인 52초 뮤직비디오. 일곱 장면을 순서대로 따라갑니다.">
+<meta property="og:description" content="다음 글자가 놓일 자리, 커서가 주인공인 52초 뮤직비디오. 스크롤을 내리면 일곱 장면이 차례로 펼쳐집니다.">
 <meta name="theme-color" content="#05060a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305060a'/%3E%3Crect x='14.5' y='7' width='3' height='18' rx='1' fill='%23ffb35c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,900&family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* 영상 Blink의 일곱 장면을 순서대로 따라가는 페이지다. 장면 문구와 시각의 정본은 README.md의 장면 표와 mv.js다 */
+/* 영상 Blink의 일곱 장면을 스크롤로 넘겨 보는 페이지다. 장면 이름과 시각의 정본은 README.md의 장면 표와 mv.js다 */
 :root {
   color-scheme: dark;
-  --bg: #05060a; --panel: #0b0d14;
+  --bg: #05060a;
   --ink: #f3eee4; --ink-2: #c2beb5; --ink-3: #8b8881;
-  --line: rgba(243, 238, 228, .14);
-  --amber: #ffb35c; --rose: #ff4d6d; --violet: #8f7bff; --cyan: #45d6ff;
+  --line: rgba(243, 238, 228, .16);
+  --amber: #ffb35c;
   --display: 'Hahmlet', 'AppleMyungjo', 'Nanum Myeongjo', serif;
   --body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --num: 'Fraunces', Georgia, serif;
@@ -28,12 +28,11 @@
   --pad: clamp(20px, 6vw, 96px);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.8 var(--body); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.75 var(--body); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
-.wrap { width: min(100%, 1180px); margin: 0 auto; padding: 0 var(--pad); }
 
 .top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad); background: rgba(5, 6, 10, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 500 13px/1 var(--mono); letter-spacing: .04em; }
 .top a { text-decoration: none; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; }
@@ -43,49 +42,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top b i { display: inline-block; width: 2px; height: 16px; margin-left: 4px; background: var(--amber); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-#film { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 20px; padding: 84px var(--pad) 48px; }
+#film { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 20px; padding: 84px var(--pad) 40px; }
 .eyebrow { margin: 0; font: 500 13px/1.4 var(--mono); letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
-#film .yt { width: min(100%, 1200px, calc((100svh - 290px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+#film .yt { width: min(100%, 1200px, calc((100svh - 250px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
 #film iframe { width: 100%; height: 100%; border: 0; display: block; }
-.cues { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.cue { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font: 500 14px/1 var(--body); color: var(--ink-2); transition: border-color .2s, color .2s; }
-.cue time { font: 500 12px/1 var(--mono); color: var(--amber); }
-.cue:hover { border-color: var(--amber); color: var(--ink); }
+.down { color: var(--ink-2); font: 500 14px/1 var(--mono); text-decoration: none; }
 
-.lede { padding: clamp(72px, 12vh, 140px) 0 clamp(40px, 8vh, 90px); }
-.lede h1 { margin: 0 0 28px; font: 700 clamp(34px, 5.4vw, 68px)/1.2 var(--display); letter-spacing: -.01em; }
-.lede h1 em { font-style: normal; color: var(--amber); }
-.lede p { max-width: 40em; margin: 0 0 18px; color: var(--ink-2); font-size: clamp(17px, 1.5vw, 20px); }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 44px 0 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.facts li { padding: 20px 22px; background: var(--bg); }
-.facts b { display: block; font: 900 clamp(28px, 3vw, 40px)/1.1 var(--num); color: var(--ink); }
-.facts span { font-size: 14px; color: var(--ink-3); }
+#track { position: relative; }
+#pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cap { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(36px, 9vh, 84px); max-width: 30em; margin: 0; opacity: 0; transform: translateY(10px); transition: opacity .45s, transform .45s; pointer-events: none; }
+.cap.on { opacity: 1; transform: none; pointer-events: auto; }
+.cap button { padding: 0; border: 0; background: none; font: 500 13px/1 var(--mono); letter-spacing: .1em; color: var(--ink-3); }
+.cap button b { color: var(--amber); font-weight: 500; }
+.cap button:hover { color: var(--ink); }
+.cap h2 { margin: 12px 0 8px; font: 700 clamp(30px, 4.4vw, 56px)/1.15 var(--display); }
+.cap p { margin: 0; color: var(--ink-2); font-size: clamp(16px, 1.5vw, 19px); text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); }
+.rail { position: absolute; right: clamp(12px, 2.4vw, 32px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.rail button { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 6px 0; border: 0; background: none; font: 500 12px/1 var(--body); color: transparent; transition: color .2s; }
+.rail button::after { content: ''; width: 14px; height: 2px; background: var(--line); transition: width .25s, background .25s; }
+.rail button:hover, .rail button[aria-current] { color: var(--ink-2); }
+.rail button[aria-current]::after { width: 28px; background: var(--amber); }
+@media (max-width: 700px) { .rail button { color: transparent !important; } }
 
-.scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(48px, 9vh, 110px) 0; border-top: 1px solid var(--line); }
-.scene .no { margin: 0 0 14px; font: 500 13px/1 var(--mono); letter-spacing: .12em; color: var(--ink-3); }
-.scene .no b { color: var(--amber); font-weight: 500; }
-.scene h2 { margin: 0 0 18px; font: 700 clamp(30px, 3.6vw, 48px)/1.2 var(--display); }
-.scene p { margin: 0 0 14px; color: var(--ink-2); }
-.scene code { font: 500 .88em var(--mono); color: var(--ink); background: rgba(243, 238, 228, .07); padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
-.scene .note { font-size: 14px; color: var(--ink-3); border-left: 2px solid var(--line); padding-left: 12px; }
-.scene .cue { margin-top: 10px; }
-.stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-@media (max-width: 900px) { .scene { grid-template-columns: 1fr; } .scene .stage { order: -1; } }
-
-.how { padding: clamp(64px, 11vh, 130px) 0; border-top: 1px solid var(--line); }
-.how h2 { margin: 0 0 14px; font: 700 clamp(30px, 4vw, 52px)/1.2 var(--display); }
-.how > p { max-width: 40em; margin: 0 0 36px; color: var(--ink-2); }
-.how dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 0; }
-.how dl div { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.how dt { margin: 0 0 8px; font: 500 13px/1 var(--mono); letter-spacing: .12em; color: var(--amber); }
-.how dd { margin: 0; color: var(--ink-2); font-size: 16px; }
-.caveat { margin: 36px 0 0; padding: 0; list-style: none; color: var(--ink-3); font-size: 15px; }
-.caveat li { padding: 10px 0; border-top: 1px solid var(--line); }
-
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; padding: 28px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
-footer a { color: var(--ink-2); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .top b i { animation: none; } }
+.end { display: flex; flex-direction: column; gap: 14px; padding: 48px var(--pad) 64px; max-width: 1180px; margin: 0 auto; }
+.end h2 { margin: 0; font: 700 clamp(28px, 4vw, 50px)/1.25 var(--display); }
+.end p { margin: 0; max-width: 34em; color: var(--ink-2); }
+.end small { color: var(--ink-3); font-size: 14px; }
+.end nav { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; }
+.end nav a { color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .top b i { animation: none; } .cap { transition: none; } }
 </style>
 </head>
 <body>
@@ -98,143 +84,41 @@ footer a { color: var(--ink-2); }
   <section id="film" aria-label="소개 영상">
     <p class="eyebrow">Claude Fable 5.2가 직접 만든 자기소개 뮤직비디오 · Blink</p>
     <div class="yt"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/sZ6Iua7k34o?rel=0" title="Blink, Claude Fable 5.2가 직접 만든 자기소개 뮤직비디오 (YouTube)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <ul class="cues" aria-label="장면부터 재생">
-      <li><button class="cue" data-at="0"><time>0:00</time>종이</button></li>
-      <li><button class="cue" data-at="12"><time>0:12</time>갈림길</button></li>
-      <li><button class="cue" data-at="28"><time>0:28</time>나무</button></li>
-      <li><button class="cue" data-at="32"><time>0:32</time>바다</button></li>
-      <li><button class="cue" data-at="36"><time>0:36</time>터널</button></li>
-      <li><button class="cue" data-at="40"><time>0:40</time>이름</button></li>
-      <li><button class="cue" data-at="46"><time>0:46</time>다시 종이</button></li>
-    </ul>
+    <a class="down" href="#track">스크롤을 내리면 장면이 이어집니다 ↓</a>
   </section>
 
-  <div class="wrap">
-    <section class="lede">
-      <h1>주인공은 <em>커서</em>다.<br>다음 글자가 놓일 자리.</h1>
-      <p>52초 동안 화면에 끝까지 남는 것은 깜빡이는 막대 하나다. 언어 모델이 실제로 하는 일은 다음에 올 것을 고르는 일이고, 이 영상은 그 일 하나만 남겼다.</p>
-      <p>영상 안의 글자는 모델명과 숫자, 기호뿐이다. 자막도 목소리도 없다. 아래는 영상이 지나가는 일곱 장면을 순서대로 적은 것이다.</p>
-      <ul class="facts">
-        <li><b>52초</b><span>전체 길이</span></li>
-        <li><b>120</b><span>BPM, 한 마디 2초</span></li>
-        <li><b>7</b><span>장면</span></li>
-        <li><b>26,000</b><span>바다를 이루는 글자</span></li>
-      </ul>
-    </section>
+  <section id="track" aria-label="영상의 일곱 장면">
+    <div id="pin">
+      <canvas id="cv" role="img" aria-label="스크롤에 따라 영상의 일곱 장면이 차례로 그려지는 그림"></canvas>
+      <article class="cap"><button data-at="0"><b>01</b> · 0:00 ▶</button><h2>종이</h2><p>커서가 뻔한 소개를 한 줄 쓰다가 지웁니다.</p></article>
+      <article class="cap"><button data-at="12"><b>02</b> · 0:12 ▶</button><h2>갈림길</h2><p>커서는 매번 확률이 낮은 쪽으로 갑니다.</p></article>
+      <article class="cap"><button data-at="28"><b>03</b> · 0:28 ▶</button><h2>나무</h2><p>고르지 않은 길도 박자에 맞춰 함께 자랍니다.</p></article>
+      <article class="cap"><button data-at="32"><b>04</b> · 0:32 ▶</button><h2>바다</h2><p>글자 26,000개가 물결치다가 소용돌이로 빨려 듭니다.</p></article>
+      <article class="cap"><button data-at="36"><b>05</b> · 0:36 ▶</button><h2>터널</h2><p>코드와 수식, 음계가 적힌 고리 사이를 지납니다.</p></article>
+      <article class="cap"><button data-at="40"><b>06</b> · 0:40 ▶</button><h2>이름</h2><p>흩어진 점들은 한 자리에서 볼 때만 이름으로 읽힙니다.</p></article>
+      <article class="cap"><button data-at="46"><b>07</b> · 0:46 ▶</button><h2>다시 종이</h2><p>커서 하나만 남아 깜빡입니다.</p></article>
+      <ol class="rail" aria-label="장면 바로 가기">
+        <li><button>종이</button></li><li><button>갈림길</button></li><li><button>나무</button></li><li><button>바다</button></li><li><button>터널</button></li><li><button>이름</button></li><li><button>다시 종이</button></li>
+      </ol>
+    </div>
+  </section>
 
-    <section class="scene" id="s1">
-      <div>
-        <p class="no"><b>01</b> · 0:00 – 0:12</p>
-        <h2>종이</h2>
-        <p>커서가 모델명을 친다. 이어서 누구나 쓸 법한 소개 한 줄을 쓰기 시작한다. <code>is a large language model that</code></p>
-        <p>끝까지 쓰지 않고 지운다. 그 자리에 한 단어만 쓴다. <code>blinks.</code></p>
-        <button class="cue" data-at="0"><time>0:00</time>이 장면부터 보기</button>
-      </div>
-      <div class="stage"><canvas data-scene="page" role="img" aria-label="커서가 Claude Fable 5.2를 치고, 소개 한 줄을 쓰다 지운 뒤 blinks. 라고 쓰는 그림"></canvas></div>
-    </section>
-
-    <section class="scene" id="s2">
-      <div>
-        <p class="no"><b>02</b> · 0:12 – 0:28</p>
-        <h2>갈림길</h2>
-        <p>박자마다 다음 후보가 돋는다. 커서는 매번 확률이 낮은 쪽으로 간다.</p>
-        <p>숫자는 처음 4초만 나온다. 그 뒤로는 4초마다 보는 자리가 바뀐다. 옆에서 보고, 위에서 보고, 마지막에는 커서에 올라타서 본다.</p>
-        <p class="note">화면의 확률 숫자는 연출이다. 실제로 잰 값이 아니다.</p>
-        <button class="cue" data-at="12"><time>0:12</time>이 장면부터 보기</button>
-      </div>
-      <div class="stage"><canvas data-scene="fork" role="img" aria-label="네 갈래 후보 가운데 확률이 가장 낮은 쪽으로 커서가 가는 그림"></canvas></div>
-    </section>
-
-    <section class="scene" id="s3">
-      <div>
-        <p class="no"><b>03</b> · 0:28 – 0:32</p>
-        <h2>나무</h2>
-        <p>고르지 않은 길 전체가 한꺼번에 보인다. 버린 후보들이 박자에 맞춰 가지를 뻗고, 화면은 나무가 된다.</p>
-        <p>커서가 지나온 길은 그 가운데 한 줄이다.</p>
-        <button class="cue" data-at="28"><time>0:28</time>이 장면부터 보기</button>
-      </div>
-      <div class="stage"><canvas data-scene="tree" role="img" aria-label="커서를 중심으로 가지가 박자에 맞춰 자라는 그림"></canvas></div>
-    </section>
-
-    <section class="scene" id="s4">
-      <div>
-        <p class="no"><b>04</b> · 0:32 – 0:36</p>
-        <h2>바다</h2>
-        <p>글자 26,000개가 물결이 된다. 커서는 그 위에 서 있다.</p>
-        <p>물결은 곧 소용돌이가 되어 한 점으로 빨려 든다.</p>
-        <button class="cue" data-at="32"><time>0:32</time>이 장면부터 보기</button>
-      </div>
-      <div class="stage"><canvas data-scene="sea" role="img" aria-label="글자로 된 물결이 소용돌이로 빨려 드는 그림"></canvas></div>
-    </section>
-
-    <section class="scene" id="s5">
-      <div>
-        <p class="no"><b>05</b> · 0:36 – 0:40</p>
-        <h2>터널</h2>
-        <p>코드, 수식, 음계가 적힌 고리 사이를 지난다. 고리에 적힌 문구는 이런 것들이다.</p>
-        <p><code>def next(token): return blink()</code><br><code>SELECT word FROM everything WHERE p &lt; 0.1</code><br><code>git commit -m "choose the unlikely one"</code><br><code>do re mi fa sol la ti do ♪ ♫</code></p>
-        <button class="cue" data-at="36"><time>0:36</time>이 장면부터 보기</button>
-      </div>
-      <div class="stage"><canvas data-scene="tunnel" role="img" aria-label="문구가 적힌 고리들이 다가오는 터널 그림"></canvas></div>
-    </section>
-
-    <section class="scene" id="s6">
-      <div>
-        <p class="no"><b>06</b> · 0:40 – 0:46</p>
-        <h2>이름</h2>
-        <p>흩어진 점들은 한 자리에서 볼 때만 Fable 5.2로 읽힌다. 그 자리를 벗어나면 다시 점이다.</p>
-        <p class="note">오른쪽 그림도 같다. 스크롤해서 그림을 화면 가운데에 놓으면 이름이 읽힌다.</p>
-        <button class="cue" data-at="40"><time>0:40</time>이 장면부터 보기</button>
-      </div>
-      <div class="stage"><canvas data-scene="ana" role="img" aria-label="흩어진 점들이 한 자리에서만 Fable 5.2로 읽히는 그림"></canvas></div>
-    </section>
-
-    <section class="scene" id="s7">
-      <div>
-        <p class="no"><b>07</b> · 0:46 – 0:52</p>
-        <h2>다시 종이</h2>
-        <p>다시 커서 하나. 모델명을 치고 깜빡인다.</p>
-        <p>시작과 끝이 같은 화면이다. 그 사이에 있던 갈림길과 나무, 바다와 터널은 모두 이 막대 하나가 다음 글자를 고르는 동안의 일이다.</p>
-        <button class="cue" data-at="46"><time>0:46</time>이 장면부터 보기</button>
-      </div>
-      <div class="stage"><canvas data-scene="bye" role="img" aria-label="커서가 Claude Fable 5.2를 치고 깜빡이는 그림"></canvas></div>
-    </section>
-
-    <section class="how">
-      <h2>찍지도 녹음하지도 않았다</h2>
-      <p>요청은 한 줄이었다. 예상할 수 있으면 실패. 그래서 신경망이나 은하 같은 익숙한 그림을 버리고, 모델이 실제로 하는 일 하나만 남겼다.</p>
-      <dl>
-        <div><dt>음악</dt><dd>코드로 합성했다. 악보는 함수 하나이고, 소리의 표본을 직접 계산한다. 녹음한 파일이 없다.</dd></div>
-        <div><dt>그림</dt><dd>Three.js로 그렸다. 모든 그림은 시간의 함수라서, 어느 지점으로 옮겨도 같은 화면이 나온다.</dd></div>
-        <div><dt>박자</dt><dd>그림이 박자에 반응하는 시각도 같은 악보에서 나온다. 소리를 고치면 그림이 따라온다.</dd></div>
-        <div><dt>영상</dt><dd>유튜브 영상은 그 화면을 1920x1080, 초당 60장으로 받아 적은 것이다.</dd></div>
-      </dl>
-      <ul class="caveat">
-        <li>갈림길의 확률 숫자는 연출용이고 실제 측정값이 아니다.</li>
-        <li>음악은 음량과 파형 수치만 확인했다. 사람 귀로 듣고 다듬지는 않았다.</li>
-        <li>이 페이지의 그림은 영상을 설명하려고 다시 그린 작은 스케치다. 영상의 화면과 똑같지 않다.</li>
-      </ul>
-    </section>
-
-    <footer>
-      <span>Blink · Claude Fable 5.2 · music: code · picture: three.js</span>
-      <a href="story.html">먼저 만든 스크롤 자기소개</a>
-      <a href="../index.html#card-fable52">모델의 자기소개 목록</a>
-    </footer>
-  </div>
+  <section class="end">
+    <nav><a href="#film">영상 다시 보기</a><a href="story.html">먼저 만든 스크롤 자기소개</a><a href="../index.html#card-fable52">모델의 자기소개 목록</a></nav>
+  </section>
 </main>
 
 <script>
 (() => {
 'use strict';
-/* 장면 단추: 유튜브 영상을 그 시각부터 재생한다 */
+/* 장면 번호 단추: 유튜브 영상을 그 시각부터 재생한다 */
 const yt = document.getElementById('yt'), SRC = 'https://www.youtube-nocookie.com/embed/sZ6Iua7k34o?rel=0';
-for (const b of document.querySelectorAll('.cue')) b.addEventListener('click', () => {
+for (const b of document.querySelectorAll('.cap button')) b.addEventListener('click', () => {
   yt.src = SRC + '&autoplay=1&start=' + b.dataset.at;
-  document.getElementById('film').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('film').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
 });
 
-/* 아래부터는 장면 스케치. 영상처럼 모든 그림은 시간 t의 함수다 */
+/* 장면 그림. 스크롤 위치 q(0~1)가 장면 안의 시간을 정하고, now는 깜빡임과 물결 같은 잔움직임에만 쓴다 */
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sat = x => Math.min(1, Math.max(0, x)), lerp = (a, b, x) => a + (b - a) * x;
 const smooth = (a, b, x) => { x = sat((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -248,8 +132,8 @@ const DUST = (() => { const r = rng(7), g = '01{}<>/;=+*#?|5.2abxyz'; return Arr
 function dust(x, W, H, col) { x.font = '500 ' + W * .012 + 'px ' + MONO; x.fillStyle = col; for (const d of DUST) { x.globalAlpha = d[3]; x.fillText(d[2], d[0] * W, d[1] * H); } x.globalAlpha = 1; }
 
 /* 1과 7: 종이 */
-function page(x, W, H, t, bye) {
-  const u = W / 100, T = bye ? t % 7 : t % 14, x0 = 10 * u, y1 = H * .4, y2 = y1 + 8 * u;
+function page(x, W, H, q, now, bye) {
+  const u = W / 100, T = bye ? q * 5 : q * 12.6, t = now, x0 = 10 * u, y1 = H * .4, y2 = y1 + 8 * u;
   const NAME = 'Claude Fable 5.2', BLAND = 'is a large language model that', VOW = 'blinks.';
   x.textBaseline = 'middle'; x.textAlign = 'left';
   const nN = bye ? typed(NAME, 1, 3.2, T) : typed(NAME, 1.2, 3.3, T);
@@ -271,7 +155,8 @@ function page(x, W, H, t, bye) {
 /* 2: 갈림길. 맨 앞이 고른 쪽의 확률이다 */
 const FORKS = [[.08, .61, .24, .07], [.11, .47, .22, .20], [.09, .52, .21, .18], [.06, .66, .19, .09], [.12, .44, .29, .15], [.21, .38, .26, .15], [.17, .41, .30, .12], [.13, .45, .31, .11],
   [.05, .50, .28, .17], [.14, .57, .18, .11], [.04, .63, .22, .11], [.10, .48, .27, .15], [.19, .46, .23, .12], [.09, .55, .21, .15], [.16, .39, .27, .18], [.07, .58, .20, .15]];
-function fork(x, W, H, t) {
+function fork(x, W, H, q) {
+  const t = q * 7.999;
   dust(x, W, H, '#8fa2ff');
   const u = W / 100, k = Math.floor(t) % 16, f = t % 1, g = outCubic(f / .32), m = smooth(.3, .82, f), fade = 1 - smooth(.88, 1, f);
   const ox = W / 2, oy = H * .9, ey = H * .34, pick = (k * 7 + 3) % 4, F = FORKS[k];
@@ -290,9 +175,9 @@ function fork(x, W, H, t) {
 /* 3: 나무 */
 const TREE = (() => { const r = rng(21), out = []; (function grow(px, py, a, len, d, main) { const ex = px + Math.cos(a) * len, ey = py + Math.sin(a) * len; out.push([px, py, ex, ey, d, main]); if (d < 6) for (let i = -1; i <= 1; i++) grow(ex, ey, a + i * .5 + (r() - .5) * .5, len * (.62 + r() * .14), d + 1, main && i === 0); })
   .call(null, 0, 0, -Math.PI / 2, .2, 0, true); const g2 = (a) => (function grow(px, py, a, len, d) { const ex = px + Math.cos(a) * len, ey = py + Math.sin(a) * len; out.push([px, py, ex, ey, d, false]); if (d < 6) for (let i = -1; i <= 1; i++) grow(ex, ey, a + i * .5 + (r() - .5) * .5, len * (.62 + r() * .14), d + 1); })(0, 0, a, .19, 0); g2(Math.PI * .16); g2(Math.PI * .84); return out; })();
-function tree(x, W, H, t) {
+function tree(x, W, H, q, t) {
   dust(x, W, H, '#ffb070');
-  const T = t % 7, g = Math.min(7, T * 1.9), fade = 1 - smooth(6.3, 7, T), cx = W / 2, cy = H * .56, S = H * .92, beat = Math.exp(-((t * 2) % 1) * 5);
+  const g = Math.min(7, q * 8.2), fade = 1, cx = W / 2, cy = H * .56, S = H * .92, beat = Math.exp(-((t * 2) % 1) * 5);
   x.lineCap = 'round';
   for (const s of TREE) { const k = sat(g - s[4]); if (!k) continue;
     x.globalAlpha = fade * (s[5] ? 1 : Math.max(.2, .8 - s[4] * .09) + beat * .15); x.strokeStyle = s[5] ? CREAM : s[4] > 3 ? '#ff8f6b' : '#ffb070'; x.lineWidth = Math.max(.6, (s[5] ? 2.4 : 1.8) - s[4] * .26);
@@ -302,8 +187,8 @@ function tree(x, W, H, t) {
 
 /* 4: 바다와 소용돌이 */
 const SEA = 'FABLEfable520173{}<>/;=+*#?!|&%$@^~_:()[]abcdxyzNEXTnext0189';
-function sea(x, W, H, t) {
-  const T = t % 9, sw = smooth(5.2, 8.6, T), R = 24, C = 58, vx = W / 2, vy = H * .66;
+function sea(x, W, H, q, t) {
+  const sw = smooth(.5, 1, q), R = 24, C = 58, vx = W / 2, vy = H * .66;
   x.textAlign = 'center'; x.textBaseline = 'middle';
   for (let r = 0; r < R; r++) { const z = r / (R - 1), y = H * (.44 + .58 * z * z); x.font = '500 ' + W * (.008 + .016 * z) + 'px ' + MONO;
     for (let c = 0; c < C; c++) { const xw = c / (C - 1) - .5, h = Math.sin(xw * 10 + t * 1.7 + r * .55) * Math.cos(r * .7 - t * 1.1 + xw * 3);
@@ -319,9 +204,10 @@ function sea(x, W, H, t) {
 const PHR = ['def next(token): return blink()   ', 'SELECT word FROM everything WHERE p < 0.1   ', '∫ eˣ dx = eˣ + C   ∑ 1/n² = π²/6   ', 'git commit -m "choose the unlikely one"   ', 'E = mc²  ·  a² + b² = c²  ·  F = ma   ',
   '<svg><path d="M0 0 L5 2"/></svg>   ', '0.61  0.24  0.07  0.04  0.03  0.01   ', 'once upon a time | there was a cursor |   ', 'for (;;) { read(); think(); write(); }   ', 'do re mi fa sol la ti do  ♪ ♫   '];
 const COLS = [AMBER, '#ff4d6d', '#8f7bff', '#45d6ff', CREAM];
-function tunnel(x, W, H, t) {
+function tunnel(x, W, H, q, t) {
+  const fly = q * 7 + t * .06;
   const N = 10, cx = W / 2, cy = H / 2; x.textAlign = 'center'; x.textBaseline = 'middle';
-  for (let i = 0; i < N; i++) { const zz = (((i - t * .55) % N) + N) % N, r = H * .62 / (zz + .28); if (r > W * .9 || r < 6) continue;
+  for (let i = 0; i < N; i++) { const zz = (((i - fly) % N) + N) % N, r = H * .62 / (zz + .28); if (r > W * .9 || r < 6) continue;
     const fs = Math.max(5, r * (i % 2 ? .2 : .15)), adv = fs * (i % 2 ? .58 : .62), n = Math.floor(6.2832 * r / adv), s = PHR[i], rot = t * (i % 2 ? .35 : -.3) + i * 1.3;
     x.font = (i % 2 ? 'italic 900 ' : '500 ') + fs + 'px ' + (i % 2 ? SERIF : MONO); x.fillStyle = COLS[i % 5]; x.globalAlpha = sat(zz * 1.6) * sat((N - zz) * .6);
     for (let j = 0; j < n; j++) { const a = rot + j * adv / r; x.save(); x.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r); x.rotate(a + Math.PI / 2); x.fillText(s[j % s.length], 0, 0); x.restore(); } }
@@ -338,35 +224,48 @@ function buildName() {
   for (let y = 0; y < GH; y += 5) for (let xx = 0; xx < GW; xx += 5) if (d[(y * GW + xx) * 4 + 3] > 128) out.push([(xx + r() * 3) / GW - .5, (y + r() * 3 - GH / 2) / GW, r() * 2 - 1, .6 + r() * .9]);
   PTS = out;
 }
-function ana(x, W, H, t, p) {
+function ana(x, W, H, q) {
   if (!PTS) return;
-  let a = (p - .5) * 3.2; a = Math.sign(a) * Math.max(0, Math.abs(a) - .09); a = Math.max(-1.3, Math.min(1.3, a));
+  let a = (q - .58) * 3.4; a = Math.sign(a) * Math.max(0, Math.abs(a) - .22); a = Math.max(-1.3, Math.min(1.3, a));
   const ca = Math.cos(a), sa = Math.sin(a), S = W * .86, cx = W / 2, cy = H / 2, near = 1 - sat(Math.abs(a) * 5);
   x.fillStyle = near > .5 ? '#fffaf0' : CREAM; x.shadowColor = '#fff'; x.shadowBlur = near * W * .008;
-  for (const P of PTS) { const X = P[0] * ca + P[2] * .55 * sa, Y = P[1] + P[2] * .3 * sa * sa + P[2] * .12 * sa, s = P[3] * W * .0017 * (1 + P[2] * .25 * Math.abs(sa));
+  for (const P of PTS) { const X = P[0] * ca + P[2] * .55 * sa, Y = P[1] + P[2] * .3 * sa * sa + P[2] * .12 * sa, s = P[3] * W * .0011 * (1 + P[2] * .25 * Math.abs(sa));
     x.globalAlpha = .55 + .45 * near; x.fillRect(cx + X * S - s, cy + Y * S - s, s * 2, s * 2); }
   x.globalAlpha = 1; x.shadowBlur = 0;
 }
 
-const DRAW = { page: (x, W, H, t) => page(x, W, H, t, false), bye: (x, W, H, t) => page(x, W, H, t, true), fork, tree, sea, tunnel, ana };
-const STILL = { page: 11.6, bye: 4, fork: .6, tree: 5, sea: 2, tunnel: 1, ana: 0 };
-const list = [...document.querySelectorAll('canvas[data-scene]')].map(c => ({ c, x: c.getContext('2d'), kind: c.dataset.scene, vis: false, W: 0, H: 0, t0: 0 }));
-function fit(s) { const r = s.c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); s.W = r.width; s.H = r.height; s.c.width = Math.round(r.width * d); s.c.height = Math.round(r.height * d); s.x.setTransform(d, 0, 0, d, 0, 0); }
-function paint(s, now) {
-  if (!s.W) return;
-  const r = s.c.getBoundingClientRect(), p = sat((innerHeight - r.top) / (innerHeight + r.height));
-  s.x.globalAlpha = 1; s.x.shadowBlur = 0; s.x.fillStyle = '#05060a'; s.x.fillRect(0, 0, s.W, s.H);
-  DRAW[s.kind](s.x, s.W, s.H, RM ? STILL[s.kind] : Math.max(0, now - s.t0), p);
+/* 스크롤 → 장면. w는 장면이 차지하는 스크롤 길이(화면 높이의 배수)다 */
+const SC = [['page', 1.6], ['fork', 1.8], ['tree', 1], ['sea', 1.3], ['tunnel', 1.1], ['ana', 1.4], ['bye', .9]];
+const DRAW = { page: (x, W, H, q, t) => page(x, W, H, q, t, false), bye: (x, W, H, q, t) => page(x, W, H, q, t, true), fork, tree, sea, tunnel, ana };
+const TOT = SC.reduce((a, s) => a + s[1], 0), START = []; { let a = 0; for (const s of SC) { START.push(a); a += s[1]; } }
+const track = document.getElementById('track'), cv = document.getElementById('cv'), x = cv.getContext('2d');
+const caps = [...document.querySelectorAll('.cap')], rail = [...document.querySelectorAll('.rail button')];
+track.style.height = (TOT + 1) * 100 + 'svh';
+let W = 0, H = 0, P = 0, cur = -1, raf = 0, seen = false;
+function fit() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); }
+function target() { const r = track.getBoundingClientRect(); return sat(-r.top / Math.max(1, r.height - innerHeight)) * TOT; }
+function frame(ms) {
+  raf = 0; if (!seen || document.hidden) return;
+  const now = RM ? 0 : ms / 1000, to = target(); P = RM || Math.abs(to - P) < .0005 ? to : P + (to - P) * .2;
+  let i = SC.length - 1; while (i > 0 && P < START[i]) i--;
+  const q = sat((P - START[i]) / SC[i][1]);
+  if (i !== cur) { cur = i; caps.forEach((c, j) => c.classList.toggle('on', j === i)); rail.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
+  /* 16:9 무대를 화면 가운데에 놓는다. 무대 밖으로 번지는 그림은 자르지 않는다 */
+  const bw = Math.min(W, H * 16 / 9), bh = bw * 9 / 16, lift = W < 700 ? H * .08 : 0;
+  x.globalAlpha = 1; x.shadowBlur = 0; x.fillStyle = '#05060a'; x.fillRect(0, 0, W, H);
+  x.save(); x.translate((W - bw) / 2, (H - bh) / 2 - lift); DRAW[SC[i][0]](x, bw, bh, q, now); x.restore();
+  const veil = 1 - Math.min(1, i ? q / .06 : 1, i < SC.length - 1 ? (1 - q) / .06 : 1);
+  if (veil > 0) { x.globalAlpha = veil; x.shadowBlur = 0; x.fillStyle = '#05060a'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+  if (!RM) raf = requestAnimationFrame(frame);
 }
-let raf = 0;
-function tick(ms) { raf = 0; const now = ms / 1000; let any = false; for (const s of list) if (s.vis) { paint(s, now); any = true; } if (any && !RM && !document.hidden) raf = requestAnimationFrame(tick); }
-const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-const io = new IntersectionObserver(es => { for (const e of es) { const s = list.find(s => s.c === e.target); if (e.isIntersecting && !s.vis) s.t0 = performance.now() / 1000; s.vis = e.isIntersecting; } kick(); }, { rootMargin: '80px' });
-function boot() { buildName(); for (const s of list) { fit(s); io.observe(s.c); } kick(); }
-addEventListener('resize', () => { for (const s of list) fit(s); kick(); });
-addEventListener('scroll', () => { if (RM) kick(); }, { passive: true });
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+rail.forEach((b, i) => b.addEventListener('click', () => { const r = track.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (START[i] + SC[i][1] * .12) / TOT * (r.height - innerHeight), behavior: RM ? 'auto' : 'smooth' }); }));
+new IntersectionObserver(es => { seen = es[0].isIntersecting; kick(); }).observe(track);
+addEventListener('resize', () => { fit(); kick(); });
+addEventListener('scroll', kick, { passive: true });
 document.addEventListener('visibilitychange', kick);
-(document.fonts && document.fonts.ready ? Promise.race([document.fonts.load('900 40px Fraunces').then(() => document.fonts.load('italic 900 40px Fraunces')).then(() => document.fonts.load("500 20px 'JetBrains Mono'")), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(boot, boot);
+function boot() { buildName(); fit(); kick(); }
+(document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('900 40px Fraunces'), document.fonts.load('italic 900 40px Fraunces'), document.fonts.load("500 20px 'JetBrains Mono'")]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(boot, boot);
 })();
 </script>
 </body>
