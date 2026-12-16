@@ -2,3 +2,6 @@
 dist/
 .sites-checkout/
 .sites-runtime/
+
+# 렌더 작업 폴더. 100MB를 넘는 영상이 있어 저장소에 올리지 않는다
+work/

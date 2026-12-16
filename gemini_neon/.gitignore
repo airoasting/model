@@ -1,0 +1,3 @@
+# 빌드 산출물과 GitHub 100MB 한도를 넘는 영상은 올리지 않는다
+out/
+gemini_4_neon_mv.mp4

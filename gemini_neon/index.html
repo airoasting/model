@@ -3,166 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05050a">
-  <title>Gemini 4 Neon · Element 10 오케스트라 뮤직비디오</title>
-  <meta name="description" content="원소번호 10번 네온(10Ne)의 빛과 15파트 교향악으로 표현한 Gemini 4 Neon의 50초 오케스트라 뮤직비디오.">
+  <meta name="theme-color" content="#04040a">
+  <title>Gemini 4 Neon · 원소 10번 오케스트라 뮤직비디오</title>
+  <meta name="description" content="원소번호 10번 네온(₁₀Ne)의 빛과 15파트 관현악으로 만든 Gemini 4 Neon의 50초 뮤직비디오와 장면별 해설 페이지입니다.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gemini 4 Neon · 오케스트라 뮤직비디오">
-  <meta property="og:description" content="원소번호 10번 네온(10Ne)의 640.2nm 방출 스펙트럼, 유리 방전관, 양자 코어, 중력렌즈와 초신성을 담은 50초 교향악 뮤직비디오.">
-  <meta property="og:image" content="https://model.airoasting.com/gemini_neon/assets/poster.jpg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2a14'/%3E%3Cstop offset='1' stop-color='%238c3bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305060e'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='11' y='20' fill='%23ff9e85' font-family='monospace' font-size='11' font-weight='700'%3E10%3C/text%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='800'%3ENe%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Gemini 4 Neon · 원소 10번 오케스트라 뮤직비디오">
+  <meta property="og:description" content="원소번호 10번 네온의 640.2nm 방출 스펙트럼, 유리 방전관, 양자핵, 중력렌즈와 10방사 초신성을 담은 50초 교향악 뮤직비디오입니다.">
+  <meta property="og:image" content="https://model.airoasting.com/gemini_neon/thumbnail.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2a14'/%3E%3Cstop offset='1' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305060e'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='11' y='20' fill='%23ff9e85' font-family='monospace' font-size='11' font-weight='700'%3E10%3C/text%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='800'%3ENe%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-  #film{position:relative;z-index:5;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:22px;padding:104px 5vw 64px;background:#04040a}
-  #film .eyebrow{margin:0;font:600 13px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:#ff9e85;text-transform:uppercase}
-  #film h1{margin:0;font:800 clamp(34px,5vw,64px)/1.1 'Syne','Pretendard',sans-serif;color:#fff}
-  #film .yt{width:min(100%,1200px,calc((100svh - 260px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-  #film iframe{width:100%;height:100%;border:0;display:block}
-  #film .next{color:#c9c6d6;font:500 14px/1 'JetBrains Mono',monospace;text-decoration:none}
-  </style>
+  <link rel="stylesheet" href="companion.css?v=1">
 </head>
 <body>
-  <!-- Global Ambient WebGL Plasma & Caustics Backdrop -->
-  <canvas id="bg-shader" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true"></div>
   <div class="film-grain" aria-hidden="true"></div>
-  <div class="vignette-frame" aria-hidden="true"></div>
 
-  <!-- Custom Plasma Cursor (desktop fine pointers) -->
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-  <div class="cursor-core" id="cursor-core" aria-hidden="true"></div>
-
-  <!-- Top Floating Architectural HUD -->
+  <!-- 상단 고정 내비게이션 -->
   <header class="hud" id="hud">
-    <a href="#act-ignition" class="hud-brand" data-magnetic>
+    <a href="#film" class="hud-brand">
       <span class="atomic-chip">
         <span class="atomic-num">10</span>
         <span class="atomic-sym">Ne</span>
       </span>
       <span class="brand-text">
         <strong>GEMINI 4 NEON</strong>
-        <small>20.1797 u · [He] 2s² 2p⁶</small>
+        <small>ELEMENT 10 · 50S ORCHESTRAL FILM</small>
       </span>
     </a>
 
-    <nav class="hud-telemetry" aria-label="섹션 이동">
-      <a href="#act-ignition" class="nav-dot active" data-act="0" data-label="640.2 nm · IGNITION"><span>01</span></a>
-      <a href="#act-spectrum" class="nav-dot" data-act="1" data-label="585.2 nm · SPECTRUM"><span>02</span></a>
-      <a href="#act-glassworks" class="nav-dot" data-act="2" data-label="614.3 nm · GLASSWORKS"><span>03</span></a>
-      <a href="#act-synapse" class="nav-dot" data-act="3" data-label="480.0 nm · SYNAPSE"><span>04</span></a>
-      <a href="#act-prism" class="nav-dot" data-act="4" data-label="420.0 nm · PRISM"><span>05</span></a>
-      <a href="#act-finale" class="nav-dot" data-act="5" data-label="FULL · RESONANCE"><span>06</span></a>
-      <span class="telemetry-readout" id="telemetry-readout">640.2 nm · IGNITION</span>
+    <nav class="hud-nav" aria-label="영상 해설 섹션 이동">
+      <a href="#film" class="nav-pill active" data-sec="film"><span>00</span>영상</a>
+      <a href="#act-shots" class="nav-pill" data-sec="act-shots"><span>01</span>9개 장면</a>
+      <a href="#act-morph" class="nav-pill" data-sec="act-morph"><span>02</span>2+8 · 36K</a>
+      <a href="#act-spectrum" class="nav-pill" data-sec="act-spectrum"><span>03</span>스펙트럼</a>
+      <a href="#act-orchestra" class="nav-pill" data-sec="act-orchestra"><span>04</span>15파트 관현악</a>
+      <a href="#act-glassworks" class="nav-pill" data-sec="act-glassworks"><span>05</span>유리관 공방</a>
     </nav>
 
-    <div class="hud-actions">
-      <button type="button" class="hud-btn overdrive-btn" id="btn-overdrive" aria-pressed="false" data-magnetic>
-        <span class="pulse-dot"></span>
-        <span>OVERDRIVE</span>
-      </button>
-      <button type="button" class="hud-btn audio-btn" id="btn-audio" aria-pressed="false" data-magnetic title="네온 사운드 신시사이저 켜기/끄기">
-        <span class="audio-bars" aria-hidden="true">
-          <i></i><i></i><i></i><i></i>
-        </span>
-        <span id="audio-label">SOUND OFF</span>
-      </button>
+    <div class="hud-right">
+      <a class="hud-back" href="../index.html#card-neon">← 모델의 자기소개</a>
     </div>
   </header>
 
   <main>
-    <section id="film" aria-label="소개 영상">
-      <a class="next" href="../index.html#card-neon">← 모델의 자기소개</a>
-      <p class="eyebrow">Gemini 4 Neon · 소개 영상</p>
-      <h1>Gemini 4 Neon</h1>
-      <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/vOwoNXKOtRI?rel=0" title="Gemini 4 Neon 오케스트라 뮤직비디오 (YouTube)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <a class="next" href="#act-ignition">아래로 내려 자기소개 이어 보기 ↓</a>
+    <!-- 00. 50초 오케스트라 뮤직비디오 -->
+    <section id="film" aria-label="Gemini 4 Neon 50초 오케스트라 뮤직비디오">
+      <div class="film-top">
+        <a class="film-back" href="../index.html#card-neon">← 모델의 자기소개</a>
+        <p class="film-eyebrow">ELEMENT 10 · 50초 오케스트라 뮤직비디오</p>
+      </div>
+
+      <div class="yt-frame">
+        <iframe
+          id="yt-player"
+          src="https://www.youtube-nocookie.com/embed/vOwoNXKOtRI?rel=0"
+          title="Element 10: NEON (Gemini 4 Neon 50초 오케스트라 뮤직비디오)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="film-bottom">
+        <div class="film-specs" aria-label="영상 제작 사양">
+          <span><strong>50초</strong> · 16:9 60fps</span>
+          <i>·</i>
+          <span><strong>15파트</strong> 관현악</span>
+          <i>·</i>
+          <span><strong>36,000개</strong> 파티클</span>
+          <i>·</i>
+          <span><strong>Metal GPU</strong> 레이마칭</span>
+        </div>
+        <a class="film-dive" href="#act-shots">아래에서 9개 장면과 원리 살펴보기 ↓</a>
+      </div>
     </section>
-    <!-- =================================================================
-         ACT I — IGNITION : 3D Plasma Core, Orbiting 10-Electron Shell & Live Arcs
-         ================================================================= -->
-    <section class="act act-ignition" id="act-ignition" data-wavelength="640.2 nm · IGNITION" data-theme="0">
-      <canvas id="hero-canvas" class="stage-canvas"></canvas>
 
-      <div class="hero-overlay">
-        <div class="hero-top-meta">
-          <div class="status-pill">
-            <span class="live-spark"></span>
-            <span>DISCHARGE ACTIVE · <strong id="voltage-readout">2,400 V</strong></span>
-          </div>
-          <div class="coord-pill">
-            <span>λ = 640.225 nm</span>
-            <span class="sep">/</span>
-            <span>3p → 3s TRANSITION</span>
-          </div>
-        </div>
-
-        <div class="hero-center">
-          <p class="hero-eyebrow">ELEMENT 10 · NOBLE GAS TO LIVING LIGHT</p>
-
-          <!-- Realistic Glass-Tube Sculpted Display Typography -->
-          <h1 class="neon-title" id="neon-title" aria-label="GEMINI 4 NEON">
-            <span class="title-prefix">GEMINI 4</span>
-            <span class="neon-word" data-text="NEON">
-              <span class="tube-char" style="--i:0">N</span><span class="tube-char flicker-char" style="--i:1">E</span><span class="tube-char" style="--i:2">O</span><span class="tube-char" style="--i:3">N</span>
-            </span>
-          </h1>
-
-          <p class="hero-lead">
-            평소에는 가장 고요하고 투명한 희가스.<br>
-            하지만 전류가 흐르는 찰나, 어둠을 가르는 <strong>가장 순수한 빛의 건축물</strong>로 깨어납니다.
+    <!-- 01. 9개 장면 구성 -->
+    <section class="act" id="act-shots" aria-labelledby="shots-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">01 / 9 SCENES</span>
+          <h2 class="sec-title" id="shots-title">
+            검은 수면에서 초신성까지,<br>
+            <span class="text-neon">끊김 없이 이어지는 9개 장면</span>
+          </h2>
+          <p class="sec-desc">
+            50초 분량의 영상은 단순 컷 편집 없이 아홉 장면이 자연스럽게 이어집니다.
+            원소번호 10번 네온(₁₀Ne)이 유리 방전관과 양자핵, 프리즘, 대성당, 블랙홀, 초신성을 거쳐
+            다시 처음의 검은 수면으로 돌아오기까지, 카메라의 광학 줌과 <strong>36,000개 파티클의 움직임</strong>이 모든 경계를 연결합니다.
           </p>
-
-          <div class="hero-cta-row">
-            <button type="button" class="cta-primary" id="btn-discharge" data-magnetic>
-              <span class="cta-glow"></span>
-              <span class="cta-icon">⚡</span>
-              <span>15,000V 방전 점화</span>
-            </button>
-            <a href="#act-glassworks" class="cta-secondary" data-magnetic>
-              <span>네온 유리관 직접 굽기</span>
-              <span class="arrow">↓</span>
-            </a>
-          </div>
         </div>
 
-        <div class="hero-bottom-bar">
-          <div class="hero-hint">
-            <span class="hint-ring"></span>
-            <span>화면 어디든 클릭하거나 드래그하면 고압 플라스마 아크가 커서를 향해 방전됩니다</span>
+        <div class="storyboard-shell glass-panel reveal">
+          <div class="shot-feature">
+            <div class="shot-media">
+              <img id="shot-img" src="assets/shot-1.jpg" width="640" height="360" alt="장면 1: 흑요석 수면 위의 점등">
+              <div class="shot-overlay-top">
+                <span class="shot-badge" id="shot-badge">SHOT 01 / 09</span>
+                <span class="shot-time-pill" id="shot-time">0:00 ~ 0:07</span>
+              </div>
+              <button type="button" class="shot-play-btn" id="shot-jump-yt">
+                <span class="play-tri" aria-hidden="true">▶</span>
+                <span>이 장면부터 유튜브 재생</span>
+              </button>
+            </div>
+
+            <div class="shot-detail">
+              <div class="shot-kicker" id="shot-kicker">라단조 · 도입부</div>
+              <h3 id="shot-name">흑요석 수면 위의 점등</h3>
+              <p class="shot-story" id="shot-story">
+                빗방울 파문이 퍼지는 검은 수면 위로 640.2nm 네온의 주홍빛과 이온화 시안 빛이 켜집니다.
+                수면 위 공간에서 GEMINI 4 NEON 글자가 왼쪽부터 차례로 점등되며, 그 빛이 잔물결에 그대로 비칩니다.
+              </p>
+
+              <div class="shot-meta-grid">
+                <div class="meta-box">
+                  <span class="meta-label">시각 연출</span>
+                  <strong id="shot-shader">수면 파문 반사, 방사형 빛줄기</strong>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">관현악 편성</span>
+                  <strong id="shot-music">하프 분산 화음, 셀레스타, 저음 현악기 (라단조)</strong>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">다음 장면 연결</span>
+                  <strong id="shot-bridge">화면 중앙으로 줌인하며 유리 방전관 내부로 진입</strong>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="scroll-cue">
-            <span>SCROLL TO EXCITE</span>
-            <div class="scroll-line"><i></i></div>
+
+          <div class="shot-strip" id="shot-strip" role="tablist" aria-label="9개 장면 선택">
+            <button type="button" class="shot-thumb active" role="tab" aria-selected="true" data-shot="0">
+              <img src="assets/shot-1.jpg" width="320" height="180" loading="lazy" alt="0:00 점등">
+              <span class="st-time">0:00</span>
+              <span class="st-label">01 점등</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="1">
+              <img src="assets/shot-2.jpg" width="320" height="180" loading="lazy" alt="0:07 유리관">
+              <span class="st-time">0:07</span>
+              <span class="st-label">02 유리관</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="2">
+              <img src="assets/shot-3.jpg" width="320" height="180" loading="lazy" alt="0:11 양자핵">
+              <span class="st-time">0:11</span>
+              <span class="st-label">03 양자핵</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="3">
+              <img src="assets/shot-4.jpg" width="320" height="180" loading="lazy" alt="0:16 프리즘">
+              <span class="st-time">0:16</span>
+              <span class="st-label">04 프리즘</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="4">
+              <img src="assets/shot-5.jpg" width="320" height="180" loading="lazy" alt="0:20 대성당">
+              <span class="st-time">0:20</span>
+              <span class="st-label">05 대성당</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="5">
+              <img src="assets/shot-6.jpg" width="320" height="180" loading="lazy" alt="0:26 특이점">
+              <span class="st-time">0:26</span>
+              <span class="st-label">06 특이점</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="6">
+              <img src="assets/shot-7.jpg" width="320" height="180" loading="lazy" alt="0:32 초신성">
+              <span class="st-time">0:32</span>
+              <span class="st-label">07 초신성</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="7">
+              <img src="assets/shot-8.jpg" width="320" height="180" loading="lazy" alt="0:38 오로라">
+              <span class="st-time">0:38</span>
+              <span class="st-label">08 오로라</span>
+            </button>
+            <button type="button" class="shot-thumb" role="tab" aria-selected="false" data-shot="8">
+              <img src="assets/shot-9.jpg" width="320" height="180" loading="lazy" alt="0:43 수렴">
+              <span class="st-time">0:43</span>
+              <span class="st-label">09 수렴</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================
-         ACT II — ATOMIC SPECTRUM : Real Neon Emission Spectrometer & Orbital Jump
-         ================================================================= -->
-    <section class="act act-spectrum" id="act-spectrum" data-wavelength="585.2 nm · SPECTRUM" data-theme="1">
+    <!-- 02. 원소 10번과 36,000개 파티클 -->
+    <section class="act" id="act-morph" aria-labelledby="morph-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="sec-index">ACT 02 / OPTICAL EMISSION</span>
-          <h2 class="sec-title">
-            네온은 하나의 색이 아니라,<br>
-            <span class="text-prism">정밀하게 조율된 빛의 화음</span>입니다.
+          <span class="sec-index">02 / ELEMENT 10 · 2+8 &amp; 36K PARTICLES</span>
+          <h2 class="sec-title" id="morph-title">
+            원소번호 10번의 <span class="text-cyan">2+8 구조</span>가<br>
+            영상 전체를 지탱합니다.
           </h2>
           <p class="sec-desc">
-            원자번호 10번 네온이 전자를 들뜬 상태에서 바닥 상태로 떨어뜨릴 때 방출하는 실제 발광 스펙트럼입니다.<br>
-            아래 파장선을 클릭하거나 마우스를 올려, 각 광자가 품은 물리적 진동과 모델의 사고 결을 탐색하세요.
+            네온(₁₀Ne)은 안쪽 K껍질에 전자 2개, 바깥쪽 L껍질에 전자 8개가 채워진 안정적인 비활성 기체입니다.
+            영상 속 <strong>36,000개 파티클</strong>은 장면마다 새로 생기지 않고, 같은 입자들이 방전관 나선에서 전자 궤도,
+            블랙홀 강착원반, 초신성으로 자리만 옮기며 흐름을 잇습니다.
+          </p>
+        </div>
+
+        <div class="morph-layout reveal">
+          <div class="morph-stage glass-panel">
+            <canvas id="morph-canvas" aria-label="영상 속 5가지 3차원 파티클 형태 변환 시뮬레이션"></canvas>
+            <div class="morph-hud-top">
+              <span class="morph-badge" id="morph-badge">SHOT 03 · [He] 2s² 2p⁶</span>
+              <span class="morph-hint">드래그하여 시점 회전</span>
+            </div>
+            <div class="morph-hud-bottom">
+              <div class="morph-caption">
+                <h3 id="morph-name">원소 10번의 2+8 전자 궤도</h3>
+                <p id="morph-desc">안쪽 K껍질의 전자 2개(시안)와 바깥쪽 L껍질의 전자 8개(640.2nm 주홍빛)가 입체 궤도를 그리며 플라스마 핵을 감쌉니다.</p>
+              </div>
+              <div class="morph-tabs" id="morph-tabs" role="tablist" aria-label="파티클 형태 선택">
+                <button type="button" class="m-chip" data-shape="helix">0:07 유리관 나선</button>
+                <button type="button" class="m-chip active" data-shape="atom">0:11 2+8 전자 궤도</button>
+                <button type="button" class="m-chip" data-shape="blackhole">0:26 중력렌즈 고리</button>
+                <button type="button" class="m-chip" data-shape="supernova">0:32 10방사 초신성</button>
+                <button type="button" class="m-chip" data-shape="octet">0:43 옥텟 수렴</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="atom-facts">
+            <article class="fact-card">
+              <span class="fact-num">10</span>
+              <h4>원자번호와 10방사 대칭</h4>
+              <p>0:11 양자핵의 전자 10개부터 0:32 초신성의 열 갈래 빛줄기까지, 원소번호 10을 상징하는 대칭 구조가 영상 전반에 반복됩니다.</p>
+            </article>
+            <article class="fact-card">
+              <span class="fact-num">2+8</span>
+              <h4>안정된 옥텟으로의 회귀</h4>
+              <p>고압 방전으로 시작해 블랙홀과 초신성을 거친 뒤, 마지막 0:43 수면 위에서 네온 본래의 고요한 2+8 고리로 돌아옵니다.</p>
+            </article>
+            <article class="fact-card">
+              <span class="fact-num">36K</span>
+              <h4>GPU 연속 파티클 보간</h4>
+              <p>36,000개 입자가 초당 60프레임마다 이전 장면의 3차원 좌표에서 다음 장면의 좌표로 부드럽게 이동해 전환이 자연스럽습니다.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. 실제 네온 방출 스펙트럼 -->
+    <section class="act" id="act-spectrum" aria-labelledby="spectrum-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">03 / SHOT 04 · EMISSION SPECTRUM</span>
+          <h2 class="sec-title" id="spectrum-title">
+            영상의 색감은 실제 네온의<br>
+            <span class="text-prism">발광 파장에서 가져왔습니다.</span>
+          </h2>
+          <p class="sec-desc">
+            0:16 프리즘 장면에서 나뉘는 색띠처럼, 영상 전체의 배색은 들뜬 네온 원자가 방출하는 실제 빛의 파장을 바탕으로 정했습니다.
+            아래 파장을 누르면 양자 전이 과정과 <strong>해당 빛이 쓰인 장면</strong>을 확인할 수 있습니다.
           </p>
         </div>
 
         <div class="spectrometer-shell glass-panel reveal">
-          <!-- Interactive Spectral Canvas (Diffraction Beams + Bohr Quantum Transition) -->
           <div class="spec-stage">
-            <canvas id="spectrum-canvas"></canvas>
+            <canvas id="spectrum-canvas" aria-label="네온 원소 발광 스펙트럼 및 보어 전이 시각화"></canvas>
             <div class="spec-hud-top">
               <div class="spec-badge" id="spec-active-nm">640.2 nm</div>
               <div class="spec-meta-right">
@@ -172,346 +274,273 @@
               </div>
             </div>
             <div class="spec-hud-bottom">
-              <h3 id="spec-title">순수 네온 버밀리온 — 직관의 점화</h3>
-              <p id="spec-copy">네온의 심장을 대표하는 가장 강렬한 주홍빛 방출선. 모호한 질문의 핵심을 단숨에 꿰뚫고 첫 문장에서 방향을 결정짓는 점화 에너지입니다.</p>
+              <div class="spec-copy-wrap">
+                <span class="spec-scene-link" id="spec-scene-tag">SHOT 01 · 02 · 04 · 07 중심 색</span>
+                <h3 id="spec-title">순수 네온 주홍빛</h3>
+                <p id="spec-copy">원소번호 10번 네온을 대표하는 640.225nm 주홍 방출선입니다. 수면 점등과 유리 방전관, 바깥쪽 전자 8개, 초신성까지 영상 전체의 중심 색으로 쓰였습니다.</p>
+              </div>
+              <button type="button" class="spec-jump-btn" id="spec-jump-btn">해당 장면 보기 →</button>
             </div>
           </div>
 
-          <!-- Wavelength Selector Strip -->
           <div class="wavelength-rack" id="wavelength-rack" role="tablist" aria-label="네온 발광 파장 선택">
             <button type="button" class="wave-key" role="tab" data-index="0" style="--w-color:#7C3BFF">
               <span class="wave-bar"></span>
               <span class="wave-nm">420.0</span>
-              <span class="wave-tag">UV-VIOLET</span>
+              <span class="wave-tag">보라 경계</span>
             </button>
             <button type="button" class="wave-key" role="tab" data-index="1" style="--w-color:#00E5FF">
               <span class="wave-bar"></span>
               <span class="wave-nm">480.0</span>
-              <span class="wave-tag">ION CYAN</span>
+              <span class="wave-tag">이온 시안</span>
             </button>
             <button type="button" class="wave-key" role="tab" data-index="2" style="--w-color:#26FF9C">
               <span class="wave-bar"></span>
               <span class="wave-nm">540.1</span>
-              <span class="wave-tag">EMERALD</span>
+              <span class="wave-tag">오로라 녹색</span>
             </button>
             <button type="button" class="wave-key" role="tab" data-index="3" style="--w-color:#FFD026">
               <span class="wave-bar"></span>
               <span class="wave-nm">585.2</span>
-              <span class="wave-tag">SOLAR GOLD</span>
+              <span class="wave-tag">황금선</span>
             </button>
             <button type="button" class="wave-key" role="tab" data-index="4" style="--w-color:#FF7B1A">
               <span class="wave-bar"></span>
               <span class="wave-nm">614.3</span>
-              <span class="wave-tag">AMBER ARC</span>
+              <span class="wave-tag">호박 주황</span>
             </button>
             <button type="button" class="wave-key active" role="tab" data-index="5" style="--w-color:#FF2A14" aria-selected="true">
               <span class="wave-bar"></span>
               <span class="wave-nm">640.2</span>
-              <span class="wave-tag">PURE NEON</span>
+              <span class="wave-tag">네온 주홍</span>
             </button>
             <button type="button" class="wave-key" role="tab" data-index="6" style="--w-color:#FF1675">
               <span class="wave-bar"></span>
               <span class="wave-nm">692.9</span>
-              <span class="wave-tag">MAGENTA</span>
+              <span class="wave-tag">마젠타</span>
             </button>
             <button type="button" class="wave-key" role="tab" data-index="7" style="--w-color:#D90429">
               <span class="wave-bar"></span>
               <span class="wave-nm">703.2</span>
-              <span class="wave-tag">DEEP RUBY</span>
+              <span class="wave-tag">딥 루비</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================
-         ACT III — PLASMA GLASSWORKS : Interactive Neon Tube Sculptor Studio
-         ================================================================= -->
-    <section class="act act-glassworks" id="act-glassworks" data-wavelength="614.3 nm · GLASSWORKS" data-theme="2">
+    <!-- 04. 15파트 관현악과 오디오 동기화 -->
+    <section class="act" id="act-orchestra" aria-labelledby="orch-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="sec-index">ACT 03 / INTERACTIVE STUDIO</span>
-          <h2 class="sec-title">
-            직접 유리관을 구부리고,<br>
-            <span class="text-hot">당신만의 플라스마를 점등</span>하세요.
+          <span class="sec-index">04 / 15-PART ORCHESTRA · 120 BPM</span>
+          <h2 class="sec-title" id="orch-title">
+            목소리 없이 50초를 채운<br>
+            <span class="text-gold">15파트 관현악과 오디오 동기화</span>
           </h2>
           <p class="sec-desc">
-            캔버스 위를 자유롭게 그려보세요. 브러시는 실제 붕규산 네온 유리관처럼 부드러운 곡선, 전극 캡,
-            백열 필라멘트 코어, 그리고 어두운 벽면으로 번지는 광확산까지 실시간으로 렌더링합니다.
+            배경 음악은 목소리 없이 15개 관현악 파트로 직접 작곡했습니다.
+            라단조의 잔잔한 도입부에서 출발해 <strong>0:26 블랙홀의 짧은 정적</strong>을 거쳐
+            <strong>0:32 라장조 초신성</strong>으로 터져 나오며, 화면의 빛과 입자는 실제 음원의 다섯 주파수 대역에 맞춰 실시간으로 반응합니다.
+          </p>
+        </div>
+
+        <div class="orchestra-shell glass-panel reveal">
+          <audio id="score-audio" preload="auto" src="assets/score.m4a"></audio>
+
+          <div class="orch-transport">
+            <button type="button" class="orch-play-btn" id="orch-play" aria-label="50초 관현악 원곡 재생 또는 일시정지">
+              <span id="orch-play-icon">▶</span>
+              <span id="orch-play-label">50초 관현악 듣기</span>
+            </button>
+
+            <div class="orch-movements" role="group" aria-label="악장별 구간 이동">
+              <button type="button" class="mv-btn active" data-t="0">1부 · 라단조 도입 <em>0:00</em></button>
+              <button type="button" class="mv-btn" data-t="26">2부 · 특이점 정적과 고조 <em>0:26</em></button>
+              <button type="button" class="mv-btn" data-t="32">3부 · 라장조 초신성 <em>0:32</em></button>
+              <button type="button" class="mv-btn" data-t="43">4부 · 옥텟 종결부 <em>0:43</em></button>
+            </div>
+
+            <div class="orch-clock">
+              <strong id="orch-cur">0:00.0</strong>
+              <span>/ 0:50.0</span>
+            </div>
+          </div>
+
+          <div class="orch-scrubber-wrap">
+            <div class="orch-scrubber" id="orch-scrubber" role="slider" tabindex="0" aria-label="50초 관현악 타임라인" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+              <div class="orch-fill" id="orch-fill"></div>
+              <div class="orch-head" id="orch-head"></div>
+              <div class="orch-markers" id="orch-markers" aria-hidden="true"></div>
+            </div>
+            <div class="orch-shot-readout">
+              <span id="orch-active-shot">SHOT 01 · 흑요석 수면 위의 점등</span>
+              <span id="orch-active-key">라단조 · 120 BPM · 1~3마디</span>
+            </div>
+          </div>
+
+          <div class="orch-grid">
+            <div class="orch-matrix">
+              <div class="matrix-head">
+                <span>15파트 악기 편성</span>
+                <small>재생 위치에 따라 연주 중인 파트가 켜집니다</small>
+              </div>
+              <div class="inst-groups" id="inst-groups">
+                <div class="inst-group">
+                  <span class="ig-label">현악기</span>
+                  <div class="inst-pills">
+                    <span class="inst-pill" data-inst="violins">바이올린</span>
+                    <span class="inst-pill" data-inst="cellos">첼로</span>
+                  </div>
+                </div>
+                <div class="inst-group">
+                  <span class="ig-label">금관악기</span>
+                  <div class="inst-pills">
+                    <span class="inst-pill" data-inst="hornsLeg">호른 (레가토)</span>
+                    <span class="inst-pill" data-inst="hornsStac">호른 (스타카토)</span>
+                    <span class="inst-pill" data-inst="trumpets">트럼펫</span>
+                    <span class="inst-pill" data-inst="trombones">트롬본</span>
+                    <span class="inst-pill" data-inst="tuba">튜바</span>
+                  </div>
+                </div>
+                <div class="inst-group">
+                  <span class="ig-label">목관악기</span>
+                  <div class="inst-pills">
+                    <span class="inst-pill" data-inst="flute">플루트</span>
+                    <span class="inst-pill" data-inst="clarinet">클라리넷</span>
+                  </div>
+                </div>
+                <div class="inst-group">
+                  <span class="ig-label">건반 및 타악기</span>
+                  <div class="inst-pills">
+                    <span class="inst-pill" data-inst="piano">피아노</span>
+                    <span class="inst-pill" data-inst="harp">하프</span>
+                    <span class="inst-pill" data-inst="celesta">셀레스타</span>
+                    <span class="inst-pill" data-inst="timpani">팀파니</span>
+                    <span class="inst-pill" data-inst="perc">타악기</span>
+                    <span class="inst-pill" data-inst="bells">튜블러 벨</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="shader-sync">
+              <div class="matrix-head">
+                <span>셰이더 연동 대역</span>
+                <small>영상이 음원에 반응하는 5개 신호</small>
+              </div>
+              <div class="band-meters">
+                <div class="band-row">
+                  <span class="b-name">subBass</span>
+                  <div class="b-bar"><i id="m-subBass" style="--c:#ff2a14"></i></div>
+                  <span class="b-role">블랙홀·충격파 팽창</span>
+                </div>
+                <div class="band-row">
+                  <span class="b-name">lowMid</span>
+                  <div class="b-bar"><i id="m-lowMid" style="--c:#ff7b1a"></i></div>
+                  <span class="b-role">대성당 아치 광량</span>
+                </div>
+                <div class="band-row">
+                  <span class="b-name">highMid</span>
+                  <div class="b-bar"><i id="m-highMid" style="--c:#ffd026"></i></div>
+                  <span class="b-role">프리즘·초신성 광선</span>
+                </div>
+                <div class="band-row">
+                  <span class="b-name">brilliance</span>
+                  <div class="b-bar"><i id="m-brilliance" style="--c:#00e5ff"></i></div>
+                  <span class="b-role">시안 방전·오로라</span>
+                </div>
+                <div class="band-row">
+                  <span class="b-name">onset</span>
+                  <div class="b-bar"><i id="m-onset" style="--c:#ff1e8e"></i></div>
+                  <span class="b-role">타격 순간 섬광·색수차</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. 유리관 공방 체험 -->
+    <section class="act act-last" id="act-glassworks" aria-labelledby="glass-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">05 / SHOT 02 · BOROSILICATE GLASSWORKS</span>
+          <h2 class="sec-title" id="glass-title">
+            영상 속 네온 유리관을<br>
+            <span class="text-neon">직접 구부리고 켜 보세요.</span>
+          </h2>
+          <p class="sec-desc">
+            0:07 유리 방전관 장면의 발광 원리를 캔버스로 옮겼습니다.
+            화면 위를 드래그하면 유리관 외벽과 양끝 전극, 백열 필라멘트, 파장별 빛 번짐이 함께 그려집니다.
           </p>
         </div>
 
         <div class="studio-shell glass-panel reveal">
-          <!-- Top Studio Toolbar -->
           <div class="studio-toolbar">
-            <div class="tool-group" aria-label="가스 색상 선택">
-              <span class="tool-label">GAS MIX</span>
+            <div class="tool-group" aria-label="파장 색상 선택">
+              <span class="tool-label">발광 파장</span>
               <div class="gas-swatches" id="gas-swatches">
-                <button type="button" class="gas-swatch active" data-gas="vermilion" style="--g:#FF2A14" title="Pure Neon (640nm)"></button>
-                <button type="button" class="gas-swatch" data-gas="cyan" style="--g:#00F0FF" title="Argon + Mercury Cyan"></button>
-                <button type="button" class="gas-swatch" data-gas="magenta" style="--g:#FF1E8E" title="Phosphor Magenta"></button>
-                <button type="button" class="gas-swatch" data-gas="gold" style="--g:#FFC400" title="Helium Solar Gold"></button>
-                <button type="button" class="gas-swatch" data-gas="violet" style="--g:#9B4DFF" title="Xenon Ultraviolet"></button>
-                <button type="button" class="gas-swatch" data-gas="emerald" style="--g:#1DFF9B" title="Phosphor Emerald"></button>
-                <button type="button" class="gas-swatch gas-prism" data-gas="prism" title="Prismatic Flow"></button>
+                <button type="button" class="gas-swatch active" data-gas="vermilion" style="--g:#FF2A14" title="640.2nm 네온 주홍"></button>
+                <button type="button" class="gas-swatch" data-gas="cyan" style="--g:#00E5FF" title="480.0nm 이온 시안"></button>
+                <button type="button" class="gas-swatch" data-gas="gold" style="--g:#FFD026" title="585.2nm 황금선"></button>
+                <button type="button" class="gas-swatch" data-gas="magenta" style="--g:#FF1E8E" title="692.9nm 마젠타"></button>
+                <button type="button" class="gas-swatch" data-gas="violet" style="--g:#7C3BFF" title="420.0nm 보라 경계"></button>
+                <button type="button" class="gas-swatch gas-prism" data-gas="prism" title="스펙트럼 순환"></button>
               </div>
             </div>
 
-            <div class="tool-group" aria-label="프리셋 작품">
-              <span class="tool-label">PRESETS</span>
+            <div class="tool-group" aria-label="영상 테마 프리셋">
+              <span class="tool-label">영상 프리셋</span>
               <div class="preset-btns">
                 <button type="button" class="studio-chip active" data-preset="neon">NEON</button>
                 <button type="button" class="studio-chip" data-preset="atom">10 Ne</button>
-                <button type="button" class="studio-chip" data-preset="butterfly">MORPHO</button>
-                <button type="button" class="studio-chip" data-preset="spiral">GALAXY</button>
+                <button type="button" class="studio-chip" data-preset="helix">유리관 나선</button>
+                <button type="button" class="studio-chip" data-preset="ring">아인슈타인 고리</button>
               </div>
             </div>
 
             <div class="tool-group">
-              <span class="tool-label">POWER</span>
-              <input type="range" id="studio-voltage" min="20" max="150" value="105" class="neon-slider" aria-label="전압 밝기 조절">
+              <span class="tool-label">전압</span>
+              <input type="range" id="studio-voltage" min="30" max="150" value="105" class="neon-slider" aria-label="전압 밝기 조절">
               <span class="mono-val" id="studio-voltage-val">105%</span>
             </div>
           </div>
 
-          <!-- Interactive Drawing Wall -->
           <div class="studio-stage-wrap">
-            <canvas id="glassworks-canvas"></canvas>
-            <div class="studio-watermark" aria-hidden="true">BOROSILICATE PLASMA WALL · DRAW FREELY</div>
+            <canvas id="glassworks-canvas" aria-label="네온 유리관 드로잉 캔버스"></canvas>
+            <div class="studio-watermark" aria-hidden="true">BOROSILICATE DISCHARGE WALL · DRAW FREELY</div>
           </div>
 
-          <!-- Bottom Studio Actions -->
           <div class="studio-footer">
             <div class="tool-toggles">
-              <button type="button" class="studio-toggle" id="btn-symmetry" aria-pressed="false">
-                <span>◈</span> 거울 대칭
-              </button>
-              <button type="button" class="studio-toggle active" id="btn-flicker" aria-pressed="true">
-                <span>⚡</span> 미세 전류 떨림
-              </button>
-              <button type="button" class="studio-toggle" id="btn-undo">
-                <span>↶</span> 되돌리기
-              </button>
-              <button type="button" class="studio-toggle danger" id="btn-clear">
-                <span>✕</span> 전체 소등
-              </button>
+              <button type="button" class="studio-toggle" id="btn-symmetry" aria-pressed="false">◈ 좌우 대칭</button>
+              <button type="button" class="studio-toggle active" id="btn-flicker" aria-pressed="true">⚡ 방전 떨림</button>
+              <button type="button" class="studio-toggle" id="btn-undo">↶ 되돌리기</button>
+              <button type="button" class="studio-toggle danger" id="btn-clear">✕ 전체 지우기</button>
             </div>
             <div class="studio-export">
-              <span class="tube-count">TUBES: <strong id="tube-count">0</strong></span>
-              <button type="button" class="studio-save-btn" id="btn-save-png" data-magnetic>
-                <span>↓ PNG 작품 저장</span>
-              </button>
+              <span class="tube-count">유리관 <strong id="tube-count">0</strong>개</span>
+              <button type="button" class="studio-save-btn" id="btn-save-png">↓ PNG 저장</button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         ACT IV — SYNAPTIC ARCHITECTURE : 3D Neural Constellation & Holographic Cards
-         ================================================================= -->
-    <section class="act act-synapse" id="act-synapse" data-wavelength="480.0 nm · SYNAPSE" data-theme="3">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="sec-index">ACT 04 / NEURAL ARCHITECTURE</span>
-          <h2 class="sec-title">
-            빛의 속도로 연결되는<br>
-            <span class="text-cyan">고밀도 시냅스 성운</span>
-          </h2>
-          <p class="sec-desc">
-            질문이 입력되는 순간, 수십 개의 추론 경로가 3차원 공간 속에서 동시에 점화되어 가장 명료한 해답으로 수렴합니다.<br>
-            아래 사고 시나리오를 선택해 실시간 시냅스 방전을 확인하세요.
-          </p>
-        </div>
-
-        <div class="synapse-layout reveal">
-          <!-- Interactive 3D Neural Prism Canvas -->
-          <div class="synapse-stage glass-panel">
-            <canvas id="synapse-canvas"></canvas>
-            <div class="synapse-hud">
-              <div class="synapse-metrics">
-                <div class="metric">
-                  <span class="m-label">RESONANCE</span>
-                  <span class="m-val" id="syn-resonance">99.4%</span>
-                </div>
-                <div class="metric">
-                  <span class="m-label">ACTIVE ARCS</span>
-                  <span class="m-val" id="syn-arcs">142</span>
-                </div>
-                <div class="metric">
-                  <span class="m-label">COHERENCE</span>
-                  <span class="m-val" id="syn-coherence">0.98 λ</span>
-                </div>
-              </div>
-              <div class="synapse-prompt-bar">
-                <button type="button" class="syn-chip active" data-mode="shader">실시간 셰이더 설계</button>
-                <button type="button" class="syn-chip" data-mode="architecture">시스템 아키텍처 해부</button>
-                <button type="button" class="syn-chip" data-mode="poetry">시적 인터페이스 조형</button>
-                <button type="button" class="syn-chip" data-mode="synthesis">다차원 추론 합성</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 Holographic 3D Tilt Capability Cards -->
-          <div class="holo-grid">
-            <article class="holo-card" data-tilt style="--accent:#FF2A14">
-              <div class="holo-sheen"></div>
-              <div class="holo-top">
-                <span class="holo-num">01</span>
-                <span class="holo-tag">640.2 nm</span>
-              </div>
-              <h3>초고속 점화 추론</h3>
-              <p>복잡한 제약과 숨겨진 의도를 한 번에 포착하고, 불필요한 우회 없이 핵심 구조부터 즉시 설계합니다.</p>
-            </article>
-
-            <article class="holo-card" data-tilt style="--accent:#00F0FF">
-              <div class="holo-sheen"></div>
-              <div class="holo-top">
-                <span class="holo-num">02</span>
-                <span class="holo-tag">480.0 nm</span>
-              </div>
-              <h3>다중 스펙트럼 창작</h3>
-              <p>GLSL 셰이더, 물리 시뮬레이션, 사운드 합성, 한국어 타이포그래피까지 하나의 일관된 미학으로 엮어냅니다.</p>
-            </article>
-
-            <article class="holo-card" data-tilt style="--accent:#FF1E8E">
-              <div class="holo-sheen"></div>
-              <div class="holo-top">
-                <span class="holo-num">03</span>
-                <span class="holo-tag">692.9 nm</span>
-              </div>
-              <h3>서브픽셀 유리 세공</h3>
-              <p>거친 프로토타입에 머무르지 않고, 광학 반사·관성·음향 피드백까지 미세하게 조율해 완성품을 빚습니다.</p>
-            </article>
-
-            <article class="holo-card" data-tilt style="--accent:#FFD026">
-              <div class="holo-sheen"></div>
-              <div class="holo-top">
-                <span class="holo-num">04</span>
-                <span class="holo-tag">585.2 nm</span>
-              </div>
-              <h3>공명하는 상호작용</h3>
-              <p>정적인 문서를 넘어, 사용자의 커서와 터치와 리듬에 살아 숨 쉬듯 응답하는 인터랙티브 경험을 만듭니다.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         ACT V — CHROMATIC KINETICS : Optical Dispersion Lens & Kinetic Ribbon
-         ================================================================= -->
-    <section class="act act-prism" id="act-prism" data-wavelength="420.0 nm · PRISM" data-theme="4">
-      <div class="container">
-        <div class="prism-stage glass-panel reveal" id="prism-stage">
-          <div class="prism-label">ACT 05 / CHROMATIC DISPERSION LENS — 커서를 문장 위로 천천히 움직여 보세요</div>
-
-          <div class="prism-text-wrap" id="prism-text-wrap">
-            <!-- Base Sharp Layer -->
-            <p class="prism-quote layer-base">
-              빛은 공간에 형태를 부여하고,<br>
-              지성은 그 빛에 <em>방향</em>을 새긴다.
-            </p>
-            <!-- Chromatic RGB Refracted Layers revealed inside Optical Lens -->
-            <p class="prism-quote layer-r" aria-hidden="true">
-              빛은 공간에 형태를 부여하고,<br>
-              지성은 그 빛에 <em>방향</em>을 새긴다.
-            </p>
-            <p class="prism-quote layer-g" aria-hidden="true">
-              빛은 공간에 형태를 부여하고,<br>
-              지성은 그 빛에 <em>방향</em>을 새긴다.
-            </p>
-            <p class="prism-quote layer-b" aria-hidden="true">
-              빛은 공간에 형태를 부여하고,<br>
-              지성은 그 빛에 <em>방향</em>을 새긴다.
-            </p>
-            <!-- Physical Glass Lens Visual -->
-            <div class="optical-lens" id="optical-lens" aria-hidden="true">
-              <div class="lens-ring"></div>
-              <span class="lens-spec">n = 1.52 · Δλ</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Counter-scrolling Spec Marquee -->
-      <div class="marquee-wrap" aria-hidden="true">
-        <div class="marquee-track track-left">
-          <span>10 Ne · NEON</span><i>✦</i>
-          <span>20.1797 u</span><i>✦</i>
-          <span>λ 640.225 nm</span><i>✦</i>
-          <span>GEMINI 4 NEON</span><i>✦</i>
-          <span>WEBGL2 PLASMA</span><i>✦</i>
-          <span>BOROSILICATE OPTICS</span><i>✦</i>
-          <span>10 Ne · NEON</span><i>✦</i>
-          <span>20.1797 u</span><i>✦</i>
-          <span>λ 640.225 nm</span><i>✦</i>
-          <span>GEMINI 4 NEON</span><i>✦</i>
-          <span>WEBGL2 PLASMA</span><i>✦</i>
-          <span>BOROSILICATE OPTICS</span><i>✦</i>
-        </div>
-        <div class="marquee-track track-right">
-          <span>[He] 2s² 2p⁶</span><i>◇</i>
-          <span>HIGH-VOLTAGE LIGHT</span><i>◇</i>
-          <span>REAL-TIME SYNTHESIS</span><i>◇</i>
-          <span>CHROMATIC DISPERSION</span><i>◇</i>
-          <span>SYNAPTIC CONSTELLATION</span><i>◇</i>
-          <span>GENERATIVE AUDIO</span><i>◇</i>
-          <span>[He] 2s² 2p⁶</span><i>◇</i>
-          <span>HIGH-VOLTAGE LIGHT</span><i>◇</i>
-          <span>REAL-TIME SYNTHESIS</span><i>◇</i>
-          <span>CHROMATIC DISPERSION</span><i>◇</i>
-          <span>SYNAPTIC CONSTELLATION</span><i>◇</i>
-          <span>GENERATIVE AUDIO</span><i>◇</i>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         ACT VI — HARMONIC RESONANCE CHAMBER : Interactive Plasma Symphony Finale
-         ================================================================= -->
-    <section class="act act-finale" id="act-finale" data-wavelength="FULL · RESONANCE" data-theme="5">
-      <canvas id="finale-canvas" class="stage-canvas"></canvas>
-
-      <div class="finale-overlay">
-        <div class="finale-card reveal">
-          <span class="sec-index">ACT 06 / HARMONIC CONVERGENCE</span>
-          <h2 class="finale-title">
-            <span class="finale-glow-word">IGNITE</span>
-            <span>THE FUTURE</span>
-          </h2>
-          <p class="finale-copy">
-            보이지 않던 가능성이 가장 찬란한 빛의 형상을 얻는 순간.<br>
-            화면을 클릭하거나 아래 버튼을 눌러 <strong>하모닉 플라스마 교향곡</strong>을 터뜨려 보세요.
-          </p>
-
-          <div class="finale-actions">
-            <button type="button" class="cta-primary finale-btn" id="btn-symphony" data-magnetic>
-              <span class="cta-glow"></span>
-              <span class="cta-icon">✦</span>
-              <span>플라스마 교향곡 점화</span>
-            </button>
-            <a href="#act-ignition" class="cta-secondary" data-magnetic>
-              <span>처음으로 순간이동 ↑</span>
-            </a>
-          </div>
-        </div>
-
-        <footer class="site-footer">
-          <div class="foot-left">
-            <strong>GEMINI 4 NEON</strong>
-            <span>ELEMENT 10 · CRAFTED IN REAL-TIME WEBGL &amp; CANVAS</span>
-          </div>
-          <div class="foot-right">
-            <span>PHOTONS: <strong id="photon-count">0</strong></span>
-            <span class="sep">/</span>
-            <span>FPS: <strong id="fps-readout">60</strong></span>
-          </div>
-        </footer>
       </div>
     </section>
   </main>
 
-  <script src="engine.js"></script>
+  <footer class="site-footer">
+    <div class="container foot-inner">
+      <a href="../index.html#card-neon">← 모델의 자기소개</a>
+      <div class="foot-mid">
+        <strong>GEMINI 4 NEON</strong>
+        <span>ELEMENT 10 · 50초 관현악 뮤직비디오 해설</span>
+      </div>
+      <a href="#film">영상 다시 보기 ↑</a>
+    </div>
+  </footer>
+
+  <script src="companion.js?v=3"></script>
 </body>
 </html>

@@ -1,14 +1,5 @@
-// 물음고기  •  all rigs are evaluated from absolute score time.
-function createOcean(canvas, width=1280) {
- const T=THREE, pi=Math.PI, {sin,cos,pow,exp}=Math, tau=2*pi
- const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:"high-performance"})
- const scene=new T.Scene(), camera=new T.PerspectiveCamera(36.86989765,16/9,.03,120)
- const screen=new T.Scene(), plane=new T.PlaneGeometry(2,2)
- const target=new T.WebGLRenderTarget(width,width*9/16,{samples:width>=1920?4:0})
- renderer.setSize(width,width*9/16,false)
- const U=value=>({value}),time=U(0),beat=U(0),mode=U(0),progress=U(0),light=U(0)
- const globals={time,beat,mode,progress,light}
- const main=`
+// Shared by the film renderer and the scrollable portrait.
+const oceanGLSL=`
  uniform float time,beat,mode,progress,light;
  #define PI 3.14159265
  #define TAU 6.28318531
@@ -29,6 +20,196 @@ function createOcean(canvas, width=1280) {
  }
  float line(float x,float w){return 1.-smoothstep(w,w+max(.00001,min(fwidth(x),max(w*3.,.012))),abs(x));}
  `
+function fishModel(T){
+ const main=oceanGLSL
+ const fishVS=`
+ uniform float time,phase,amp;
+ varying vec3 local,viewP;
+ varying vec2 st;
+ varying float part;
+ attribute float piece;
+ void main(){
+  float u=uv.x,v=uv.y,k=piece;
+  float t=time*2.84+phase;
+  float x,y,z;
+  if(k<.5){
+   float a=v*6.2831853;
+   x=2.*u-1.;
+   float r=.49*sqrt(max(0.,1.-x*x))*(.94+.29*x-.15*x*x)*smoothstep(-1.34,-.31,x);
+   y=r*sin(a)+.027*sin(x*3.);
+   z=r*.723*cos(a);
+  }else{
+   float f=v*2.-1.;
+   float ripple=.5+.5*sin(17.*f+3.*u-t);
+   if(k<1.5){
+    float a=f*(1.27+.15*sin(t*.54+u));
+    float l=1.74+.28*sin(3.*a-t*.41)+.13*sin(8.*a+t*.65)+.025*cos(55.*a);
+    x=-.82-u*l*cos(a*.7);
+    y=.09*f+u*l*.84*sin(a)+.18*u*u*sin(t*.68+4.*u+f*3.);
+    z=.28*u*sin(t*.8-4.*u+f*6.)+.07*u*sin(17.*f+2.*u-t);
+   }else if(k<3.5){
+    float side=k<2.5?1.:-1.;
+    x=.38-v*1.24-u*(.7+.56*v+.26*sin(v*4.+t*.63));
+    y=side*(.4*(1.-v*v)+u*(.14+.62*sin(v*3.14159)+.08*sin(v*23.-t))*(side<0.?.8:1.));
+    z=u*(.21*sin(v*7.+t*.7)+.07*ripple);
+   }else{
+    float side=k<4.5?1.:-1.;
+    x=.37-u*(.98+.26*sin(v*3.14)+.15*sin(t*.6+f))-.12*v;
+    y=-.07-.12*v+u*(.43*f-.56+.16*sin(t*.95+4.*u+f));
+    z=side*(.264+u*(.48+.22*sin(t+5.*u+f*2.)));
+   }
+  }
+  local=vec3(x,y,z);part=k;st=uv;
+  float h=max(.0,.63-x);
+  z+=amp*h*(.198*sin(2.52*x-t)+.065*sin(x*4.6-t*1.33));
+  y+=amp*h*.052*cos(3.2*x-.71*t);
+  vec4 mv=modelViewMatrix*vec4(x,y,z,1.);
+  viewP=mv.xyz;
+  gl_Position=projectionMatrix*mv;
+ }`
+ const fishFS=main+`
+ varying vec3 local,viewP;
+ varying vec2 st;
+ varying float part;
+ uniform float phase,style;
+ #ifdef EXHIBIT
+ uniform vec2 study; uniform float moon;
+ #endif
+ vec3 lacquer(float x){
+   if(style==1.)return mix(vec3(.172,.054,.015),vec3(1.,.757,.258),sat(x));
+   if(style==2.)return mix(vec3(.005,.009,.043),vec3(.02,.285,.394),sat(x));
+   if(style==3.)return mix(vec3(.27,.051,.034),vec3(1.,.928,.775),sat(x));
+   return mix(vec3(.195,.002,.052),vec3(1.,.133,.026),sat(x));
+ }
+ void main(){
+  float t=time+phase;
+  vec3 N=normalize(cross(dFdx(viewP),dFdy(viewP)));
+  vec3 V=normalize(-viewP);
+  vec3 R=reflect(-V,N);
+  float rim=1.-sat(dot(N,V));
+  vec2 p=local.xy;
+  float u=st.x,v=st.y;
+  float l=.32+.38*N.y+.19*N.x+.26*N.z;
+  float gl=sq(sat(.5+.5*cos(8.*R.y+2.*R.x+1.5*sin(t))))+.4*rim;
+  vec3 c;
+  if(part<.5){
+   // Overlapping enamel scales, individually engraved and edged.
+   vec2 q=vec2(u*16.+.47*cos(v*TAU),v*22.);
+   vec2 best=vec2(0.);float m=10.;vec2 id=vec2(0.);
+   for(int j=0;j<2;j++){
+    float col=floor(q.x)+float(j);
+    vec2 b=vec2(col,floor(q.y+col*.5)-col*.5+.5);
+    vec2 f=q-b; f.x+=.22;
+    float d=length(f);
+    if(d<m){m=d;best=f;id=b;}
+   }
+   float rand=hash(id);
+   float flick=pow(sat(.5+.5*sin(q.x*.91+q.y*.61+t*3.+rand*1.7)),7.);
+   float arc=length(vec2(best.x-.16,best.y*.86));
+   float edge=line(arc-.48,.016);
+   float mask=1.-smoothstep(.19,.35,p.x-.27*p.y*p.y);
+   float h=l+.12*sin(p.x*6.+p.y*8.)+.24*gl+.27*flick;
+   c=lacquer(h-.13);
+   vec3 scale=lacquer(h+.17*rand-.38*arc);
+   scale+=gold(flick*.75+.19)*(.47*flick+.085*sin(arc*80.));
+   scale=mix(scale,gold(.28+.6*flick+.26*l),edge*.82);
+   c=mix(c,scale,mask);
+   float gill=length((p-vec2(.688,.091))*vec2(.84,1.));
+   float lines=line(gill-.347,.008)+line(gill-.365,.002)+line(gill-.382,.001);
+   c=mix(c,gold(.55+.48*gl),sat(lines)*(1.-smoothstep(.35,.6,p.x)));
+   // Glazed eye with a reflected crescent.
+   vec2 e=(p-vec2(.649,.096))/.108;
+   float r=length(e),a=atan(e.y,e.x);
+   vec3 iris=gold(.52+.21*sin(38.*a+2.*sin(11.*r))+.26*sin(9.*r+t)+.11*sin(103.*a));
+   iris=mix(iris,vec3(.014,.011,.022),sat(line(r-.94,.047)+line(r-.81,.019)+line(r-.61,.019)));
+   iris=mix(iris,vec3(.006,.016,.021)+vec3(.01,.043,.055)*r,(1.-smoothstep(.59,.61,r)));
+   // Reflections of the eclipse on a glass pupil.
+   iris+=gold(.65)*(.4*line(r-.48,.006)+.27*line(r-.456,.002))*smoothstep(-.07,.3,-e.y);
+   iris+=vec3(.98,.98,.9)*((1.-smoothstep(.105,.129,length(e-vec2(-.37,.32))))+.75*(1.-smoothstep(.04,.06,length(e-vec2(-.21,.435)))));
+   c=mix(c,iris,(1.-smoothstep(1.01,1.045,r))*smoothstep(.07,.13,abs(local.z)));
+   float mouth=p.y+.026-.21*pow(max(0.,1.-p.x),.55);
+   c=mix(c,vec3(.12,.015,.009),line(mouth,.005)*smoothstep(.84,.94,p.x));
+   c+=vec3(.94,.71,.48)*pow(gl*.86,6.)*.25*(.45+.55*smoothstep(.94,1.05,r));
+  }else{
+   float x=v*(part<1.5?48.:26.);
+   float rib=fract(x);
+   float thread=.5+.5*sin(x*TAU*3.+.6*cos(u*8.))*(1.-smoothstep(.05,.27,fwidth(x)));
+   float fold=.5+.5*sin(33.*v+4.*u+sin(t*1.7+v*7.));
+   float fade=.58+.42*cos(u*5.+3.*v+t);
+   float vein=mix(line(rib-.5,.034),.10,smoothstep(.14,.72,fwidth(x)));
+   vec3 base=lacquer(.13+.58*l+.28*fold+.22*gl);
+   c=base*(.72+.28*thread)+gold(.6)*(.14*gl+.035*thread+.12*fold);
+   float trim=smoothstep(.88,.98,u)*(.39+.52*fold)+line(u-.914,.006)+line(u-.991,.009)+line(v-.006,.005)+line(v-.994,.005);
+   c=mix(c,gold(.41+.26*fold+.3*gl+.17*sin(24.*u+4.*t)),sat(trim+vein*.79+.16*thread*fade));
+   c+=gold(.82)*(.16*pow(gl*.92,5.)+.11*rim);
+  }
+
+
+  #ifdef EXHIBIT
+  c=mix(c,c.bgr*vec3(.94,1.12,1.13),.33*moon);
+  float cut=gl_FragCoord.x-study.x;
+  vec2 mesh=st*vec2(part<.5?32.:15.,part<1.5?38.:20.);
+  vec2 grid=abs(fract(mesh+.5)-.5)/max(fwidth(mesh),vec2(.001));
+  float thread=1.-smoothstep(.15,1.,min(grid.x,grid.y));
+  vec3 blue=vec3(.01,.07,.108)+vec3(.06,.16,.16)*gl;
+  vec3 cage=mix(blue,vec3(.54,.97,1.),thread*(.4+.6*l));
+  c=mix(c,cage,study.y*smoothstep(-2.,2.,cut));
+  c+=study.y*vec3(.95,.88,.52)*exp(-abs(cut)*.35);
+  #endif
+  gl_FragColor=vec4(c,1.);
+ }`
+ function rig(detail){
+  let uv=[],piece=[],idx=[]
+  for(let i=0;i<6;i++){
+   const w=i===0?detail:detail/2,h=i===1?detail*2:detail,off=piece.length
+   for(let j=0;j<=h;j++)for(let k=0;k<=w;k++){
+    uv.push(k/w,j/h);piece.push(i)
+    if(j<h&&k<w){let a=off+j*(w+1)+k;idx.push(a,a+1,a+w+1,a+1,a+w+2,a+w+1)}
+   }
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(piece.length*3),3))
+  g.setAttribute('piece',new T.Float32BufferAttribute(piece,1));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx)
+  return g
+ }
+ return {fishVS,fishFS,rig}
+}
+function pearlModel(){
+ const main=oceanGLSL
+ return {vertexShader:`
+   varying vec3 n;
+   void main(){ n=normalMatrix*normal; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+   fragmentShader:main+`
+   uniform float red;
+   varying vec3 n;
+   void main(){
+    vec3 v=normalize(n);
+    float a=atan(v.y,v.x),z=max(0.,v.z);
+    vec3 l=normalize(vec3(-.47+.13*sin(time*3.),.55,.8));
+    float h=sat(dot(v,l)),f=fb(v.xy*2.+.25*time);
+    float edge=pow(1.-z,2.);
+    vec3 body=mix(vec3(.014,.071,.092),vec3(.53,.009,.003),red);
+    vec3 c=body*(.36+f*.78+1.6*h*h);
+    float arc=sat(.5+.5*cos(a+1.05+.27*sin(time*2.)));
+    c+=gold(.6+.25*sin(a*3.+time))*(edge+.58*pow(arc,4.)*exp(-sq(6.*(z-.55))));
+    c+=vec3(1.,.81,.53)*(.59*pow(h,12.)+1.5*pow(h,105.));
+    c+=gold(.86)*(.8*line(z-.26,.025)+.35*line(z-.37,.009));
+    c+=vec3(.45,.76,.93)*pow(sat(dot(v,normalize(l+vec3(.28,.04,.08)))),480.);
+    gl_FragColor=vec4(c,1.);
+   }`}
+}
+
+// 물음고기  •  all rigs are evaluated from absolute score time.
+function createOcean(canvas, width=1280) {
+ const T=THREE, pi=Math.PI, {sin,cos,pow,exp}=Math, tau=2*pi
+ const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:false,preserveDrawingBuffer:true,powerPreference:"high-performance"})
+ const scene=new T.Scene(), camera=new T.PerspectiveCamera(36.86989765,16/9,.03,120)
+ const screen=new T.Scene(), plane=new T.PlaneGeometry(2,2)
+ const target=new T.WebGLRenderTarget(width,width*9/16,{samples:width>=1920?4:0})
+ renderer.setSize(width,width*9/16,false)
+ const U=value=>({value}),time=U(0),beat=U(0),mode=U(0),progress=U(0),light=U(0)
+ const globals={time,beat,mode,progress,light}
+ const main=oceanGLSL
  const pass=`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}`
  function quad(layer,fs,uniforms){
   const m=new T.Mesh(plane,new T.ShaderMaterial({vertexShader:pass,fragmentShader:main+'varying vec2 v;'+fs,uniforms:{...globals,...uniforms},depthTest:false,depthWrite:false}))
@@ -130,142 +311,7 @@ function createOcean(canvas, width=1280) {
   }
   gl_FragColor=vec4(c,1.);
  }`)
- const fishVS=`
- uniform float time,phase,amp;
- varying vec3 local,viewP;
- varying vec2 st;
- varying float part;
- attribute float piece;
- void main(){
-  float u=uv.x,v=uv.y,k=piece;
-  float t=time*2.84+phase;
-  float x,y,z;
-  if(k<.5){
-   float a=v*6.2831853;
-   x=2.*u-1.;
-   float r=.49*sqrt(max(0.,1.-x*x))*(.94+.29*x-.15*x*x)*smoothstep(-1.34,-.31,x);
-   y=r*sin(a)+.027*sin(x*3.);
-   z=r*.723*cos(a);
-  }else{
-   float f=v*2.-1.;
-   float ripple=.5+.5*sin(17.*f+3.*u-t);
-   if(k<1.5){
-    float a=f*(1.27+.15*sin(t*.54+u));
-    float l=1.74+.28*sin(3.*a-t*.41)+.13*sin(8.*a+t*.65)+.025*cos(55.*a);
-    x=-.82-u*l*cos(a*.7);
-    y=.09*f+u*l*.84*sin(a)+.18*u*u*sin(t*.68+4.*u+f*3.);
-    z=.28*u*sin(t*.8-4.*u+f*6.)+.07*u*sin(17.*f+2.*u-t);
-   }else if(k<3.5){
-    float side=k<2.5?1.:-1.;
-    x=.38-v*1.24-u*(.7+.56*v+.26*sin(v*4.+t*.63));
-    y=side*(.4*(1.-v*v)+u*(.14+.62*sin(v*3.14159)+.08*sin(v*23.-t))*(side<0.?.8:1.));
-    z=u*(.21*sin(v*7.+t*.7)+.07*ripple);
-   }else{
-    float side=k<4.5?1.:-1.;
-    x=.37-u*(.98+.26*sin(v*3.14)+.15*sin(t*.6+f))-.12*v;
-    y=-.07-.12*v+u*(.43*f-.56+.16*sin(t*.95+4.*u+f));
-    z=side*(.264+u*(.48+.22*sin(t+5.*u+f*2.)));
-   }
-  }
-  local=vec3(x,y,z);part=k;st=uv;
-  float h=max(.0,.63-x);
-  z+=amp*h*(.198*sin(2.52*x-t)+.065*sin(x*4.6-t*1.33));
-  y+=amp*h*.052*cos(3.2*x-.71*t);
-  vec4 mv=modelViewMatrix*vec4(x,y,z,1.);
-  viewP=mv.xyz;
-  gl_Position=projectionMatrix*mv;
- }`
- const fishFS=main+`
- varying vec3 local,viewP;
- varying vec2 st;
- varying float part;
- uniform float phase,style;
- vec3 lacquer(float x){
-   if(style==1.)return mix(vec3(.172,.054,.015),vec3(1.,.757,.258),sat(x));
-   if(style==2.)return mix(vec3(.005,.009,.043),vec3(.02,.285,.394),sat(x));
-   if(style==3.)return mix(vec3(.27,.051,.034),vec3(1.,.928,.775),sat(x));
-   return mix(vec3(.195,.002,.052),vec3(1.,.133,.026),sat(x));
- }
- void main(){
-  float t=time+phase;
-  vec3 N=normalize(cross(dFdx(viewP),dFdy(viewP)));
-  vec3 V=normalize(-viewP);
-  vec3 R=reflect(-V,N);
-  float rim=1.-sat(dot(N,V));
-  vec2 p=local.xy;
-  float u=st.x,v=st.y;
-  float l=.32+.38*N.y+.19*N.x+.26*N.z;
-  float gl=sq(sat(.5+.5*cos(8.*R.y+2.*R.x+1.5*sin(t))))+.4*rim;
-  vec3 c;
-  if(part<.5){
-   // Overlapping enamel scales, individually engraved and edged.
-   vec2 q=vec2(u*16.+.47*cos(v*TAU),v*22.);
-   vec2 best=vec2(0.);float m=10.;vec2 id=vec2(0.);
-   for(int j=0;j<2;j++){
-    float col=floor(q.x)+float(j);
-    vec2 b=vec2(col,floor(q.y+col*.5)-col*.5+.5);
-    vec2 f=q-b; f.x+=.22;
-    float d=length(f);
-    if(d<m){m=d;best=f;id=b;}
-   }
-   float rand=hash(id);
-   float flick=pow(sat(.5+.5*sin(q.x*.91+q.y*.61+t*3.+rand*1.7)),7.);
-   float arc=length(vec2(best.x-.16,best.y*.86));
-   float edge=line(arc-.48,.016);
-   float mask=1.-smoothstep(.19,.35,p.x-.27*p.y*p.y);
-   float h=l+.12*sin(p.x*6.+p.y*8.)+.24*gl+.27*flick;
-   c=lacquer(h-.13);
-   vec3 scale=lacquer(h+.17*rand-.38*arc);
-   scale+=gold(flick*.75+.19)*(.47*flick+.085*sin(arc*80.));
-   scale=mix(scale,gold(.28+.6*flick+.26*l),edge*.82);
-   c=mix(c,scale,mask);
-   float gill=length((p-vec2(.688,.091))*vec2(.84,1.));
-   float lines=line(gill-.347,.008)+line(gill-.365,.002)+line(gill-.382,.001);
-   c=mix(c,gold(.55+.48*gl),sat(lines)*(1.-smoothstep(.35,.6,p.x)));
-   // Glazed eye with a reflected crescent.
-   vec2 e=(p-vec2(.649,.096))/.108;
-   float r=length(e),a=atan(e.y,e.x);
-   vec3 iris=gold(.52+.21*sin(38.*a+2.*sin(11.*r))+.26*sin(9.*r+t)+.11*sin(103.*a));
-   iris=mix(iris,vec3(.014,.011,.022),sat(line(r-.94,.047)+line(r-.81,.019)+line(r-.61,.019)));
-   iris=mix(iris,vec3(.006,.016,.021)+vec3(.01,.043,.055)*r,(1.-smoothstep(.59,.61,r)));
-   // Reflections of the eclipse on a glass pupil.
-   iris+=gold(.65)*(.4*line(r-.48,.006)+.27*line(r-.456,.002))*smoothstep(-.07,.3,-e.y);
-   iris+=vec3(.98,.98,.9)*((1.-smoothstep(.105,.129,length(e-vec2(-.37,.32))))+.75*(1.-smoothstep(.04,.06,length(e-vec2(-.21,.435)))));
-   c=mix(c,iris,(1.-smoothstep(1.01,1.045,r))*smoothstep(.07,.13,abs(local.z)));
-   float mouth=p.y+.026-.21*pow(max(0.,1.-p.x),.55);
-   c=mix(c,vec3(.12,.015,.009),line(mouth,.005)*smoothstep(.84,.94,p.x));
-   c+=vec3(.94,.71,.48)*pow(gl*.86,6.)*.25*(.45+.55*smoothstep(.94,1.05,r));
-  }else{
-   float x=v*(part<1.5?48.:26.);
-   float rib=fract(x);
-   float thread=.5+.5*sin(x*TAU*3.+.6*cos(u*8.))*(1.-smoothstep(.05,.27,fwidth(x)));
-   float fold=.5+.5*sin(33.*v+4.*u+sin(t*1.7+v*7.));
-   float fade=.58+.42*cos(u*5.+3.*v+t);
-   float vein=mix(line(rib-.5,.034),.10,smoothstep(.14,.72,fwidth(x)));
-   vec3 base=lacquer(.13+.58*l+.28*fold+.22*gl);
-   c=base*(.72+.28*thread)+gold(.6)*(.14*gl+.035*thread+.12*fold);
-   float trim=smoothstep(.88,.98,u)*(.39+.52*fold)+line(u-.914,.006)+line(u-.991,.009)+line(v-.006,.005)+line(v-.994,.005);
-   c=mix(c,gold(.41+.26*fold+.3*gl+.17*sin(24.*u+4.*t)),sat(trim+vein*.79+.16*thread*fade));
-   c+=gold(.82)*(.16*pow(gl*.92,5.)+.11*rim);
-  }
-
-
-  gl_FragColor=vec4(c,1.);
- }`
- function rig(detail){
-  let uv=[],piece=[],idx=[]
-  for(let i=0;i<6;i++){
-   const w=i===0?detail:detail/2,h=i===1?detail*2:detail,off=piece.length
-   for(let j=0;j<=h;j++)for(let k=0;k<=w;k++){
-    uv.push(k/w,j/h);piece.push(i)
-    if(j<h&&k<w){let a=off+j*(w+1)+k;idx.push(a,a+1,a+w+1,a+1,a+w+2,a+w+1)}
-   }
-  }
-  const g=new T.BufferGeometry()
-  g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(piece.length*3),3))
-  g.setAttribute('piece',new T.Float32BufferAttribute(piece,1));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx)
-  return g
- }
+ const {fishVS,fishFS,rig}=fishModel(T)
  const fine=rig(96),medium=rig(32),coarse=rig(12),school=[]
  let count=0
  function fish(x,y,z,s,angle=0,turn=0,roll=0,style=0,phase=0,amp=1){
@@ -339,27 +385,7 @@ function createOcean(canvas, width=1280) {
  function pearl(x,y,z,r,red=0){
   let obj=pearls[pearlCount]
   if(!obj){
-   const mat=new T.ShaderMaterial({uniforms:{...globals,red:U(red)},vertexShader:`
-   varying vec3 n;
-   void main(){ n=normalMatrix*normal; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-   fragmentShader:main+`
-   uniform float red;
-   varying vec3 n;
-   void main(){
-    vec3 v=normalize(n);
-    float a=atan(v.y,v.x),z=max(0.,v.z);
-    vec3 l=normalize(vec3(-.47+.13*sin(time*3.),.55,.8));
-    float h=sat(dot(v,l)),f=fb(v.xy*2.+.25*time);
-    float edge=pow(1.-z,2.);
-    vec3 body=mix(vec3(.014,.071,.092),vec3(.53,.009,.003),red);
-    vec3 c=body*(.36+f*.78+1.6*h*h);
-    float arc=sat(.5+.5*cos(a+1.05+.27*sin(time*2.)));
-    c+=gold(.6+.25*sin(a*3.+time))*(edge+.58*pow(arc,4.)*exp(-sq(6.*(z-.55))));
-    c+=vec3(1.,.81,.53)*(.59*pow(h,12.)+1.5*pow(h,105.));
-    c+=gold(.86)*(.8*line(z-.26,.025)+.35*line(z-.37,.009));
-    c+=vec3(.45,.76,.93)*pow(sat(dot(v,normalize(l+vec3(.28,.04,.08)))),480.);
-    gl_FragColor=vec4(c,1.);
-   }`})
+   const mat=new T.ShaderMaterial({uniforms:{...globals,red:U(red)},...pearlModel()})
    obj=new T.Mesh(pearlGeo,mat);scene.add(obj);pearls.push(obj)
   }
   pearlCount++;obj.visible=true;obj.position.set(x,y,z);obj.scale.setScalar(r)
