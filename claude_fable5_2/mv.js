@@ -219,7 +219,7 @@ function scenePage(t) {
   bar.scale.set(Math.max(.05, L.em * .075) * (1 - slit * .4), h * bump * (1 + inExpo(slit) * 60), 1);
   bar.material.color.setRGB(1, lerp(.72, 1, slit), lerp(.39, .9, slit));
   P.tint.setRGB(.022, .014, .03); P.ca = .001 + slit * .004;
-  $('#credit').classList.toggle('on', t > 50.4);
+  creditOp = sat((t - 50.4) / .6);
 }
 
 /* ───── 글자 가루: 장면마다 다른 꼴로 모이는 점 26,000개 ───── */
@@ -396,11 +396,11 @@ function sceneAna(t) {
 
 /* ───── 한 장면 그리기 ───── */
 const P = { tint: mOut.uniforms.uTint.value, ca: 0, mirror: 0, roll: 0 };
-let poster = true;
+let poster = true, creditOp = 0;
 function frame(t) {
-  gPage.visible = gFork.visible = gTree.visible = gTunnel.visible = gp.visible = false; P.mirror = 0; P.roll = 0; cam.up.set(0, 1, 0); gpU.uK.value = 1; gpU.uTw.value = 0;
+  creditOp = 0; gPage.visible = gFork.visible = gTree.visible = gTunnel.visible = gp.visible = false; P.mirror = 0; P.roll = 0; cam.up.set(0, 1, 0); gpU.uK.value = 1; gpU.uTw.value = 0;
   if (t < 12 || t >= 46) scenePage(t); else if (t < 28) sceneFork(t); else if (t < 32) sceneTree(t); else if (t < 36) sceneSea(t); else if (t < 40) sceneTunnel(t); else sceneAna(t);
-  if (t < 46) $('#credit').classList.remove('on');
+  $('#credit').style.opacity = poster ? 0 : creditOp;
   if (P.roll) cam.rotateZ(P.roll);
   cam.updateProjectionMatrix(); bar.quaternion.copy(cam.quaternion);
   gpU.uT.value = t; gpU.uCam.value.copy(cam.position); gpU.uPx.value = BH / (2 * Math.tan(cam.fov * Math.PI / 360));
@@ -458,7 +458,17 @@ const fullscreen = () => document.fullscreenElement ? document.exitFullscreen() 
 $('#full').addEventListener('click', fullscreen);
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.code === 'Space') { e.preventDefault(); if (poster) { offset = 0; play(); } else playing ? pause() : play(); } else if (e.key === 'f' || e.key === 'F') fullscreen(); });
 new ResizeObserver(resize).observe(frameEl);
-window.MV = { seek, frame, get t() { return now(); }, get buffer() { return buffer; } };
+window.MV = { seek, frame, get t() { return now(); }, get buffer() { return buffer; },
+  // MP4로 뽑을 때 쓴다. shot은 시각 t의 화면(크레딧 포함)을 JPEG로, wav는 합성한 소리를 16비트 WAV로 돌려준다. 둘 다 base64다
+  shot(t, q = .97) { poster = false; frame(t); const cv = MV._cv || (MV._cv = document.createElement('canvas')), w = canvas.width, h = canvas.height; cv.width = w; cv.height = h; const x = cv.getContext('2d'); x.drawImage(canvas, 0, 0);
+    if (creditOp > 0) { const u = w / 100, px = 1.25 * u, y = h - 9 * u - px * 1.7 * 1.5; x.globalAlpha = creditOp; x.textBaseline = 'middle'; x.letterSpacing = (.04 * px) + 'px';
+      x.font = `500 ${px}px 'JetBrains Mono', Menlo, monospace`; x.fillStyle = '#ffb35c'; x.fillText('BLINK', 9.2 * u, y); const bw = x.measureText('BLINK').width;
+      x.font = `400 ${px}px 'JetBrains Mono', Menlo, monospace`; x.fillStyle = '#b9b5ac'; x.fillText(' · Claude Fable 5.2', 9.2 * u + bw, y); x.fillText('music: Web Audio code · picture: three.js · no recorded files', 9.2 * u, y + px * 1.7); x.globalAlpha = 1; }
+    return cv.toDataURL('image/jpeg', q).split(',')[1]; },
+  wav() { const n = Math.round(DUR * buffer.sampleRate), L = buffer.getChannelData(0), R = buffer.getChannelData(1), b = new DataView(new ArrayBuffer(44 + n * 4)), W = (o, str) => [...str].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+    W(0, 'RIFF'); b.setUint32(4, 36 + n * 4, true); W(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 2, true); b.setUint32(24, buffer.sampleRate, true); b.setUint32(28, buffer.sampleRate * 4, true); b.setUint16(32, 4, true); b.setUint16(34, 16, true); W(36, 'data'); b.setUint32(40, n * 4, true);
+    for (let i = 0; i < n; i++) { const f = Math.min(1, (n - i) / 2000); b.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i] * f)) * 32767, true); b.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i] * f)) * 32767, true); }
+    const u8 = new Uint8Array(b.buffer); let out = ''; for (let i = 0; i < u8.length; i += 32768) out += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(out); } };
 
 (async () => {
   const fonts = ['900 100px Fraunces', 'italic 900 100px Fraunces', "500 100px 'JetBrains Mono'"];
