@@ -233,7 +233,7 @@ td small { display: block; font: 400 11px/1.4 var(--body); color: var(--ink-3); 
 .still .bench .bf { transform: none !important; transition: none; }
 .still { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cue::after, .prompt .cur { animation: none; } }
-#film{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:96px var(--pad) 64px}
+#film{position:relative;z-index:2;background:var(--bg);min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:22px;padding:96px var(--pad) 64px}
 #film .eyebrow{margin:0;font:500 13px/1 var(--mono);letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
 #film h1{margin:0;font:700 clamp(34px,5vw,64px)/1.1 var(--display)}
 #film .yt{width:min(100%,1200px,calc((100svh - 260px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -710,7 +710,7 @@ void main(){
 }`;
 const FS_PT = 'precision mediump float; varying vec3 vCol; varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float a = max(0., 1. - dot(c, c)*4.); gl_FragColor = vec4(vCol*a*a*vA, 1.); }';
 
-let N = 0, bufs = [], seedBuf, triBuf, pBg, pPt, uBg, uPt, boundK = -1, ready = false, t0 = 0, dpr = 1;
+let N = 0, bufs = [], seedBuf, triBuf, pBg, pPt, uBg, uPt, boundK = -1, ready = false, t0 = 0, introAt = -1, dpr = 1;
 function program(vs, fs, attribs) {
   const p = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
@@ -775,7 +775,8 @@ function draw(time) {
   gl.uniform1f(uPt.uT, tt); gl.uniform1f(uPt.uTime, time); gl.uniform1f(uPt.uAspect, aspect);
   gl.uniform1f(uPt.uScale, Math.min(.5, .62 * aspect) * mix(mobile ? A.scM : A.sc, mobile ? B.scM : B.sc, e));
   gl.uniform1f(uPt.uDpr, dpr); gl.uniform1f(uPt.uSize, mobile ? 1.25 : 1.5);
-  gl.uniform1f(uPt.uIntro, STILL ? 1 : clamp((time - t0) / 2.6)); gl.uniform1f(uPt.uDim, mix(A.dim, B.dim, e) * (1 - .5 * rise));
+  if (introAt < 0 && ys >= tops[0] - .55 * H) introAt = Math.max(time, t0);
+  gl.uniform1f(uPt.uIntro, STILL ? 1 : introAt < 0 ? 0 : clamp((time - introAt) / 2.6)); gl.uniform1f(uPt.uDim, mix(A.dim, B.dim, e) * (1 - .5 * rise));
   gl.uniform1f(uPt.uPtrOn, STILL ? 0 : ptr.on);
   gl.uniform2f(uPt.uOff, off[0], off[1]);
   gl.uniform2f(uPt.uRot, Math.sin(time * .23) * sway + ptr.x * ptr.on * (.1 + sway * .25), Math.sin(time * .17) * sway * .22 - ptr.y * ptr.on * .08);
