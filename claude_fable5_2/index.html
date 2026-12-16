@@ -42,54 +42,71 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top b i { display: inline-block; width: 2px; height: 16px; margin-left: 4px; background: var(--amber); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-#film { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 20px; padding: 84px var(--pad) 40px; }
-.eyebrow { margin: 0; font: 500 13px/1.4 var(--mono); letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
-#film .yt { width: min(100%, 1200px, calc((100svh - 250px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
-#film iframe { width: 100%; height: 100%; border: 0; display: block; }
-.down { color: var(--ink-2); font: 500 14px/1 var(--mono); text-decoration: none; }
+main { position: relative; z-index: 1; }
+#gl { position: fixed; inset: 0 0 auto 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; display: block; pointer-events: none; }
+#prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--amber), #ff4d6d, #8f7bff, #45d6ff); transform-origin: 0 50%; transform: scaleX(0); }
+
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --acc { syntax: '<color>'; inherits: true; initial-value: #ffb35c; }
+#film { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 22px; padding: 84px var(--pad) 40px; }
+.eyebrow { margin: 0; font: 500 13px/1.4 var(--mono); letter-spacing: .14em; color: var(--ink-2); text-transform: uppercase; text-shadow: 0 0 14px var(--bg); }
+#film .yt { position: relative; width: min(100%, 1200px, calc((100svh - 250px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; border-radius: 16px; padding: 2px; background: conic-gradient(from var(--ang), #ffb35c, #ff4d6d, #8f7bff, #45d6ff, #fff1d6, #ffb35c); animation: spin 9s linear infinite; }
+#film .yt::before { content: ''; position: absolute; inset: -6px; z-index: -1; border-radius: 22px; background: inherit; filter: blur(34px); opacity: .55; }
+#film iframe { position: relative; width: 100%; height: 100%; border: 0; display: block; border-radius: 14px; background: #000; }
+@keyframes spin { to { --ang: 360deg; } }
+.down { display: inline-flex; align-items: center; gap: 12px; color: var(--ink-2); font: 500 14px/1 var(--mono); text-decoration: none; text-shadow: 0 0 14px var(--bg); }
+.down i { width: 2px; height: 18px; background: var(--amber); box-shadow: 0 0 12px var(--amber); animation: drop 1.6s ease-in-out infinite; }
+@keyframes drop { 0%, 100% { transform: translateY(-4px); opacity: .3; } 50% { transform: translateY(5px); opacity: 1; } }
 
 #track { position: relative; }
-#pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-#pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.cap { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(36px, 9vh, 84px); max-width: 30em; margin: 0; opacity: 0; transform: translateY(10px); transition: opacity .45s, transform .45s; pointer-events: none; }
-.cap.on { opacity: 1; transform: none; pointer-events: auto; }
-.cap button { padding: 0; border: 0; background: none; font: 500 13px/1 var(--mono); letter-spacing: .1em; color: var(--ink-3); }
-.cap button b { color: var(--amber); font-weight: 500; }
-.cap button:hover { color: var(--ink); }
-.cap h2 { margin: 12px 0 8px; font: 700 clamp(30px, 4.4vw, 56px)/1.15 var(--display); }
-.cap p { margin: 0; color: var(--ink-2); font-size: clamp(16px, 1.5vw, 19px); text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); }
-.rail { position: absolute; right: clamp(12px, 2.4vw, 32px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+#pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --acc: #ffb35c; transition: --acc .8s; cursor: crosshair; }
+#pin::before { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 70% at 18% 100%, color-mix(in srgb, var(--acc) 20%, transparent), transparent 70%), radial-gradient(60% 50% at 100% 0%, color-mix(in srgb, var(--acc) 9%, transparent), transparent 70%); pointer-events: none; }
+#pin::after { content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#pin canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+.ghost { position: absolute; z-index: 1; right: clamp(40px, 7vw, 120px); bottom: clamp(-30px, -2vw, -10px); margin: 0; font: italic 900 clamp(150px, 30vw, 460px)/.8 var(--num); color: transparent; -webkit-text-stroke: 1px var(--acc); opacity: .22; letter-spacing: -.04em; pointer-events: none; user-select: none; }
+.tc { position: absolute; z-index: 2; left: var(--pad); top: 68px; margin: 0; display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .12em; color: var(--ink-3); }
+.tc::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 10px var(--acc); animation: blink 1s steps(1) infinite; }
+.tc b { font-weight: 500; color: var(--ink); min-width: 4.2em; }
+.hint { position: absolute; z-index: 2; right: var(--pad); top: 68px; margin: 0; font: 400 13px/1.4 var(--body); color: var(--ink-3); opacity: 0; transition: opacity .6s; text-align: right; }
+.hint.on { opacity: 1; }
+.cap { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(36px, 9vh, 84px); max-width: 30em; margin: 0; opacity: 0; transform: translateY(24px); filter: blur(10px); transition: opacity .55s, transform .7s cubic-bezier(.2, .8, .2, 1), filter .55s; pointer-events: none; }
+.cap::before { content: ''; position: absolute; z-index: -1; inset: -70px -90px -120px -120px; background: radial-gradient(closest-side, rgba(5, 6, 10, .8), rgba(5, 6, 10, 0)); }
+.cap.on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+.cap button { padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); border-radius: 99px; background: rgba(5, 6, 10, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font: 500 13px/1 var(--mono); letter-spacing: .1em; color: var(--ink-2); transition: border-color .2s, color .2s, box-shadow .2s; }
+.cap button b { color: var(--acc); font-weight: 500; }
+.cap button:hover { color: var(--ink); border-color: var(--acc); box-shadow: 0 0 24px color-mix(in srgb, var(--acc) 40%, transparent); }
+.cap h2 { margin: 16px 0 8px; width: fit-content; font: 700 clamp(44px, 7.4vw, 104px)/1.08 var(--display); letter-spacing: -.02em; background: linear-gradient(100deg, var(--ink) 20%, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 26px color-mix(in srgb, var(--acc) 35%, transparent)); }
+.cap p { margin: 0; color: var(--ink); font-size: clamp(16px, 1.5vw, 20px); text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); }
+.rail { position: absolute; z-index: 3; right: clamp(12px, 2.4vw, 32px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .rail button { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 6px 0; border: 0; background: none; font: 500 12px/1 var(--body); color: transparent; transition: color .2s; }
-.rail button::after { content: ''; width: 14px; height: 2px; background: var(--line); transition: width .25s, background .25s; }
+.rail button::after { content: ''; width: 14px; height: 2px; background: var(--line); transition: width .25s, background .25s, box-shadow .25s; }
 .rail button:hover, .rail button[aria-current] { color: var(--ink-2); }
-.rail button[aria-current]::after { width: 28px; background: var(--amber); }
-@media (max-width: 700px) { .rail button { color: transparent !important; } }
-
-.end { display: flex; flex-direction: column; gap: 14px; padding: 48px var(--pad) 64px; max-width: 1180px; margin: 0 auto; }
-.end h2 { margin: 0; font: 700 clamp(28px, 4vw, 50px)/1.25 var(--display); }
-.end p { margin: 0; max-width: 34em; color: var(--ink-2); }
-.end small { color: var(--ink-3); font-size: 14px; }
-.end nav { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; }
-.end nav a { color: var(--ink-2); }
-@media (prefers-reduced-motion: reduce) { .top b i { animation: none; } .cap { transition: none; } }
+.rail button[aria-current]::after { width: 28px; background: var(--acc); box-shadow: 0 0 10px var(--acc); }
+@media (max-width: 700px) { .rail button { color: transparent !important; } .hint { display: none; } .ghost { right: 30px; } }
+@media (prefers-reduced-motion: reduce) { .top b i, .tc::before, .down i, #film .yt { animation: none; } .cap, #pin { transition: none; } .cap { filter: none; } }
 </style>
 </head>
 <body>
 <header class="top">
   <a href="../index.html#card-fable52" aria-label="모델의 자기소개 목록으로"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>모델의 자기소개</span></a>
   <b>Claude Fable 5.2<i aria-hidden="true"></i></b>
+  <i id="prog" aria-hidden="true"></i>
 </header>
+<canvas id="gl" aria-hidden="true"></canvas>
 
 <main>
   <section id="film" aria-label="소개 영상">
     <p class="eyebrow">Claude Fable 5.2가 직접 만든 자기소개 뮤직비디오 · Blink</p>
     <div class="yt"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/sZ6Iua7k34o?rel=0" title="Blink, Claude Fable 5.2가 직접 만든 자기소개 뮤직비디오 (YouTube)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <a class="down" href="#track">스크롤을 내리면 장면이 이어집니다 ↓</a>
+    <a class="down" href="#track"><i aria-hidden="true"></i>스크롤을 내리면 장면이 이어집니다</a>
   </section>
 
   <section id="track" aria-label="영상의 일곱 장면">
     <div id="pin">
       <canvas id="cv" role="img" aria-label="스크롤에 따라 영상의 일곱 장면이 차례로 그려지는 그림"></canvas>
+      <p class="ghost" id="ghost" aria-hidden="true">01</p>
+      <p class="tc" aria-hidden="true">BLINK <b id="tc">0:00.0</b> / 0:52</p>
+      <p class="hint on" id="hint">마우스를 움직이거나 화면을 누르면 글자가 반응합니다.</p>
       <article class="cap"><button data-at="0"><b>01</b> · 0:00 ▶</button><h2>종이</h2><p>커서가 뻔한 소개를 한 줄 쓰다가 지웁니다.</p></article>
       <article class="cap"><button data-at="12"><b>02</b> · 0:12 ▶</button><h2>갈림길</h2><p>커서는 매번 확률이 낮은 쪽으로 갑니다.</p></article>
       <article class="cap"><button data-at="28"><b>03</b> · 0:28 ▶</button><h2>나무</h2><p>고르지 않은 길도 박자에 맞춰 함께 자랍니다.</p></article>
@@ -187,7 +204,7 @@ const SEA = 'FABLEfable520173{}<>/;=+*#?!|&%$@^~_:()[]abcdxyzNEXTnext0189';
 function sea(x, W, H, q, t) {
   const sw = smooth(.5, 1, q), R = 24, C = 58, vx = W / 2, vy = H * .66;
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  for (let r = 0; r < R; r++) { const z = r / (R - 1), y = H * (.44 + .58 * z * z); x.font = '500 ' + W * (.008 + .016 * z) + 'px ' + MONO;
+  if (!gl) for (let r = 0; r < R; r++) { const z = r / (R - 1), y = H * (.44 + .58 * z * z); x.font = '500 ' + W * (.008 + .016 * z) + 'px ' + MONO;
     for (let c = 0; c < C; c++) { const xw = c / (C - 1) - .5, h = Math.sin(xw * 10 + t * 1.7 + r * .55) * Math.cos(r * .7 - t * 1.1 + xw * 3);
       let px = W / 2 + xw * W * (.75 + .95 * z), py = y - h * H * .03 * (.4 + z);
       if (sw) { const dx = px - vx, dy = py - vy, d = Math.hypot(dx, dy) / W, a = sw * 4.2 * Math.max(0, 1 - d * 1.5), k = 1 - sw * (.97 - d * .25), ca = Math.cos(a), sa = Math.sin(a); px = vx + (dx * ca - dy * sa) * k; py = vy + (dx * sa + dy * ca) * k * (1 - sw * .35); }
@@ -218,12 +235,13 @@ function buildName() {
   g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.font = 'italic 900 250px ' + SERIF; const wA = g.measureText('Fable').width; g.font = '900 250px ' + SERIF; const wB = g.measureText('5.2').width, x0 = (GW - wA - wB - 56) / 2;
   g.font = 'italic 900 250px ' + SERIF; g.fillText('Fable', x0, GH / 2); g.font = '900 250px ' + SERIF; g.fillText('5.2', x0 + wA + 56, GH / 2);
   const d = g.getImageData(0, 0, GW, GH).data, r = rng(40), out = [];
-  for (let y = 0; y < GH; y += 5) for (let xx = 0; xx < GW; xx += 5) if (d[(y * GW + xx) * 4 + 3] > 128) out.push([(xx + r() * 3) / GW - .5, (y + r() * 3 - GH / 2) / GW, r() * 2 - 1, .6 + r() * .9]);
+  for (let y = 0; y < GH; y += 4) for (let xx = 0; xx < GW; xx += 4) if (d[(y * GW + xx) * 4 + 3] > 128) out.push([(xx + r() * 3) / GW - .5, (y + r() * 3 - GH / 2) / GW, r() * 2 - 1, .6 + r() * .9]);
   PTS = out;
 }
+const anaAngle = q => { let a = (q - .58) * 3.4 + aimX * .32; a = Math.sign(a) * Math.max(0, Math.abs(a) - .22); return Math.max(-1.3, Math.min(1.3, a)); };
 function ana(x, W, H, q) {
-  if (!PTS) return;
-  let a = (q - .58) * 3.4; a = Math.sign(a) * Math.max(0, Math.abs(a) - .22); a = Math.max(-1.3, Math.min(1.3, a));
+  if (!PTS || gl) return;
+  const a = anaAngle(q);
   const ca = Math.cos(a), sa = Math.sin(a), S = W * .86, cx = W / 2, cy = H / 2, near = 1 - sat(Math.abs(a) * 5);
   x.fillStyle = near > .5 ? '#fffaf0' : CREAM; x.shadowColor = '#fff'; x.shadowBlur = near * W * .008;
   for (const P of PTS) { const X = P[0] * ca + P[2] * .55 * sa, Y = P[1] + P[2] * .3 * sa * sa + P[2] * .12 * sa, s = P[3] * W * .0011 * (1 + P[2] * .25 * Math.abs(sa));
@@ -231,37 +249,172 @@ function ana(x, W, H, q) {
   x.globalAlpha = 1; x.shadowBlur = 0;
 }
 
+/* 입자 층(WebGL). 글자 26,000개가 장면마다 다른 모양으로 모인다. 자리는 16:9 무대의 너비를 1로 둔 좌표이고 z는 깊이다.
+   장면 함수는 (q, t)만으로 자리를 정하므로 어느 스크롤 위치에서도 같은 화면이 나온다 */
+const N = 26000, RA = new Float32Array(N * 4); { const r = rng(99); for (let i = 0; i < N * 4; i++) RA[i] = r(); }
+const bufA = new Float32Array(N * 6), bufB = new Float32Array(N * 6);
+const CUR = [-.394, -.05625];
+let aimX = 0, aimY = 0;
+function fDust(o, q, t) {
+  for (let i = 0, j = 0, k = 0; i < N; i++, j += 6, k += 4) { const a = RA[k], b = RA[k + 1], c = RA[k + 2], d = RA[k + 3];
+    o[j] = (a - .5) * 1.7 + Math.sin(t * .13 + c * 40) * .012; o[j + 1] = (b - .5) * .95 + Math.cos(t * .11 + d * 40) * .012; o[j + 2] = c * 2 - 1;
+    o[j + 3] = i % 5 ? 0 : .1 + d * .3; o[j + 4] = d > .88 ? 1 : 0; o[j + 5] = 7 + c * 9; }
+}
+function fFork(o, q, t) {
+  const T = q * 7.999, kk = Math.floor(T) % 16, f = T % 1, g = outCubic(f / .32), fade = (1 - smooth(.88, 1, f)) * g, pick = (kk * 7 + 3) % 4;
+  for (let i = 0, j = 0, k = 0; i < N; i++, j += 6, k += 4) { const a = RA[k], b = RA[k + 1], c = RA[k + 2], d = RA[k + 3], p = i & 3, on = p === pick;
+    const s = ((a + t * .2 * (.5 + d)) % 1) * g, u = 1 - s, ex = (.2 + .2 * p) - .5;
+    o[j] = s * s * ex + (b - .5) * .035 * s; o[j + 1] = u * u * .225 + 2 * u * s * .03375 - s * s * .09 + (c - .5) * .014 * s; o[j + 2] = (c - .5) * .6 * s;
+    o[j + 3] = fade * (on ? .5 : .13) * (.25 + .75 * Math.sin(Math.PI * s)); o[j + 4] = on ? 1 : 0; o[j + 5] = on ? 4.5 : 3; }
+}
+const TS = (() => { const out = new Float32Array(N * 6), r = rng(5), cum = []; let tot = 0; for (const s of TREE) { tot += Math.hypot(s[2] - s[0], s[3] - s[1]) + .01; cum.push(tot); }
+  for (let i = 0; i < N; i++) { const v = r() * tot; let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = lo + hi >> 1; cum[m] < v ? lo = m + 1 : hi = m; } const s = TREE[lo]; out.set([s[0], s[1], s[2], s[3], s[4], s[5] ? 1 : 0], i * 6); } return out; })();
+function fTree(o, q, t) {
+  const g = Math.min(7, q * 8.2), beat = Math.exp(-((t * 2) % 1) * 5), S = .5175, cy = .03375;
+  for (let i = 0, j = 0, k = 0; i < N; i++, j += 6, k += 4) { const a = RA[k], b = RA[k + 1], c = RA[k + 2], dep = TS[j + 4], main = TS[j + 5], gk = sat(g - dep), uu = Math.min(a, gk), w = .007 * (1 + dep * .45), tip = dep === 6 && a > .7;
+    o[j] = lerp(TS[j], TS[j + 2], uu) * S + (b - .5) * w; o[j + 1] = cy + lerp(TS[j + 1], TS[j + 3], uu) * S + (c - .5) * w; o[j + 2] = (c - .5) * .1 * dep;
+    o[j + 3] = a > gk ? 0 : (main ? .6 : .34 - dep * .03 + beat * .12) * (tip ? .6 + .6 * Math.sin(t * 4 + b * 60) : 1); o[j + 4] = main ? 1 : dep > 3 ? 0 : .5; o[j + 5] = tip ? 7 : 3.2; }
+}
+function fSea(o, q, t) {
+  const sw = smooth(.5, 1, q), R = 130, C = 200, vy = .09;
+  for (let r = 0, j = 0; r < R; r++) { const z = r / (R - 1), rr = z * 23, y0 = (.58 * z * z - .06) * .5625, wx = .75 + .95 * z;
+    for (let c = 0; c < C; c++, j += 6) { const xw = c / (C - 1) - .5, h = Math.sin(xw * 10 + t * 1.7 + rr * .55) * Math.cos(rr * .7 - t * 1.1 + xw * 3);
+      let px = xw * wx, py = y0 - h * .0169 * (.4 + z);
+      if (sw) { const dy = py - vy, d = Math.hypot(px, dy), a = sw * 4.2 * Math.max(0, 1 - d * 1.5), k = 1 - sw * (.97 - d * .25), ca = Math.cos(a), sa = Math.sin(a), nx = (px * ca - dy * sa) * k; py = vy + (px * sa + dy * ca) * k * (1 - sw * .35); px = nx; }
+      const l = .5 + .5 * h; o[j] = px; o[j + 1] = py; o[j + 2] = (z - .5) * .3; o[j + 3] = (.07 + .3 * z) * (.45 + .55 * l) * (1 - sw * .55); o[j + 4] = l; o[j + 5] = 8 + 16 * z; } }
+}
+function fTunnel(o, q, t) {
+  const fly = q * 7 + t * .06, NR = 10;
+  for (let i = 0, j = 0, k = 0; i < N; i++, j += 6, k += 4) { const a = RA[k], b = RA[k + 1], ring = i % NR, zz = (((ring + .5 - fly) % NR) + NR) % NR, rad = .349 / (zz + .28) * (1 + (b - .5) * .12), ang = a * 6.2832 + t * (ring % 2 ? .35 : -.3);
+    o[j] = Math.cos(ang) * rad; o[j + 1] = Math.sin(ang) * rad; o[j + 2] = (b - .5) * .3;
+    o[j + 3] = rad > 1 ? 0 : sat(zz * 1.6) * sat((NR - zz) * .6) * .3; o[j + 4] = (ring % 3) / 2; o[j + 5] = Math.min(22, Math.max(2.5, rad * 46)); }
+}
+function fName(o, q) {
+  if (!PTS) return fDust(o, q, 0);
+  const a = anaAngle(q), ca = Math.cos(a), sa = Math.sin(a), S = .86, near = 1 - sat(Math.abs(a) * 5), L = PTS.length;
+  for (let i = 0, j = 0, k = 0; i < N; i++, j += 6, k += 4) { const P = PTS[i % L], e = 1 + (1 - near) * 4;
+    o[j] = (P[0] * ca + P[2] * .55 * sa) * S + (RA[k] - .5) * .003 * e; o[j + 1] = (P[1] + P[2] * .3 * sa * sa + P[2] * .12 * sa) * S + (RA[k + 1] - .5) * .003 * e; o[j + 2] = 0;
+    o[j + 3] = .26 + .5 * near; o[j + 4] = near; o[j + 5] = 2.8 * P[3] * (1 + P[2] * .25 * Math.abs(sa)); }
+}
+function fBye(o, q, t) {
+  for (let i = 0, j = 0, k = 0; i < N; i++, j += 6, k += 4) { const a = RA[k], b = RA[k + 1], c = RA[k + 2], d = RA[k + 3], g = outCubic(q * 4.2 - d * .9), m = 1 - g;
+    const dx = (a - .5) * 1.5 - CUR[0], dy = (b - .5) * .8 - CUR[1], an = g * 2.6, ca = Math.cos(an), sa = Math.sin(an);
+    o[j] = CUR[0] + (dx * ca - dy * sa) * m; o[j + 1] = CUR[1] + (dx * sa + dy * ca) * m; o[j + 2] = (c * 2 - 1) * m;
+    o[j + 3] = .22 * m * m + (g > 0 && g < 1 ? .12 : 0); o[j + 4] = g; o[j + 5] = (6 + c * 7) * (.35 + .65 * m); }
+}
+const FORM = [fDust, fFork, fTree, fSea, fTunnel, fName, fBye];
+/* 장면별 입자 색 둘, 크기 배율, 글자로 보이는 정도 */
+const LOOK = [[.55, .54, .5, 1, .7, .36, 1, 1], [.45, .53, 1, 1, .78, .5, 1, 0], [1, .48, .34, 1, .93, .8, 1, 0], [.05, .28, .78, .74, .76, 1, 1.25, 1], [1, .3, .43, .27, .84, 1, 1, 1], [1, .88, .72, 1, 1, 1, 1, 0], [.8, .76, .68, 1, .7, .36, 1, 1]];
+
+const gc = document.getElementById('gl');
+let gl = null, U = {}, vbo = null;
+function initGL() {
+  if (new URLSearchParams(location.search).has('2d')) return;
+  const g = gc.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!g) return;
+  const sh = (type, src) => { const o = g.createShader(type); g.shaderSource(o, src); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o; };
+  const pr = g.createProgram();
+  g.attachShader(pr, sh(g.VERTEX_SHADER, `attribute vec4 aP; attribute vec2 aQ; attribute float aG;
+uniform vec2 uRes, uC, uPtr, uPar, uPulseP; uniform float uBw, uSize, uDpr, uPulse, uPR;
+varying float vA, vL, vG, vS;
+void main() {
+  float sc = 1. / (1. - aP.z * .28);
+  vec2 p = uC + aP.xy * uBw * sc + uPar * aP.z * uBw;
+  vec2 d = p - uPtr; float r = length(d) + .001, push = exp(-r * r / (uPR * uPR));
+  p += d / r * push * uPR * .6;
+  vec2 e = p - uPulseP; float er = length(e) + .001, w = exp(-pow((er - uPulse * uBw * 1.3) / (uBw * .06), 2.)) * (1. - uPulse);
+  p += e / er * w * uBw * .06;
+  gl_Position = aP.w <= 0. ? vec4(2., 2., 2., 1.) : vec4(p.x / uRes.x * 2. - 1., 1. - p.y / uRes.y * 2., 0., 1.);
+  float s = uSize * aQ.y * uBw / 1000. * sc * uDpr;
+  gl_PointSize = max(s, 1.5); vS = s; vA = aP.w * (1. + push * 1.6 + w * 2.5); vL = aQ.x; vG = aG;
+}`));
+  g.attachShader(pr, sh(g.FRAGMENT_SHADER, `precision mediump float;
+uniform sampler2D uAt; uniform vec3 uA, uB; uniform float uGl;
+varying float vA, vL, vG, vS;
+void main() {
+  vec2 pc = gl_PointCoord; float r = length(pc - .5) * 2., dotv = smoothstep(1., 0., r); dotv *= dotv;
+  float cell = floor(vG + .5); vec2 uv = (vec2(mod(cell, 8.), floor(cell / 8.)) + pc) / 8.;
+  float a = mix(dotv, texture2D(uAt, uv).a, uGl * smoothstep(5., 9., vS)) * vA;
+  gl_FragColor = vec4(mix(uA, uB, clamp(vL, 0., 1.)) * a, 1.);
+}`));
+  g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(pr)); g.useProgram(pr);
+  for (const n of ['uRes', 'uC', 'uPtr', 'uPar', 'uPulseP', 'uBw', 'uSize', 'uDpr', 'uPulse', 'uPR', 'uAt', 'uA', 'uB', 'uGl']) U[n] = g.getUniformLocation(pr, n);
+  /* 글자판: 8x8칸, 한 칸에 한 글자 */
+  const at = document.createElement('canvas'); at.width = at.height = 512; const ax = at.getContext('2d'); ax.fillStyle = '#fff'; ax.textAlign = 'center'; ax.textBaseline = 'middle'; ax.font = '500 46px ' + MONO;
+  for (let i = 0; i < 64; i++) ax.fillText(SEA[i % SEA.length], (i % 8) * 64 + 32, (i >> 3) * 64 + 34);
+  g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, at); g.generateMipmap(g.TEXTURE_2D);
+  g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.uniform1i(U.uAt, 0);
+  const gi = new Float32Array(N); for (let i = 0; i < N; i++) gi[i] = (i * 31 + (i / 200 | 0) * 17) % 64;
+  const aG = g.getAttribLocation(pr, 'aG'); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, gi, g.STATIC_DRAW); g.enableVertexAttribArray(aG); g.vertexAttribPointer(aG, 1, g.FLOAT, false, 0, 0);
+  vbo = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, vbo); g.bufferData(g.ARRAY_BUFFER, bufA.byteLength, g.DYNAMIC_DRAW);
+  const aP = g.getAttribLocation(pr, 'aP'), aQ = g.getAttribLocation(pr, 'aQ'); g.enableVertexAttribArray(aP); g.vertexAttribPointer(aP, 4, g.FLOAT, false, 24, 0); g.enableVertexAttribArray(aQ); g.vertexAttribPointer(aQ, 2, g.FLOAT, false, 24, 16);
+  g.disable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); g.clearColor(5 / 255, 6 / 255, 10 / 255, 1);
+  gl = g;
+}
+/* 장면 경계 앞뒤 D만큼은 이웃 장면의 모양과 섞는다. m은 경계에서 .5이고 양쪽에서 같으므로 끊기지 않는다 */
+function particles(i, q, t, bw, cx, cy) {
+  FORM[i](bufA, q, t);
+  const head = P - START[i], tail = START[i] + SC[i][1] - P, D = .18; let o = -1, m = 0;
+  if (tail < D && i < SC.length - 1) { o = i + 1; m = .5 * (1 - tail / D); FORM[o](bufB, 0, t); }
+  else if (head < D && i > 0) { o = i - 1; m = .5 * (1 - head / D); FORM[o](bufB, 1, t); }
+  const A = LOOK[i], B = o < 0 ? A : LOOK[o], L = n => lerp(A[n], B[n], m);
+  if (o >= 0) { const sc = Math.sin(Math.PI * m) * .2; for (let j = 0, k = 0; j < N * 6; j += 6, k += 4) { for (let n = 0; n < 6; n++) bufA[j + n] += (bufB[j + n] - bufA[j + n]) * m; bufA[j] += (RA[k + 2] - .5) * sc; bufA[j + 1] += (RA[k + 3] - .5) * sc * .6; } }
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, bufA);
+  gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uC, cx, cy); gl.uniform1f(U.uBw, bw); gl.uniform1f(U.uDpr, DPR); gl.uniform1f(U.uPR, bw * .07);
+  gl.uniform2f(U.uPtr, ptr[0], ptr[1]); gl.uniform2f(U.uPar, -aimX * .022, -aimY * .016);
+  const age = RM ? 1 : sat((t - pulse[2]) / 1.4); gl.uniform1f(U.uPulse, age); gl.uniform2f(U.uPulseP, pulse[0], pulse[1]);
+  gl.uniform3f(U.uA, L(0), L(1), L(2)); gl.uniform3f(U.uB, L(3), L(4), L(5)); gl.uniform1f(U.uSize, L(6)); gl.uniform1f(U.uGl, L(7));
+  gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
+  return m;
+}
+
 /* 스크롤 → 장면. w는 장면이 차지하는 스크롤 길이(화면 높이의 배수)다 */
 const SC = [['page', 1.6], ['fork', 1.8], ['tree', 1], ['sea', 1.3], ['tunnel', 1.1], ['ana', 1.4], ['bye', .9]];
+const FT = [0, 12, 28, 32, 36, 40, 46, 52], ACC = ['#ffb35c', '#8fa2ff', '#ff8f6b', '#6fb6ff', '#c59bff', '#fff1d6', '#ffb35c'];
 const DRAW = { page: (x, W, H, q, t) => page(x, W, H, q, t, false), bye: (x, W, H, q, t) => page(x, W, H, q, t, true), fork, tree, sea, tunnel, ana };
 const TOT = SC.reduce((a, s) => a + s[1], 0), START = []; { let a = 0; for (const s of SC) { START.push(a); a += s[1]; } }
-const track = document.getElementById('track'), cv = document.getElementById('cv'), x = cv.getContext('2d');
+const track = document.getElementById('track'), pin = document.getElementById('pin'), cv = document.getElementById('cv'), x = cv.getContext('2d');
 const caps = [...document.querySelectorAll('.cap')], rail = [...document.querySelectorAll('.rail button')];
+const ghost = document.getElementById('ghost'), tc = document.getElementById('tc'), prog = document.getElementById('prog'), hint = document.getElementById('hint');
 track.style.height = (TOT + 1) * 100 + 'svh';
-let W = 0, H = 0, P = 0, cur = -1, raf = 0, seen = false;
-function fit() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); }
+let W = 0, H = 0, DPR = 1, P = 0, cur = -1, raf = 0, seen = false, tcLast = '';
+const ptr = [-9999, -9999], ptrTo = [-9999, -9999], pulse = [0, 0, -9];
+function fit() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; DPR = d; for (const c of [cv, gc]) { c.width = Math.round(W * d); c.height = Math.round(H * d); } x.setTransform(d, 0, 0, d, 0, 0); if (gl) gl.viewport(0, 0, gc.width, gc.height); }
 function target() { const r = track.getBoundingClientRect(); return sat(-r.top / Math.max(1, r.height - innerHeight)) * TOT; }
 function frame(ms) {
-  raf = 0; if (!seen || document.hidden) return;
+  raf = 0; if (document.hidden) return;
   const now = RM ? 0 : ms / 1000, to = target(); P = RM || Math.abs(to - P) < .0005 ? to : P + (to - P) * .2;
   let i = SC.length - 1; while (i > 0 && P < START[i]) i--;
   const q = sat((P - START[i]) / SC[i][1]);
-  if (i !== cur) { cur = i; caps.forEach((c, j) => c.classList.toggle('on', j === i)); rail.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
+  if (i !== cur) { cur = i; caps.forEach((c, j) => c.classList.toggle('on', j === i)); rail.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    pin.style.setProperty('--acc', ACC[i]); ghost.textContent = '0' + (i + 1); hint.classList.toggle('on', i === 0); }
+  const sec = lerp(FT[i], FT[i + 1], q), txt = '0:' + String(Math.floor(sec)).padStart(2, '0') + '.' + Math.floor(sec * 10 % 10);
+  if (txt !== tcLast) tc.textContent = tcLast = txt;
+  prog.style.transform = 'scaleX(' + (P / TOT).toFixed(4) + ')';
+  const on = ptrTo[0] > -999; if (ptr[0] < -999 || !on) { ptr[0] = ptrTo[0]; ptr[1] = ptrTo[1]; } else { ptr[0] += (ptrTo[0] - ptr[0]) * .25; ptr[1] += (ptrTo[1] - ptr[1]) * .25; }
+  aimX += ((on ? ptrTo[0] / W * 2 - 1 : 0) - aimX) * .06; aimY += ((on ? ptrTo[1] / H * 2 - 1 : 0) - aimY) * .06;
   /* 16:9 무대를 화면 가운데에 놓는다. 무대 밖으로 번지는 그림은 자르지 않는다 */
   const bw = Math.min(W, H * 16 / 9), bh = bw * 9 / 16, lift = W < 700 ? H * .08 : 0;
-  x.globalAlpha = 1; x.shadowBlur = 0; x.fillStyle = '#05060a'; x.fillRect(0, 0, W, H);
-  x.save(); x.translate((W - bw) / 2, (H - bh) / 2 - lift); DRAW[SC[i][0]](x, bw, bh, q, now); x.restore();
-  const veil = 1 - Math.min(1, i ? q / .06 : 1, i < SC.length - 1 ? (1 - q) / .06 : 1);
-  if (veil > 0) { x.globalAlpha = veil; x.shadowBlur = 0; x.fillStyle = '#05060a'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+  let m = 0; if (gl) m = particles(i, q, now, bw, W / 2, H / 2 - lift);
+  if (seen) {
+    x.globalAlpha = 1; x.shadowBlur = 0; x.clearRect(0, 0, W, H); if (!gl) { x.fillStyle = '#05060a'; x.fillRect(0, 0, W, H); }
+    x.save(); x.translate((W - bw) / 2, (H - bh) / 2 - lift); DRAW[SC[i][0]](x, bw, bh, q, now); x.restore();
+    const veil = gl ? m * 2 : 1 - Math.min(1, i ? q / .06 : 1, i < SC.length - 1 ? (1 - q) / .06 : 1);
+    cv.style.opacity = (1 - sat(veil)).toFixed(3);
+  }
   if (!RM) raf = requestAnimationFrame(frame);
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-rail.forEach((b, i) => b.addEventListener('click', () => { const r = track.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (START[i] + SC[i][1] * .12) / TOT * (r.height - innerHeight), behavior: RM ? 'auto' : 'smooth' }); }));
+rail.forEach((b, i) => b.addEventListener('click', () => { const r = track.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (START[i] + SC[i][1] * .2) / TOT * (r.height - innerHeight), behavior: RM ? 'auto' : 'smooth' }); }));
+/* 포인터: 가까운 글자를 밀어내고, 누르면 물결이 퍼진다 */
+addEventListener('pointermove', e => { ptrTo[0] = e.clientX; ptrTo[1] = e.clientY; kick(); }, { passive: true });
+addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button, a, iframe')) return; ptrTo[0] = e.clientX; ptrTo[1] = e.clientY; pulse[0] = e.clientX; pulse[1] = e.clientY; pulse[2] = performance.now() / 1000; kick(); }, { passive: true });
+const off = e => { if (e.type !== 'pointerleave' && e.pointerType === 'mouse') return; ptrTo[0] = ptrTo[1] = -9999; };
+document.documentElement.addEventListener('pointerleave', off); addEventListener('pointerup', off, { passive: true }); addEventListener('pointercancel', off, { passive: true });
 new IntersectionObserver(es => { seen = es[0].isIntersecting; kick(); }).observe(track);
 addEventListener('resize', () => { fit(); kick(); });
 addEventListener('scroll', kick, { passive: true });
 document.addEventListener('visibilitychange', kick);
-function boot() { buildName(); fit(); kick(); }
+function boot() { buildName(); try { initGL(); } catch (e) { console.error(e); gl = null; } if (!gl) gc.hidden = true; fit(); kick(); }
 (document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('900 40px Fraunces'), document.fonts.load('italic 900 40px Fraunces'), document.fonts.load("500 20px 'JetBrains Mono'")]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(boot, boot);
 })();
 </script>
