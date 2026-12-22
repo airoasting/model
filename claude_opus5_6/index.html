@@ -35,7 +35,7 @@ h2 { margin: 80px 0 8px; font-size: 1.6rem; letter-spacing: -.02em; } .sub { mar
 <header class="top"><a href="../index.html#card-opus56" aria-label="모델의 자기소개 목록으로"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>모델의 자기소개</a><span>Claude Opus 5.6</span></header>
 <main>
   <section class="film" aria-label="거북선 뮤직비디오">
-    <div class="frame" id="frame"><video id="v" src="Opus-5.6-Geobukseon.mp4" poster="Opus-5.6-Geobukseon-thumbnail.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="frame" id="frame"><iframe id="v" src="https://www.youtube.com/embed/QlNk0qOxGVs?enablejsapi=1&playsinline=1&rel=0" title="거북선 뮤직비디오, Claude Opus 5.6" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <ol class="scenes" id="scenes" aria-label="장면 바로 가기">
       <li><button data-t="0"><b>0:00</b>해무</button></li><li><button data-t="12"><b>0:12</b>용머리</button></li><li><button data-t="19.25"><b>0:19</b>노의 대열</button></li><li><button data-t="25.65"><b>0:25</b>철갑</button></li><li><button data-t="32.05"><b>0:32</b>뱃머리</button></li><li><button data-t="36.85"><b>0:36</b>출진</button></li><li><button data-t="41.65"><b>0:41</b>사천 가는 길</button></li>
     </ol>
@@ -55,12 +55,20 @@ h2 { margin: 80px 0 8px; font-size: 1.6rem; letter-spacing: -.02em; } .sub { mar
   const B = [['에이전트 코딩', 'FrontierCode 2.0 Main', 57.6, 47.3, '%'], ['터미널 작업', 'Terminal-Bench 4.1', 73, 69.2, '%'], ['과학 연구', 'Terminal-Bench-Science 0.1', 79.3, 58.7, '%'], ['도면 이해', 'BenchCAD 2.1, 도구 사용', 91.4, 65.3, '%'], ['업무 자동화', 'AutomationBench 1.5', 63, 27, '%'], ['종합 지능', 'AA Intelligence Index v5.1', 65, 55, '']];
   const f = (n, u) => (u ? n.toFixed(1) : n) + u, bar = (c, m, n, u) => `<div class="bar ${c}"><span>${m}</span><i style="--v:${n}%"></i><span>${f(n, u)}</span></div>`;
   document.getElementById('bench').innerHTML = B.map(([k, n, a, b, u]) => `<div class="row"><h3>${k}<small>${n}</small></h3><div>${bar('me', 'Opus 5.6', a, u)}${bar('', 'Opus 5.5', b, u)}</div></div>`).join('');
-  const v = document.getElementById('v'), bs = [...document.querySelectorAll('#scenes button')];
-  bs.forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t; v.play(); });
-  v.ontimeupdate = () => { const k = bs.findLastIndex(b => +b.dataset.t <= v.currentTime + .05); bs.forEach((b, i) => b.classList.toggle('on', i === k)); };
-  // mp4는 저장소에 올리지 않는다. 영상 파일이 없는 곳에서는 같은 장면을 three.js로 실시간 재생한다
-  const live = () => { document.getElementById('frame').innerHTML = '<iframe src="mv/web/index.html" title="거북선 뮤직비디오, 실시간 재생" allow="autoplay; fullscreen" allowfullscreen></iframe>'; document.getElementById('scenes').remove(); };
-  if (v.error || v.networkState === 3) live(); else v.onerror = live;
+  const bs = [...document.querySelectorAll('#scenes button')];
+  const mark = t => { const k = bs.findLastIndex(b => +b.dataset.t <= t + .05); bs.forEach((b, i) => b.classList.toggle('on', i === k)); };
+  if (location.protocol === 'file:') {
+    // 파일을 직접 열면 유튜브 재생기가 막히므로 같은 폴더의 mp4를 쓴다
+    document.getElementById('frame').innerHTML = '<video id="v" src="Opus-5.6-Geobukseon.mp4" poster="Opus-5.6-Geobukseon-thumbnail.jpg" controls playsinline preload="metadata"></video>';
+    const v = document.getElementById('v');
+    bs.forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t; v.play(); });
+    v.ontimeupdate = () => mark(v.currentTime);
+  } else {
+    let y, ok = false;
+    window.onYouTubeIframeAPIReady = () => { y = new YT.Player('v', { events: { onReady: () => { ok = true; setInterval(() => { if (y.getPlayerState() === 1) mark(y.getCurrentTime()); }, 250); } } }); };
+    bs.forEach(b => b.onclick = () => { if (!ok) return; y.seekTo(+b.dataset.t, true); y.playVideo(); mark(+b.dataset.t); });
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://www.youtube.com/iframe_api' }));
+  }
 })();
 </script>
 </body>

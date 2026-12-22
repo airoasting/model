@@ -6,3 +6,4 @@ work/
 audio/*.npy
 audio/*.npz
 audio/v3/
+audio/bank.json
