@@ -1,0 +1,7 @@
+# 다시 만들 수 있는 큰 파일은 올리지 않는다
+audio/stems/
+audio/ir_cache/
+audio/*.wav
+audio/audio_analysis.json
+work/
+audio/*.log

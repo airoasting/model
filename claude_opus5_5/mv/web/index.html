@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus 5.5 · 획</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #gl{position:absolute;inset:0;margin:auto;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;display:block;cursor:pointer}
+  #time{position:fixed;right:10px;bottom:8px;color:#666;font:12px/1 monospace}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<audio id="audio" src="../audio/opus_orchestra.wav" preload="auto"></audio>
+<div id="time"></div>
+<script src="cues.js"></script>
+<script src="mv.js"></script>
+</body>
+</html>
