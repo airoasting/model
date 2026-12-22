@@ -16,7 +16,7 @@ async function run(){
     page.on('console',m=>{if(m.type()==='error')error=new Error(m.text());});
     await page.setContent('<html lang="ko"><style>*{margin:0}</style><canvas width="1920" height="1080"></canvas></html>');
     await page.addScriptTag({path:process.env.THREE_PATH || 'work/codex-orchestra-final/assets/three.min.js'});
-    for(const asset of ['optics',names[act],'finish'])await page.addScriptTag({path:path.join(__dirname,asset+'.js')});
+    for(const asset of ['groove','optics',...(act===1?['finale']:[]),names[act],'finish'])await page.addScriptTag({path:path.join(__dirname,asset+'.js')});
     await page.evaluate(async ({a,font})=>{
       document.fonts.add(await new FontFace("Instrument", "url(data:font/woff2;base64,"+font+")").load());
       window.output=document.querySelector('canvas');window.draw=mountCodexAct(a,output);

@@ -1,4 +1,4 @@
-// 허브 카드의 라인 아트 세밀화 16장을 만든다. 실행: node assets/plates/make-plates.mjs
+// 허브 카드의 라인 아트 세밀화 18장을 만든다. 실행: node assets/plates/make-plates.mjs
 // 모든 선은 굵기가 변하는 판화 선(eng)과 점(dots)으로 그린다. 시드가 고정이라 매번 같은 그림이 나온다.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -348,4 +348,53 @@ const tubeAlong = (p, path, r, { c = INK, glow = c, step = 1, dens = 1 } = {}) =
   const tex = k => (u, v) => (fbm(u * 3 + k * 7, v * 3 + k) - .45) * .5;
   p.sphere(c + 34, c - 32, 44, { gap: 3.6, tex: tex(1), tilt: .4 }); p.sphere(c - 34, c + 30, 44, { gap: 3.6, tex: tex(2), tilt: .3 }); p.sphere(c - 32, c - 32, 46, { gap: 3.6, c: A, tone: 1.1 }); p.sphere(c + 34, c + 34, 46, { gap: 3.6, c: A, tone: 1.1 });
   for (const [x, y] of [circ(c, c, 282, 240, 104, -.5)[18], circ(c, c, 282, 240, 104, .62)[104]]) { p.shape(circ(x, y, 20, 40), 0, '#fff', '#fff'); p.sphere(x, y, 15, { gap: 2.4, tone: 1.2 }); }
+  p.save(); }
+/* 17. Opus 5.6, 해무를 헤치는 거북선의 용머리. 머리는 영상의 3D 모형에서 뽑은 선(dragon-opus56.txt)이다 */
+{ const p = new Plate('opus56'), A = '#c4461c', B = '#1f5a74'; seed = 56;
+  const G = readFileSync(join(DIR, 'dragon-opus56.txt'), 'utf8').trim().split('\n').map(l => [l[0], l.slice(2)]);
+  const D = s => s.split('|').map(r => { const n = r.split(' ').map(Number), o = []; for (let i = 0; i < n.length; i += 2) o.push([n[i] / 10, n[i + 1] / 10]); return P(o) + 'Z'; }).join('');
+  // 해무: 낮게 깔린 점과 가로 결
+  const fog = [[], []]; for (let i = 0; i < 5200; i++) { const x = 20 + 600 * rnd(), y = 90 + 420 * rnd(), d = fbm(x / 95, y / 34), e = min(1, x / 90, (640 - x) / 90) * min(1, (y - 90) / 120); if (d * e > .47 + .2 * rnd()) fog[i % 5 ? 0 : 1].push([x, y]); }
+  p.dots(fog[0], 1.3); p.dots(fog[1], 1.9, B);
+  // 용머리
+  p.raw('<clipPath id="opus56sea"><path d="M0 0H640V474H0Z"/></clipPath><g clip-path="url(#opus56sea)">');
+  for (const [k, d] of G) if (k === 'm') p.raw(`<path d="${D(d)}" fill="#fff"/>`);
+  for (const [k, d] of G) if (k === 'h') { const n = d.split(' ').map(Number), q = [], w = []; for (let i = 0; i < n.length; i += 3) { q.push([n[i] / 10, n[i + 1] / 10]); w.push(n[i + 2] / 10); } p.eng(q, t => w[Math.round(t * (w.length - 1))]); }
+  for (const [k, d] of G) if (k === 'e') p.raw(`<path d="${D(d)}" fill="${A}" fill-rule="evenodd"/>`);
+  for (const [k, d] of G) if (k === 'o') p.raw(`<path d="${D(d)}" fill="${INK}" fill-rule="evenodd"/>`); p.raw('</g>');
+  // 물결: 앞으로 올수록 크고 진하다. 뒤 물결을 흰 면으로 덮으며 쌓는다
+  for (let r = 0; r < 7; r++) { const y0 = 466 + r * 14 + r * r * 1.1, am = 5 + r * 2.2, L = 62 + r * 17, x0 = 6 + 13 * r * (r > 1), x1 = 640 - 26 - 11 * abs(2 - r);
+    const Y = x => y0 - am * abs(sin(x / L * 1.55 + r * 2.1 + .5 * sin(x / 47 + r))) ** 1.5 * 1.7 + 4 * noise(x / 30, r * 3);
+    const top = range(150, t => [lerp(x0, x1, t), Y(lerp(x0, x1, t))]);
+    p.shape([...top, [x1, y0 + 34], [x0, y0 + 34]], 0, '#fff', '#fff');
+    p.eng(top, (t, x) => (1 + r * .16 + 1.2 * noise(x / 18, r)) * min(1, t * 9, (1 - t) * 9), r % 3 === 1 ? B : INK);
+    for (let j = 1; j < 7 + r; j++) p.eng(range(110, t => { const x = lerp(x0, x1, t); return [x + j * 1.2, lerp(Y(x), y0 + 17 + r, .12 + j / (8 + r)) + j * 1.1]; }), (t, x) => max(0, noise(x / 34 + j * .33, r * 5 + j * .22) * 2.7 - .75 - j * .03) * min(1, t * 8, (1 - t) * 8), j % 3 ? B : INK); }
+  p.save(); }
+/* 18. Sonnet 5.6, 열네 폭의 부채 */
+{ const p = new Plate('sonnet56'), A = '#b8321f'; seed = 56;
+  const cx = 320, cy = 452, R = 292, r0 = 112, TH = 2.76, at = (a, r) => [cx + r * sin(a), cy - r * cos(a)];
+  const edge = i => TH * (i / 14 - .5);
+  // 뒤의 달무리와 바람결
+  for (const [r, w] of [[120, 1.1], [132, .7]]) p.line(circ(cx, 150, r, 160), w, A);
+  for (let i = 0; i < 26; i++) { const y = 34 + i * 17 + rnd() * 9, x = 18 + rnd() * 120 + (i % 2) * 330, L = 70 + rnd() * 130; p.eng(range(60, t => [x + L * t, y + 9 * sin(t * PI * 1.6 + i)]), t => 1.5 * sin(PI * t), i % 5 ? INK : A); }
+  // 폭: 마루와 골이 번갈아 지는 주름
+  for (let i = 0; i < 14; i++) { const a = edge(i), b = edge(i + 1), m = (a + b) / 2;
+    const up = i2 => R + (i2 ? 9 : 0);
+    p.shape([...range(8, t => at(lerp(a, m, t), lerp(R, up(1), t))), ...range(8, t => at(lerp(m, b, t), lerp(up(1), R, t))), ...range(8, t => at(lerp(b, a, t), r0))], 1.5);
+    p.line([at(m, r0), at(m, R + 9)], .8);
+    for (let k = 1; k < 9; k++) { const q = lerp(m, b, k / 9); p.eng(range(40, t => at(q, lerp(r0 + 3, R - 3, t))), t => (.25 + 1.5 * (k / 9)) * (.35 + .65 * t), INK); }
+    for (let k = 1; k < 4; k++) { const q = lerp(a, m, k / 4); p.eng(range(30, t => at(q, lerp(r0 + 3, r0 + 46 + 20 * noise(i + k, 2), t))), t => 1.1 * (1 - t), INK); } }
+  // 그림: 바깥 테와 물결 비늘
+  for (const r of [R - 14, R - 22]) p.line(range(200, t => at(lerp(-TH / 2, TH / 2, t), r)), 1.2, A);
+  for (let row = 0; row < 3; row++) { const r = r0 + 24 + row * 20, n = 17 + row * 3; for (let i = 0; i < n; i++) { const a = lerp(-TH / 2 + .07, TH / 2 - .07, (i + (row % 2) * .5) / (n - .5)), [x, y] = at(a, r); for (const q of [13, 8, 3.5]) p.line(range(16, t => { const u = a - PI / 2 + PI * t; return [x + q * sin(u), y - q * cos(u)]; }), 1.1, row === 1 ? A : INK); } }
+  // 해
+  { const [x, y] = at(.62, 232); p.shape(circ(x, y, 30, 60), 1.4, '#fff', A); for (let i = -13; i <= 13; i++) { const w = sqrt(max(0, 900 - (i * 2.2) ** 2)); p.eng(range(20, t => [x - w + 2 * w * t, y + i * 2.2]), t => .5 + 1.6 * t, A); } }
+  // 살과 갓대
+  for (let i = 0; i <= 14; i++) { const a = edge(i), big = i === 0 || i === 14; p.eng(range(40, t => at(a, lerp(-44, big ? R + 8 : r0, t))), t => big ? 11 - 4 * t : 3.4 - 1.2 * t, INK);
+    if (big) for (let k = 0; k < 7; k++) p.shape(circ(...at(a, 60 + k * 34), 2.2, 12), 0, '#fff', '#fff'); }
+  // 사북
+  p.shape(circ(cx, cy, 24, 60), 2, '#fff', INK); p.sphere(cx, cy, 13, { gap: 2.2, c: INK }); p.line(circ(cx, cy, 19, 60), 2.6, A);
+  // 술
+  p.eng(spline([[cx, cy + 22], [cx - 10, cy + 58], [cx + 6, cy + 88], [cx + 2, cy + 106]]), () => 2.6, A); p.shape(circ(cx + 2, cy + 112, 8, 30), 1.4, '#fff', A);
+  for (let i = -14; i <= 14; i++) p.eng(quad([cx + 2 + i * .4, cy + 120], [cx + 2 + i * .9, cy + 142], [cx + 2 + i * 1.9 + rnd() * 5, cy + 172 - abs(i) * .6], 12), t => 1.5 - .9 * t, A);
   p.save(); }

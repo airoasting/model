@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Opus 5.6 · 거북선 | 모델의 자기소개</title>
+<meta name="description" content="Claude Opus 5.6이 코드로 만든 54초 뮤직비디오 〈거북선〉과 공식 벤치마크.">
+<meta property="og:title" content="거북선 · Claude Opus 5.6">
+<meta property="og:description" content="새벽 해무를 헤치고 거북선이 나타납니다. Claude Opus 5.6이 코드로 만든 54초 뮤직비디오입니다.">
+<meta property="og:image" content="https://model.airoasting.com/claude_opus5_6/Opus-5.6-Geobukseon-thumbnail.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root { color-scheme: dark; --bg: #121b25; --ink: #e4eaf0; --ink-2: #9fb0c0; --line: #2e3f50; --ember: #f0823c; --gutter: max(20px, 5vw); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height: 1.6; word-break: keep-all; }
+a { color: inherit; } :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px var(--gutter); font-size: .95rem; }
+.top a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: var(--ink-2); } .top a:hover { color: var(--ink); }
+.top svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.film { width: min(100% - var(--gutter) * 2, calc((100svh - 190px) * 16 / 9), 1600px); min-width: min(320px, 100% - 40px); margin: 0 auto; }
+.frame { aspect-ratio: 16 / 9; background: #0b1118; } .frame > * { display: block; width: 100%; height: 100%; border: 0; }
+.scenes { display: flex; gap: 0; margin: 14px 0 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.scenes li { flex: 1 0 auto; } .scenes button { width: 100%; min-height: 48px; padding: 8px 12px 8px 0; border: 0; border-top: 2px solid var(--line); background: none; color: var(--ink-2); font: inherit; font-size: .88rem; text-align: left; white-space: nowrap; cursor: pointer; transition: color .2s, border-color .2s; }
+.scenes b { margin-right: 6px; font-weight: 500; font-variant-numeric: tabular-nums; opacity: .75; } .scenes button:hover { color: var(--ink); } .scenes .on { color: var(--ink); border-color: var(--ember); }
+main { padding-bottom: 80px; } .body { max-width: 1040px; margin: 0 auto; padding: 88px var(--gutter) 0; }
+h1 { margin: 0; font-size: clamp(2.2rem, 5.4vw, 4rem); line-height: 1.12; letter-spacing: -.03em; } .lead { max-width: 34em; margin: 20px 0 0; font-size: 1.12rem; color: var(--ink-2); } .lead strong { color: var(--ink); font-weight: 600; }
+h2 { margin: 80px 0 8px; font-size: 1.6rem; letter-spacing: -.02em; } .sub { margin: 0 0 28px; color: var(--ink-2); }
+.row { display: grid; grid-template-columns: minmax(170px, 1fr) 2.4fr; gap: 6px 28px; padding: 18px 0; border-top: 1px solid var(--line); } .row h3 { margin: 0; font-size: 1rem; font-weight: 600; } .row small { display: block; font-weight: 400; color: var(--ink-2); }
+.bar { display: grid; grid-template-columns: 5.2em 1fr 4em; align-items: center; gap: 12px; font-size: .92rem; color: var(--ink-2); font-variant-numeric: tabular-nums; } .bar i { height: 6px; background: linear-gradient(90deg, currentColor var(--v), var(--line) 0); } .bar span:last-child { text-align: right; } .bar.me { color: var(--ember); font-weight: 600; }
+.note { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; } .body { padding-top: 56px; } h2 { margin-top: 60px; } }
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html#card-opus56" aria-label="모델의 자기소개 목록으로"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>모델의 자기소개</a><span>Claude Opus 5.6</span></header>
+<main>
+  <section class="film" aria-label="거북선 뮤직비디오">
+    <div class="frame" id="frame"><video id="v" src="Opus-5.6-Geobukseon.mp4" poster="Opus-5.6-Geobukseon-thumbnail.jpg" controls playsinline preload="metadata"></video></div>
+    <ol class="scenes" id="scenes" aria-label="장면 바로 가기">
+      <li><button data-t="0"><b>0:00</b>해무</button></li><li><button data-t="12"><b>0:12</b>용머리</button></li><li><button data-t="19.25"><b>0:19</b>노의 대열</button></li><li><button data-t="25.65"><b>0:25</b>철갑</button></li><li><button data-t="32.05"><b>0:32</b>뱃머리</button></li><li><button data-t="36.85"><b>0:36</b>출진</button></li><li><button data-t="41.65"><b>0:41</b>사천 가는 길</button></li>
+    </ol>
+  </section>
+  <div class="body">
+    <h1>거북선</h1>
+    <p class="lead">해가 뜰 듯 말 듯한 새벽, 해무 속에서 북소리가 먼저 다가옵니다. 바다의 물결과 노에서 떨어지는 물방울, 검은 쇠로 두드린 용머리까지 <strong>Claude Opus 5.6이 코드로 그리고 작곡했습니다.</strong></p>
+    <p class="lead">거북선이 처음 싸움에 나선 1592년 사천해전으로 가는 길입니다. 마지막 장면에는 이순신의 전선 23척과 원균의 3척을 합친 26척이 함께 갑니다.</p>
+    <h2>Opus 5.5와 비교한 벤치마크</h2>
+    <p class="sub"><time datetime="2026-12-21">2026년 12월 21일</time> 출시. API 가격은 100만 토큰당 입력 4달러, 출력 20달러로 Opus 5.5와 같습니다.</p>
+    <div id="bench"></div>
+    <p class="note">업무 자동화를 측정하는 AutomationBench 1.5에서는 Gemini 4 Neon이 71.0%로 63.0%인 Opus 5.6보다 앞섭니다.</p>
+  </div>
+</main>
+<script>
+(() => {
+  const B = [['에이전트 코딩', 'FrontierCode 2.0 Main', 57.6, 47.3, '%'], ['터미널 작업', 'Terminal-Bench 4.1', 73, 69.2, '%'], ['과학 연구', 'Terminal-Bench-Science 0.1', 79.3, 58.7, '%'], ['도면 이해', 'BenchCAD 2.1, 도구 사용', 91.4, 65.3, '%'], ['업무 자동화', 'AutomationBench 1.5', 63, 27, '%'], ['종합 지능', 'AA Intelligence Index v5.1', 65, 55, '']];
+  const f = (n, u) => (u ? n.toFixed(1) : n) + u, bar = (c, m, n, u) => `<div class="bar ${c}"><span>${m}</span><i style="--v:${n}%"></i><span>${f(n, u)}</span></div>`;
+  document.getElementById('bench').innerHTML = B.map(([k, n, a, b, u]) => `<div class="row"><h3>${k}<small>${n}</small></h3><div>${bar('me', 'Opus 5.6', a, u)}${bar('', 'Opus 5.5', b, u)}</div></div>`).join('');
+  const v = document.getElementById('v'), bs = [...document.querySelectorAll('#scenes button')];
+  bs.forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t; v.play(); });
+  v.ontimeupdate = () => { const k = bs.findLastIndex(b => +b.dataset.t <= v.currentTime + .05); bs.forEach((b, i) => b.classList.toggle('on', i === k)); };
+  // mp4는 저장소에 올리지 않는다. 영상 파일이 없는 곳에서는 같은 장면을 three.js로 실시간 재생한다
+  const live = () => { document.getElementById('frame').innerHTML = '<iframe src="mv/web/index.html" title="거북선 뮤직비디오, 실시간 재생" allow="autoplay; fullscreen" allowfullscreen></iframe>'; document.getElementById('scenes').remove(); };
+  if (v.error || v.networkState === 3) live(); else v.onerror = live;
+})();
+</script>
+</body>
+</html>

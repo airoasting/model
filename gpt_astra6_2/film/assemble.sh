@@ -9,7 +9,7 @@ for act in needle resonance finale; do
 done
 printf "file '%s.mp4'\n" needle resonance finale > "$dir/reel.txt"
 ffmpeg -hide_banner -loglevel error -y -f concat -i "$dir/reel.txt" -i "$audio" \
-  -map 0:v:0 -map 1:a:0 -map_metadata 1 -metadata title="GPT-6.2 Astra" -c copy \
+  -map 0:v:0 -map 1:a:0 -map_metadata -1 -metadata genre="Soul Jazz" -metadata title="GPT-6.2 Astra" -c copy \
   -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 \
   -movflags +faststart "$dir/6.2-Astra.mp4"
 ffmpeg -loglevel error -threads 2 -y -ss 1.65 -i "$dir/6.2-Astra.mp4" \

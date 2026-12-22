@@ -1,17 +1,21 @@
 // Resolve the scene in linear light. The lens focuses at a distance measured
 // along the camera axis. Keep near silhouettes out of the far bokeh.
-window.lensPass = function(renderer, scene, camera) {
+window.lensPass = function(renderer, scene, camera, start=0) {
   const T=THREE, w=renderer.domElement.width, h=renderer.domElement.height;
+  // A warm overhead key and a cooler edge light travel slowly over the metal.
+  const key=new T.DirectionalLight(0xffc17d,1.08);
+  const rim=new T.DirectionalLight(0x95c7f2,.72);
+  scene.add(key,rim);
   const plate=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:4,depthTexture:new T.DepthTexture(w,h)});
   const screen=new T.Scene(), lens=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const uniforms={plate:{value:plate.texture},depth:{value:plate.depthTexture},clip:{value:new T.Vector2(camera.near,camera.far)},
-    focus:{value:0},stops:{value:0},gain:{value:1},time:{value:0}};
+    focus:{value:0},stops:{value:0},gain:{value:1},seconds:{value:0},time:{value:0}};
   screen.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 st;
       void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader:`uniform sampler2D plate,depth;
-      uniform float focus,stops,gain,time;
+      uniform float focus,stops,gain,time,seconds;
       uniform vec2 clip;
       varying vec2 st;
       float coc(vec2 p){
@@ -34,7 +38,28 @@ window.lensPass = function(renderer, scene, camera) {
         }
         vec2 q=st*2.-1.;
         float edge=smoothstep(.16,1.86,dot(q,q));
-        c*=gain*(1.-.39*edge);
+        // Feathered shafts in the stage haze. Linear depth limits the light
+        // between the lens and each surface, including the grooves and wires.
+        float dz=1./mix(1./clip.x,1./clip.y,texture2D(depth,st).x);
+        float haze=1.-exp(-.56*dz/max(.65,focus));
+        float x=st.x*1.77778, y=1.-st.y;
+        float center=1.19+.22*sin(seconds*.341+.57)+.055*cos(seconds*.73);
+        float b=(x-center+.46*y)/(.26+.46*y);
+        float shaft=exp(-b*b*1.22)*exp(-2.55*y);
+        float ray=exp(-pow(abs(b-.49)*3.2,2.))+.42*exp(-pow(abs(b+.46)*6.,2.));
+        vec2 back=vec2(x-center+.28*y,(y+.082)*1.34);
+        vec2 cool=vec2(x-1.69+.14*cos(seconds*.29),y-.61);
+        vec3 amber=vec3(1.,.59,.267),blue=vec3(.23,.50,1.);
+        float hot=exp(-3.65*dot(back,back));
+        vec3 mist=amber*(.155*shaft+.039*ray*exp(-2.32*y)+.053*hot);
+        mist+=blue*.030*exp(-4.1*dot(cool,cool))+vec3(.0035,.005,.008);
+        float bg=smoothstep(1.08,2.35,dz/max(1.,focus));
+        c*=gain*(1.-.26*edge);
+        c*=1.+.26*hot*amber+.075*blue*smoothstep(.4,1.,st.x);
+        c=c*(1.-.073*haze)+mist*haze*(.52+.48*bg);
+        // Compress the shoulders of the bright reflectors and retain their hue.
+        float peak=max(c.r,max(c.g,c.b));
+        c*=1./(1.+.083*max(0.,peak-.83));
         c=ACESFilmicToneMapping(max(c,vec3(0.)));
         c=linearToOutputTexel(vec4(c,1.)).rgb;
         c=(c-.18)*1.036+.18+vec3(.002,.009,.019)*exp(-c*6.);
@@ -44,6 +69,10 @@ window.lensPass = function(renderer, scene, camera) {
   })));
   renderer.toneMapping=T.ACESFilmicToneMapping;
   return (time,focus,stops,exposure=1)=>{
+    const sec=time+start;
+    key.position.set(-3.7+3.1*Math.sin(sec*.32),7,1.7+2.73*Math.cos(sec*.23));
+    rim.position.set(5.4,2.4+Math.sin(sec*.37),-4.9);
+    uniforms.seconds.value=sec;
     uniforms.time.value=time;uniforms.focus.value=focus;
     uniforms.stops.value=stops;uniforms.gain.value=exposure;
     renderer.setRenderTarget(plate);renderer.render(scene,camera);

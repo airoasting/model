@@ -1,0 +1,8 @@
+# 다시 만들 수 있는 큰 파일
+audio/stems/
+audio/*.wav
+audio/render_stems
+work/
+audio/*.npy
+audio/*.npz
+audio/v3/

@@ -1,9 +1,11 @@
 /* A brass bell, an architectural iris, and the record the iris becomes. */
-window.codexFinale = function codexFinale(canvas) {
+// The spiral uses this same lathe profile to seat its 31 turns on the bell.
+window.bellProfile = s => .52+.14*s+3.12*Math.pow(s,4.27);
+window.codexFinale = function codexFinale(canvas, pickup=null) {
   const T = THREE, tau = Math.PI * 2;
-  const renderer = new T.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
-  renderer.setPixelRatio(1);
-  renderer.setSize(canvas.width || 1920, canvas.height || 1080, false);
+  const renderer = pickup?.renderer ?? new T.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  if(!pickup)renderer.setPixelRatio(1);
+  if(!pickup)renderer.setSize(canvas.width || 1920, canvas.height || 1080, false);
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.16;
@@ -64,23 +66,56 @@ window.codexFinale = function codexFinale(canvas) {
 
   // The flaring bell is open all the way to its throat; its lip is rolled, not capped.
   const profile = [];
+  // The narrow throat opens out on the far side. All the circular
+  // reflections have physical depth so they move past the lens in sequence.
+  const bore=bellProfile;
+  const mouth=x=>.52+1.69*x*x;
+  // The exit is a continuation of the interior, only visible through the bore.
+  const inside=new T.Group(),returnPipe=[];
+  bellGroup.add(inside);
+  for(let i=48;i>=0;i--){
+    const u=i/48;
+    returnPipe.push(new T.Vector2(mouth(u),-4.55-2.41*u));
+  }
   for(let i=0;i<=56;i++){
-    const s=i/56,rad=.29+.28*s+3.21*Math.pow(s,4.27);
+    const s=i/56,rad=bore(s);
     profile.push(new T.Vector2(rad,-4.55+6.22*s));
   }
-  const flare=mesh(new T.LatheGeometry(profile,144),brass,bellGroup);flare.rotation.x=Math.PI/2;
-  torus(3.79,.089,polished,bellGroup,1.68);
+  const satin=metal(0xd99852,.31);
+  satin.envMapIntensity=.84;
+  mesh(new T.LatheGeometry(returnPipe,144),satin,inside).rotation.x=Math.PI/2;
+  const flare=mesh(new T.LatheGeometry(profile,144),satin,bellGroup);flare.rotation.x=Math.PI/2;
+  const rim=torus(3.79,.089,polished,bellGroup,1.68);
+  const engraving=new T.Group();
+  bellGroup.add(engraving);
   for(let i=1;i<7;i++){
-    const s=.73+i*.035, r=.29+.28*s+3.21*Math.pow(s,4.27);
-    torus(r+.007,.010, i%3===0?copper:polished,bellGroup,-4.55+6.22*s);
+    const s=.73+i*.035, r=bore(s);
+    torus(r+.007,.010, i%3===0?copper:polished,engraving,-4.55+6.22*s);
   }
+  const seam=metal(0xe8b267,.26);
+  seam.emissive.setHex(0x6d3514);
+  for(const q of [.045,.18,.335,.52,.68]){
+    torus(bore(q)-.004,.012,seam,engraving,-4.55+6.22*q);
+  }
+  for(const q of [.13,.40,.7,1]){
+    torus(mouth(q),.021,q<1?seam:polished,inside,-4.55-2.41*q);
+  }
+  const valves=new T.Group();
+  bellGroup.add(valves);
+  // A return bow and three piston valves, visible in profile on the pickup.
+  tube([v(.64,0,-4.32),v(.94,0,-4.64),v(2.25,0,-4.65),v(2.68,0,-4.16),
+    v(2.68,0,-1.45),v(2.45,0,-1.02),v(2,0,-.96),v(1.65,0,-1.32),
+    v(1.65,0,-3.92),v(1.65,0,-5.54)],.145,brass,valves);
   for(let i=0;i<3;i++){
-    const off=(i-1)*.42;
-    tube([v(-.55,off,-4.55),v(-1.8,off,-5.1),v(-3,off+.15,-4.5),v(-3.65,off+.3,-2.1),v(-3.36,off+1,-.8),v(-2.7,off+1.2,-.74),v(-2.15,off+1,-2.3),v(-2.17,off+.8,-4.1)],.13,i===1?steel:brass,bellGroup);
-  }
-  for(let i=0;i<4;i++){
-    const p=mesh(new T.CylinderGeometry(.155,.155,.86,24),black,bellGroup);p.position.set(-2.65+i*.37,.75,-3.32);
-    const cap=mesh(new T.CylinderGeometry(.215,.215,.06,24),polished,bellGroup);cap.position.copy(p.position).y+=.46;
+    const z=-3.44+i*.61;
+    const piston=(rad,height,mat,y)=>{
+      const part=mesh(new T.CylinderGeometry(rad,rad,height,32),mat,valves);
+      part.position.set(1.97,y,z);
+    };
+    piston(.223,1.96,brass,0);
+    for(const y of [-.96,-.76,.79,.96])piston(.24,.067,polished,y);
+    piston(.091,.44,steel,1.16);piston(.225,.09,polished,1.39);piston(.186,.035,steel,1.445);
+    tube([v(1.94,-.41,z),v(2.3,-.51,z),v(2.38,-1.23+i*.17,z),v(2.1,-1.54+i*.17,z),v(1.72,-1.26+i*.17,z),v(1.77,-.48,z)],.089,brass,valves);
   }
 
   // An auditorium seen end-on: galleries, ribs and an elevated ring of footlights.
@@ -137,19 +172,32 @@ window.codexFinale = function codexFinale(canvas) {
     torus(radius+.19,.023,j%2?polished:copper,grp,depth-.1);
     banks.push({n,body,hubs,backing,grp,radius,depth});
   }
+  const {swell,flow,sax,bass,horn,snare}=groove;
+  // The inner bank settles first. The rotating hub appears on Gm7,
+  // then the C chord and the snare move the lacquer out to the rim.
+  const progress=(t,a,b)=>smooth((t-a)/(b-a));
+  const spread=t=>.30*progress(t,7.08,7.66)+.36*progress(t,7.52,8.32)+.34*progress(t,8.14,9.01);
   function articulate(t){
-    const f=(t-3)/.375;
+    const f=(t-3)/.75;
     for(let j=0;j<banks.length;j++){
       const {n,body,hubs,backing,grp,radius,depth}=banks[j];
-      grp.rotation.z=(j%2?1:-1)*(.11*t+j*.31+.36*smooth((t-6)/1.6));
+      // Petals open from the inside out on bass notes. The rim follows the snare.
+      const attack=swell(t+24-.026*j,bass,.106,.55);
+      const rim=swell(t+24-.017*(5-j),snare,.074,.42);
+      const fold=progress(t,6.02+j*.234,7.41+j*.25);
+      const press=progress(t,6.29+j*.167,7.31+j*.238);
+      grp.scale.z=1-.97*press;
+      grp.position.z=-(.28+.19*j)*press;
+      grp.rotation.z=(j%2?1:-1)*(.091*t+j*.31+.21*fold+.036*rim)-.78*progress(t,6.2,9.17);
+      const retract=progress(spread(t)*10.85,radius-1.48,radius+.33);
       for(let i=0;i<n;i++){
         const a=i*tau/n,travel=Math.cos(2*a-.78*f+j*.78);
         const downbeat=Math.pow(Math.max(0,Math.cos(f*Math.PI/2-j*.75-a)),3);
-        const open=.30+(.50+.5*travel)*.55+.34*downbeat;
+        const open=(.29+(.50+.5*travel)*.435+.23*downbeat+.20*attack+.09*rim)*(1-.88*fold);
         const sz=.90+j*.133;
         mark.position.set(-Math.sin(a)*radius,Math.cos(a)*radius,depth);
         mark.rotation.order='ZXY';mark.rotation.set(-.16-open*(.63+.14*Math.sin(f*.33)),.19+.3*Math.sin(a+.6*f),a+.09*travel,'ZXY');
-        mark.scale.set(sz*(1-.14*open),sz,sz);mark.updateMatrix();body.setMatrixAt(i,mark.matrix);
+        mark.scale.set(sz*(1-.14*open),sz*(1-.78*retract),sz);mark.updateMatrix();body.setMatrixAt(i,mark.matrix);
         // A second dark metal skin along each plate reads as a machined blade in silhouette.
         mark.translateZ(-.055);mark.scale.x*=1.055;mark.updateMatrix();backing.setMatrixAt(i,mark.matrix);
         mark.position.set(-Math.sin(a)*radius,Math.cos(a)*radius,depth+.06);
@@ -162,34 +210,41 @@ window.codexFinale = function codexFinale(canvas) {
   // Microgrooves on a pressed lacquer front, a thick bronze cut edge, and a spun metal label.
   const discBody=mesh(new T.CylinderGeometry(3.30,3.30,.135,160),black,record);discBody.rotation.x=Math.PI/2;
   // Diffraction stays locked to the light rig while the paper label turns.
-  const clock={value:0};
+  const clock={value:0},front={value:3.3},glint={value:0};
   const vinyl=new T.ShaderMaterial({
-    uniforms:{clock},
+    uniforms:{clock,front,glint},
     vertexShader:`varying vec2 p;
       void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 p;uniform float clock;
+    fragmentShader:`varying vec2 p;uniform float clock,front,glint;
       void main(){
         float r=length(p), a=atan(p.y,p.x);
-        float phase=clock*.48+1.85;
+        if(r>front)discard;
+        float phase=1.85+.48*min(clock,1.5)+.45*(1.-exp(-max(0.,clock-1.5)*1.07));
         float wave=.5+.5*cos(r*252.);
-        float amber=pow(abs(cos(a-phase)),21.);
+        float amber=pow(abs(cos(a-phase)),17.);
         float steel=pow(abs(cos(a-phase+1.55)),12.);
         float ring=.73+.27*cos(r*16.);
-        float land=1.-.51*pow(max(0.,cos(r*15.+1.)),48.);
-        float strike=exp(-pow(abs(clock-1.5)*4.8,2.));
-        vec3 c=vec3(.006,.007,.009)+vec3(.28,.143,.054)*amber+vec3(.072,.139,.222)*steel;
+        float land=1.-.42*pow(max(0.,cos(r*15.+1.)),48.);
+        float strike=exp(-pow(abs(clock-1.52)*4.3,2.));
+        vec3 c=vec3(.006,.007,.009)+vec3(.39,.197,.082)*amber+vec3(.098,.169,.263)*steel;
+        c+=vec3(.088,.047,.022)*smoothstep(-.7,3.2,p.y)*(.38+.62*pow(r/3.3,4.));
         c*=land*ring*(.79+.39*wave)*(1.+.54*strike);
         c+=vec3(.004,.003,.003)*wave;
         c+=vec3(.55,.21,.042)*exp(-abs(r-1.04-4.9*(clock-1.5))*21.)*.38;
+        c+=vec3(.87,.39,.09)*exp(-abs(front-r)*15.)*(1.-smoothstep(3.12,3.32,front));
+        c+=vec3(.73,.33,.08)*glint*exp(-abs(front-r-.06)*9.);
         gl_FragColor=vec4(c,1.);
       }`
   });
   const discFace=mesh(new T.RingGeometry(.81,3.30,256),vinyl,record);discFace.position.z=.072;
-  torus(3.293,.032,polished,record,.035,256);torus(3.245,.010,copper,record,.085);
-  const label=mesh(new T.RingGeometry(.074,1.02,160),pressing(),record);label.position.z=.087;
-  torus(1.02,.012,polished,record,.098);torus(.078,.01,steel,record,.097);
-  const darkHub=mesh(new T.CircleGeometry(.077,48),black,record);darkHub.position.z=.08;
-  const photo=lensPass(renderer,scene,camera);
+  const lip=torus(3.293,.032,polished,record,.035,256);
+  const trim=torus(3.245,.010,copper,record,.085);
+  const paper=new T.Group();
+  record.add(paper);
+  const label=mesh(new T.RingGeometry(.074,1.02,160),pressing(),paper);label.position.z=.087;
+  torus(1.02,.012,polished,paper,.098);torus(.078,.01,steel,paper,.097);
+  const darkHub=mesh(new T.CircleGeometry(.077,48),black,paper);darkHub.position.z=.08;
+  const photo=lensPass(renderer,scene,camera,24);
   const flareLight=new T.PointLight(0xffb452,0,14);
   scene.add(flareLight);
   const up=v(0,1,0), gaze=v(0,0,0);
@@ -197,57 +252,151 @@ window.codexFinale = function codexFinale(canvas) {
     camera.position.set(px,py,pz);camera.up.copy(up);camera.lookAt(gaze.set(tx,ty,tz));camera.rotateZ(roll);
     camera.fov=fov;camera.updateProjectionMatrix();
   }
+  if(pickup){
+    // A moving edge lays brass under the closing turns, following the
+    // lathe's longitudinal UV. The metal and coils share a single depth buffer.
+    const edge=pickup.edge;
+    satin.onBeforeCompile=shader=>{
+      shader.uniforms.edge=edge;
+      shader.vertexShader='varying float axial;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n axial=uv.y;');
+      shader.fragmentShader='uniform float edge;varying float axial;\n'+shader.fragmentShader
+        .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(axial>edge)discard;')
+        .replace('#include <opaque_fragment>', 'outgoingLight+=vec3(.97,.45,.11)*exp(-abs(edge-axial)*68.);\n#include <opaque_fragment>');
+    };
+    // Keep the gallery dim behind the open spiral until the brass fills in.
+    const lamps=new Map();
+    for(const part of auditorium.children){
+      if(!lamps.has(part.material)){
+        const finish=part.material.clone();
+        finish.transparent=true;
+        finish.forceSinglePass=true;
+        lamps.set(part.material,finish);
+      }
+      part.material=lamps.get(part.material);
+    }
+    const dawn=new T.Color(0x090b12),night=scene.background.clone();
+    const landing=new T.Quaternion().setFromAxisAngle(v(0,0,1),-.21);
+    const rollLip=rim.geometry.attributes.position;
+    const lipOrigin=rollLip.clone();
+    return function form(sec,focus,stops){
+      const {vortex,dust,camera:from}=pickup;
+      if(vortex.parent!==scene)scene.add(vortex,dust);
+      const join=progress(sec,22.50,24),curl=progress(sec,22.52,23.94);
+      const brass=progress(sec,23.13,23.97);
+      const lead=swell(sec,sax,.115,.58),attack=swell(sec,horn,.10,.68);
+      // The pickup starts after the snare. The front reaches the rolled
+      // lip just before the horn, and the last bright line merges on beat 1.
+      edge.value=1.077*progress(sec,23.14,24.075)-.003;
+      inside.visible=iris.visible=record.visible=false;
+      flare.visible=brass>0;
+      scene.background.copy(dawn).lerp(night,join);
+      auditorium.visible=sec>23.27;
+      const pull=1-progress(sec,23.18,24);
+      const gallery=1+.94*pull+6.3*pull**3;
+      auditorium.scale.set(gallery,gallery,1);
+      const light=.16*progress(sec,23.27,23.75)+.84*progress(sec,23.68,24);
+      for(const finish of lamps.values())finish.opacity=light;
+      bellGroup.rotation.z=-.21;
+      vortex.quaternion.slerp(landing,curl);
+      vortex.visible=sec<23.995;
+      const piping=progress(sec,23.33,23.94);
+      valves.visible=piping>0;
+      valves.scale.set(piping,piping,piping);
+      valves.position.set(.64*(1-piping),0,-4.32*(1-piping));
+      for(const hoop of engraving.children){
+        const station=(hoop.position.z+4.55)/6.22;
+        hoop.visible=station<edge.value;
+      }
+      const lip=progress(sec,23.825,24);
+      rim.visible=lip>0;
+      for(let i=0;i<rollLip.count;i++){
+        const x=lipOrigin.getX(i),y=lipOrigin.getY(i),r=Math.hypot(x,y);
+        const shrink=(3.79+(r-3.79)*lip)/r;
+        rollLip.setXYZ(i,x*shrink,y*shrink,lipOrigin.getZ(i)*lip);
+      }
+      rollLip.needsUpdate=true;
+      flareLight.position.set(.2,.15,-1.17+1.47*Math.sin((sec-24)*2.04));
+      flareLight.intensity=(.39+1.53*attack+.67*lead)*brass;
+      shot(7.6,1.95,8.46,.67,.23,-.77,49,-.13);
+      const targetFocus=camera.position.distanceTo(gaze)-1.39;
+      camera.position.lerp(from.position,1-join);
+      camera.quaternion.slerp(from.quaternion,1-join);
+      camera.fov=mix(from.fov,49,join);
+      camera.updateProjectionMatrix();
+      renderer.toneMappingExposure=mix(1,.85+.06*attack,brass);
+      photo(sec-24,mix(focus,targetFocus,join),mix(stops,5.8,join),mix(.90,1,join));
+    };
+  }
   return function render(t){
     t=Math.min(12,Math.max(0,t));
-    bellGroup.visible=t<3; iris.visible=t>=3&&t<9; auditorium.visible=t<9;record.visible=t>8.52;
-    auditorium.position.z=-90*smooth((t-8.1)/.87);
-    flareLight.position.set(.2,.15, -.9+1.7*Math.sin(t*2.4));
-    flareLight.intensity=t<3?1.2+2.8*Math.exp(-(t%.375)*7):0;
+    bellGroup.visible=t<3; iris.visible=t>=1.3&&t<9.01; auditorium.visible=t<9;record.visible=t>7.08;
+    auditorium.position.z=t<3?-37.77*smooth((t-1.54)/.35):-90*smooth((t-6.21)/2.7);
+    const sec=t+24;
+    const lead=swell(sec,sax,.115,.58),brassLine=swell(sec,horn,.10,.68);
+    flareLight.position.set(.2,.15,-1.17+1.47*Math.sin(t*2.04));
+    flareLight.intensity=t<3?(.39+1.53*brassLine+.67*lead)*(1-smooth((t-1.18)/.88)):0;
     record.position.set(0,0,0);record.rotation.set(0,0,0);
-    record.scale.setScalar(1);clock.value=t-9;
-    iris.position.z=0;
-    renderer.toneMappingExposure=t<3?1.08:t<9?1.03:1.09;
-    if(t<1.5){
-      const u=smooth(t/1.5);
-      shot(mix(7.75,4.90,u),mix(2.16,.65,u),mix(6.25,6.65,u),-.45,.1,-.38,43-.7*u,-.14+.22*u);
-      bellGroup.rotation.z=-.24+.16*u;
-    } else if(t<3){
-      const u=(t-1.5)/1.5,k=Math.pow(u,1.48);
-      bellGroup.rotation.z=-.08+.12*k;
-      shot(lerpSafe(2.2,.02,u),mix(.81,.01,u),mix(8.9,-2.74,k),0,0,-5.15,48+31*k,-.08+.71*k);
-    } else if(t<4.5){
-      const u=smooth((t-3)/1.5);articulate(t);
-      shot(mix(.3,8.7,u),mix(1.6,3.55,u),mix(24,17.4,u),0,0,-1.15,51,-.14+.28*u);
-    } else if(t<6){
-      const u=smooth((t-4.5)/1.5);articulate(t);
-      shot(mix(9.2,4.7,u),mix(-3.2,-6.0,u),mix(7.2,2.55,u),.1,1.15,-3.3,57,-.46+.32*u);
-    } else if(t<7.5){
-      const u=smooth((t-6)/1.5);articulate(t);
-      shot(mix(-14.7,-8.1,u),mix(8.1,11.2,u),mix(4.4,8.9,u),-.1,-.3,-.95,48,.44-.42*u);
-    } else if(t<9){
-      const u=smooth((t-7.5)/1.5);articulate(t);
-      const close=smooth((t-8.18)/.81), seal=smooth((t-8.52)/.48);
-      iris.scale.setScalar(1-.71*close);
-      iris.position.z=-1.7*seal;
-      record.scale.setScalar(.001+.999*seal);
-      record.position.z=1.42*(1.-seal);
-      label.rotation.z=1.7+(1.-seal)*1.8;
-      shot(mix(1.1,0,u),mix(-2.4,0,u),mix(14,14.4,u),0,0,-1.7,mix(60,35,u),-.29+.29*u);
+    // Match the last brass circle to the lip of the disc in camera space.
+    // Each layer lives on the same axis and the paper turns continuously.
+    const close=.64*progress(t,5.99,9.01)+.17*progress(t,6.23,7.52)+.19*progress(t,7.70,8.88);
+    const size=mix(1,3.30/10.86,close),radius=spread(t);
+    record.scale.setScalar(size*10.86/3.30);
+    clock.value=t-9.01;
+    paper.scale.setScalar(.001+.999*progress(t,7.08,7.535));
+    const rotate=clamp((t-9.01)/1.49);
+    label.rotation.z=t<9.01?1.7+2.28*(9.01-t):1.7*(1-rotate)**2;
+    front.value=3.31*radius;
+    glint.value=.57*swell(sec,[32.25,33.01],.119,.40);
+    lip.scale.setScalar(Math.max(radius,.309*paper.scale.x));trim.scale.copy(lip.scale);
+    lip.visible=trim.visible=t>=7.08;
+    discBody.visible=t>=9.01;
+    // The outer brass lip sits just behind the record. Compensate its
+    // perspective so the last sliver disappears on the downbeat.
+    const rimMatch=1+.036*progress(t,8.14,8.91);
+    iris.scale.setScalar(size*rimMatch*(.001+.999*smooth((t-1.3)/.69)));
+    iris.position.z=t<3?-37.77:0;
+    renderer.toneMappingExposure=mix(.99+.068*lead,1.09,progress(t,7.46,9.01));
+    if(t<3){
+      // Accelerate through both lips. At the bar line the lens is already
+      // 1.81 units beyond the exit, still advancing at 12.08 units/s.
+      const u=flow(sec,24,27,sax,.45),turn=smooth(t/1.53);
+      inside.visible=t>=1.33;
+      const travel=clamp((t-.51)/2.49);
+      const z=6.58+(1.88+.33*Math.sin(Math.PI*u))*(1-turn)-15.35*Math.pow(travel,1.96);
+      const inner=smooth((t-1.61)/.85);
+      satin.envMapIntensity=.84-.65*inner;
+      satin.color.setHex(0xd99852).multiplyScalar(1-.49*inner);
+      if(iris.visible)articulate(t);
+      bellGroup.rotation.z=-.21+.24*smooth(u);
+      const fov=49+12*smooth((t-.61)/1.85)-5*smooth((t-2.46)/.54);
+      shot(7.6*(1-turn),1.95*(1-turn),z,.67*(1-turn),.23*(1-turn),
+        mix(-.77,z-7,turn),fov,-.13*(1-turn));
+      renderer.toneMappingExposure=mix(.97-.12*(1-turn)+.06*brassLine-.29*smooth((t-1.15)/1.16),.99+.068*lead,smooth((t-2.27)/.4));
+    }else if(t<9.01){
+      // One orbit from the trumpet exit to the record. Reverse on the
+      // downbeat and ease to the axis before the last ring closes.
+      const u=flow(sec,27,30,sax,.57),s=clamp((t-3)/3);
+      const retreat=flow(sec,30,31.97,[30.75,31.484],.49);
+      const arc=smooth(u)*(1-smooth(retreat));
+      const distance=17.68+11.32*Math.pow(1-s,3.202)-3.28*close;
+      const angle=.77*arc,drop=-3.32*arc,span=Math.sqrt(distance*distance-drop*drop);
+      articulate(t);
+      shot(span*Math.sin(angle),drop,span*Math.cos(angle),0,0,-1.15*(1-close),
+        56-2*smooth(u)-19*close,.21*arc);
     } else {
-      // Start on the axis of the closing iris. Settle the label on the final D major chord.
-      const s=t-9;
-      const u=smooth(s/1.5);
-      const strike=Math.exp(-(((s-1.5)/.18)**2));
+      // The paper coasts to a stop on the F major chord at 34.50 seconds.
+      const s=t-9.01;
+      const u=smooth(s/1.49);
+      const strike=Math.exp(-(((s-1.49)/.207)**2));
       record.rotation.set(-.065*u,-.14*u-.27*Math.sin(Math.PI*u),0,'YXZ');
-      label.rotation.z=1.7*(1.-u);
       record.position.set(0,.10*Math.sin(u*Math.PI),0);
       shot(.15*u,.03*u,mix(14.4,12.94,u),-2.94*u,0,0,35,0);
       renderer.toneMappingExposure=1.09+.29*strike;
     }
-    if(t<7.5)iris.scale.setScalar(1);
     const d=camera.position.distanceTo(gaze);
-    const fd=t<1.5?d-1.3:t<3?Math.max(1.,d-3.95):t<4.5?d-3.3:t<6?d-5.4:t<7.5?d-5.2:t<9?d-2.5:d;
-    photo(t,fd,t<1.5?6:t<3?4:t<4.5?4:t<6?6:t<7.5?5:t<9?4:1);
+    const fd=t<3?mix(Math.max(1.1,d-1.39-4.4*smooth(t/2.38)),camera.position.z+35.57,smooth((t-2.28)/.42)):
+      d-(3.35+2.7*progress(t,3,6))*(1-progress(t,6,8.26));
+    photo(t,fd,t<3?5.8-5.45*smooth(t/2.3)+3.65*smooth((t-2.73)/.27):4-3*progress(t,6,8.26));
   };
-  function lerpSafe(a,b,u){return mix(a,b,smooth(u));}
 };

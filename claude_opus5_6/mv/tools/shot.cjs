@@ -1,0 +1,2 @@
+// 임의 페이지를 찍는다: node shot.cjs <url> <out> <w> <h>
+const {chromium}=require(process.env.PW);(async()=>{const[,,u,o,w,h]=process.argv;const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--use-angle=metal','--ignore-gpu-blocklist']});try{const p=await b.newPage({viewport:{width:+w,height:+h}});p.on('console',m=>console.log(m.text().slice(0,600)));p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(u);await p.waitForFunction(()=>document.title=='ok',null,{timeout:40000});await p.screenshot({path:o})}finally{await b.close()}})()

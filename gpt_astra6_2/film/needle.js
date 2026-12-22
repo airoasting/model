@@ -22,6 +22,15 @@ window.codexNeedle = function codexNeedle(canvas) {
   box(58,70,136,40,"#e5e6ea");box(72,114,109,4,"#eff6fb");box(230,108,31,120,"#fff1cd");
   box(330,44,119,21,"#ffd5a0");box(452,132,70,10,"#eb5c29");box(475,148,65,2,"#ffb464");box(554,72,62,88,"#bfccdf");box(665,50,22,144,"#fbfaed");box(721,126,42,22,"#4d6fdd");
   const tex=new T.CanvasTexture(refl);tex.colorSpace=T.SRGBColorSpace;tex.mapping=T.EquirectangularReflectionMapping;
+  // Diffuse the reflected light panels on the pressing only. Metal still sees sharp lamps.
+  const softbox=document.createElement("canvas");
+  softbox.width=768;softbox.height=384;
+  const soft=softbox.getContext("2d");
+  soft.filter="blur(18px)";
+  for(const x of [-768,0,768])soft.drawImage(refl,x,0);
+  const lacquerLight=new T.CanvasTexture(softbox);
+  lacquerLight.colorSpace=T.SRGBColorSpace;
+  lacquerLight.wrapS=T.RepeatWrapping;
   const pm=new T.PMREMGenerator(renderer),target=pm.fromEquirectangular(tex);scene.environment=target.texture;pm.dispose();
   const metal=(color,rough=.2,metalness=1,level=2.4)=>new T.MeshStandardMaterial({color,roughness:rough,metalness,envMapIntensity:level});
   const chrome=metal(0xe6e9e9,.16,1,3.1), burnished=metal(0xbf8650,.24,.96,2.7),black=metal(0x292724,.19,.83),steel=metal(0x8d9097,.22,.99,2.8);
@@ -39,19 +48,19 @@ window.codexNeedle = function codexNeedle(canvas) {
     return tube(parent,arr,thickness,mat,56)
   }
   function directional(col,energy,x,y,z){const l=new T.DirectionalLight(col,energy);l.position.set(x,y,z);scene.add(l)}
-  directional(0xffdbb3,2.8,-5,9,8);directional(0xc7dbff,2.4,8,5,-5);directional(0xff5e22,1.75,-5,2,-2);
+  directional(0xffdbb3,2.25,-5,9,8);directional(0xc7dbff,1.85,8,5,-5);directional(0xff5e22,1.75,-5,2,-2);
   scene.add(new T.HemisphereLight(0xc5d3df,0x473223,.45));
   // A modulated spiral normal field resolves into individual walls in the macro.
   // fwidth averages subpixel ridges instead of allowing them to shimmer.
   const lacquer=new T.ShaderMaterial({
     side:T.DoubleSide,
-    uniforms:{clock:{value:0},stylus:{value:new T.Vector2(2.497,2.298)},studio:{value:tex}},
+    uniforms:{rings:{value:new T.Vector3()},hit:{value:0},clock:{value:0},stylus:{value:new T.Vector2(2.497,2.298)},studio:{value:lacquerLight}},
     vertexShader:`
       varying vec3 worldP;varying vec3 localP;
       void main(){localP=position;vec4 w=modelMatrix*vec4(position,1.);worldP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}
     `,
     fragmentShader:`
-      uniform float clock;uniform vec2 stylus;uniform sampler2D studio;varying vec3 worldP;varying vec3 localP;
+      uniform float clock,hit;uniform vec3 rings;uniform vec2 stylus;uniform sampler2D studio;varying vec3 worldP;varying vec3 localP;
       const float PI=3.14159265;
       float sat(float a){return clamp(a,0.,1.);}
       float lightStrip(vec3 d,vec3 dir,float f,float y,float softness){
@@ -74,20 +83,27 @@ window.codexNeedle = function codexNeedle(canvas) {
         float sweep=pow(max(0.,1.-pow(abs(dot(tangent,H)),1.25)),6.);
         vec3 H2=normalize(V+normalize(vec3(.72,.62,-.5)));
         float blueSweep=pow(max(0.,1.-pow(abs(dot(tangent,H2)),1.23)),9.);
-        float band=.82+.18*cos(radius*21.+.16*sin(a*3.)+clock*.15);
-        vec3 c=vec3(.007,.009,.012)+pow(lighting,vec3(1.35))*.065;
+        // The moving softbox leaves a fan of warm reflections across the lacquer.
+        vec3 light=normalize(vec3(-.76+.38*sin(clock*.63),.92,-.84));
+        float key=pow(max(0.,1.-abs(dot(tangent,normalize(light+V)))),9.);
+        float band=.83+.17*cos(radius*21.+.16*sin(a*3.)+clock*.15);
+        band*=.94+.06*cos(radius*108.)*(1.-smoothstep(.012,.032,fwidth(radius)));
+        vec3 c=vec3(.005,.007,.011)+lighting*.056;
         c+=grooveMask*band*(vec3(.13,.073,.032)*sweep+vec3(.045,.089,.142)*blueSweep)*(.80+.2*ridge);
         c+=vec3(1.,.62,.30)*lightStrip(R,vec3(-.8,0.,.48),4.3,.44,4.)*.55;
         c+=vec3(.79,.84,.97)*lightStrip(R,vec3(.7,0.,-.59),7.4,.6,5.)*.53;
         c+=vec3(.021,.016,.014)*grooveMask*ridge*(.45+.5*sweep);
+        c+=vec3(.37,.19,.067)*key*grooveMask*band*(.76+.19*ridge);
+        c+=vec3(.051,.079,.126)*pow(blueSweep,2.)*grooveMask;
         float land=pow(max(0.,cos(radius*7.2+sin(a+clock*.20)*.031)),165.);c*=1.-.28*land*grooveMask;
         float fres=pow(1.-abs(dot(N,V)),4.);c+=vec3(.09,.075,.062)*fres;
         float d=length(worldP.xz-stylus);
-        float beat=mod(clock,.375);
-        float impact=exp(-beat*6.);
-        float wave=exp(-abs(d-beat*3.8)*45.)*exp(-beat*8.);
+        float impact=hit;
+        vec3 age=max(rings,vec3(0.));
+        vec3 ridges=exp(-abs(d-age*2.78)*35.)*exp(-age*4.25)*step(vec3(0.),rings);
+        float wave=dot(ridges,vec3(1.));
         float trail=exp(-abs(radius-length(stylus))*55.)*exp(-d*1.55);
-        c+=vec3(1.,.32,.055)*(.55*wave+(.35+impact)*trail+exp(-d*14.)*(2.+5.*impact));
+        c+=vec3(1.,.32,.055)*(.68*wave+(.21+impact)*trail+exp(-d*14.)*(1.+6.*impact))*smoothstep(.08,.13,clock);
         c*=1.-.19*cut*grooveMask;
         gl_FragColor=vec4(max(c,vec3(0.)),1.);
         #include <tonemapping_fragment>
@@ -148,21 +164,38 @@ window.codexNeedle = function codexNeedle(canvas) {
   [0xb72116,0x115c93,0xab8355].forEach((col,i)=>tube(arm,[v(3.07+i*.045,.64,1.22),v(3.14+i*.065,.56,1.62),v(2.92+i*.08,.44,1.81)],.016,metal(col,.34,.55),16));
   // Each wire follows a short groove arc, then leaves the rim on its tangent.
   function strand(distance, lane=0) {
-    const r=3.85+lane*.095, theta=.66;
+    const r=3.89+lane*.095, theta=.88;
     if(distance<0){
-      const a=theta+distance/r;
+      const a=theta-distance/r;
       return v(r*Math.cos(a),.013+.002*lane,r*Math.sin(a));
     }
     const spread=distance*distance*.0028*lane;
-    return v((r+spread)*Math.cos(theta)-distance*Math.sin(theta),
+    return v((r+spread)*Math.cos(theta)+distance*Math.sin(theta),
              .013+.002*lane+(.057+.0016*lane)*distance*distance,
-             (r+spread)*Math.sin(theta)+distance*Math.cos(theta));
+             (r+spread)*Math.sin(theta)-distance*Math.cos(theta));
   }
   const stringWorld=new T.Group();scene.add(stringWorld);
+  // A travelling highlight draws each wire out of its own groove.
+  const reach={value:0};
+  function filaments(source){
+    const m=source.clone();
+    m.onBeforeCompile=shader=>{
+      shader.uniforms.reach=reach;
+      shader.vertexShader='varying float lengthAlong;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n lengthAlong=uv.x;');
+      shader.fragmentShader='varying float lengthAlong;uniform float reach;\n'+shader.fragmentShader
+        .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(lengthAlong>reach)discard;')
+        .replace('#include <opaque_fragment>','outgoingLight+=vec3(1.8,.62,.11)*exp(-abs(lengthAlong-reach)*5.);\n#include <opaque_fragment>');
+    };
+    return m;
+  }
+  const silverThread=filaments(chrome),goldThread=filaments(gold);
   for(let j=-8;j<=8;j++){
     const points=[];
     for(let k=0;k<=160;k++)points.push(strand(mix(-4.8,36,k/160),j));
-    tube(stringWorld,points,j%4===0?.014:.009,j%5===0?chrome:gold,180);
+    const wire=tube(stringWorld,points,j%4===0?.014:.009,j%5===0?silverThread:goldThread,280);
+    const uv=wire.geometry.attributes.uv, length=wire.geometry.parameters.path.getLength();
+    for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*length+.082*Math.abs(j));
   }
   const runners=Array.from({length:8},(_,i)=>{
     const mat=new T.MeshBasicMaterial({color:new T.Color(6,2.8,1.0)});
@@ -189,49 +222,63 @@ window.codexNeedle = function codexNeedle(canvas) {
     camera.position.copy(cpos);camera.up.set(0,1,0);camera.lookAt(tar);
     camera.rotateZ(roll);camera.fov=fov;camera.updateProjectionMatrix();
   }
+  const {swell,flow,keys,sax,bass,snare}=groove;
+  const ripples=[...keys.slice(0,3),...keys.slice(4),2.978,3.227,3.76,4.136,4.51,4.874,5.331,6.011,6.75,7.497,8.25,8.746,8.997];
+  const plucks=[7.497,7.695,8.25,8.746,8.997,9.75,10.151,10.568,11.243,11.671];
   function render(t){
-    
-    lacquer.uniforms.clock.value=t;dust.rotation.y=t*.027;
-    badge.rotation.z=-t*2.094395+4.3;
-    const pulse=Math.exp(-((t+.001)%.375)*6);
-    gem.material.emissive.setRGB(1,.29,.025);gem.material.emissiveIntensity=1.5+4*pulse;
-    key.intensity=.046+.115*pulse;
-    arm.position.y=.025*Math.exp(-t*5);
-    stringWorld.visible=t>=7.5;
+    const ubo=lacquer.uniforms;
+    ubo.clock.value=t;dust.rotation.y=t*.027;
+    const past=ripples.filter(n=>n<=t);
+    ubo.rings.value.set(...[1,2,3].map(i=>t-(past.at(-i)??-10)));
+    // The spindle stays at 33 1/3 rpm, independent of the playing musicians.
+    badge.rotation.z=.32-t*tau/1.8;
+    const pulse=Math.max(swell(t,keys,.029,.34),swell(t,sax,.065,.5)*.74,
+      swell(t,bass,.037,.43),swell(t,snare,.032,.31)*.75);
+    ubo.hit.value=pulse;
+    gem.material.emissive.setRGB(1,.29,.025);gem.material.emissiveIntensity=.85+4.5*pulse;
+    key.intensity=.034+.125*pulse;
+    arm.position.y=.15*(1-smooth(t/.124))+.006*Math.sin(t*tau/1.8);
+    stringWorld.visible=t>7.12;
+    reach.value=7.4*smooth((t-7.12)/.83)+21*smooth((t-7.64)/1.52)+85*smooth((t-8.97)/2.53);
+    let follow=0;
     if(t<3){
-      const q=t/3,s=smooth(q);
-      lens(v(6.95,6.40,10.3),v(4.8,5.65,9.95),v(-2.64,.15,2.55),v(-2.59,.15,2.64),s,40-.8*s,-.08+.068*s);
-    }else if(t<4.5){
-      const q=(t-3)/1.5;
+      const s=flow(t,0,3,keys,.53);
+      lens(v(6.95,6.40,10.3),v(4.8,5.65,9.95),v(-2.82,.15,2.61),v(-2.79,.15,2.69),s,40-.8*s,-.08+.068*s);
+    }else if(t<4.875){
+      const q=flow(t,3,4.875,[3.229,3.87,4.51]);
       lens(v(3.84,.58,3.67),v(2.63,.34,3.59),v(2.59,.29,2.22),v(2.49,.17,2.3),q,39-5*q,-.13+.085*q);
-    }else if(t<6){
-      const q=(t-4.5)/1.5;
-      lens(v(-3.59,1.15,4.8),v(-.89,1.62,3.18),v(.23,.16,-.50),v(.18,.13,-.18),smooth(q),55-8*q,.22-.12*q);
-    }else if(t<7.5){
-      const q=(t-6)/1.5;
-      lens(v(-2.39,8.8,3.96),v(-1.14,6.51,2.24),v(.83,.02,-.55),v(.45,-.28,-.1),q,44+q*3,-.37+q*.72);
     }else {
-      const u=(t-7.5)/4.5;
-      const along=-4.15+12.6*(.60*u+.40*u*u);
+      // Rise from the label in one arc over the saxophone's held E.
+      const u=flow(t,4.875,7.5,bass,.45),a=mix(.23,1.21,u),az=mix(-.54,-.17,u);
+      const r=6.2+1.52*u-.38*Math.sin(Math.PI*u);
+      const eye=v(r*Math.cos(a)*Math.sin(az),r*Math.sin(a),r*Math.cos(a)*Math.cos(az));
+      const aim=v(.12+.49*u,.06,-.22+.45*u);
+      // Carry the same camera over the pressing and onto the tangent.
+      follow=smooth((t-7.07)/1.91);
+      const ride=flow(t,7.5,12,[8.746,8.997,10.151,10.568,11.243],.54);
+      const along=-4.15+12.6*(.86*ride+.14*ride*ride);
+      const glide=strand(along),next=strand(along+2.6);
+      glide.y+=mix(1.72,.73,smooth(ride));
+      glide.x+=mix(.64,.27,smooth(ride));
+      glide.z+=.52*(1-smooth(ride));
+      next.y+=.10+.20*ride;
+      lens(eye,glide,aim,next,follow,mix(49-5*u,47+10*smooth(ride),follow),
+        mix(.14-.30*u,-.13+.22*smooth(ride),follow));
       runners.forEach(({obj,lane},i)=>{
-        const age=(t-7.5+3-.375*i)%3;
-        const d=along-1+age*7.4;
+        const hit=plucks.filter((n,j)=>j%runners.length===i&&n<=t+.13).at(-1);
+        const age=t-(hit??-10);
+        obj.visible=age<1.56;
+        if(!obj.visible)return;
+        const d=along+1.36+age*5.44;
         obj.position.copy(strand(d,lane));obj.position.y+=.024;
         obj.quaternion.setFromUnitVectors(v(0,0,1),strand(d+.05,lane).sub(strand(d,lane)).normalize());
-        obj.scale.set(.7,.7,2.8).multiplyScalar(1.-smooth((age-1.0)/.75));
+        obj.scale.set(.81,.81,3.4).multiplyScalar(smooth((age+.13)/.15)*(1.-smooth((age-.68)/.88)));
       });
-      const eye=strand(along),aim=strand(along+2.6);
-      eye.y+=mix(1.65,.73,smooth(u));
-      eye.x+=mix(.95,.31,smooth(u));
-      aim.y+=.10+.20*u;
-      camera.position.copy(eye);camera.up.set(0,1,0);camera.lookAt(aim);
-      camera.rotateZ(-.13+.61*smooth(u));camera.fov=47+10*smooth(u);
-      camera.updateProjectionMatrix();
     }
-    const point=t<3?v(1.8,.1,1.8):t<4.5?v(2.49,.08,2.3):t<7.5?v(0,.1,0):tar;
+    const point=t<3?v(1.8,.1,1.8):t<4.875?v(2.49,.08,2.3):v(0,.1,0).lerp(tar,follow);
     camera.updateMatrixWorld();
-    const focus=t<7.5?-point.applyMatrix4(camera.matrixWorldInverse).z:3.0;
-    photo(t,focus,t<3?6:t<4.5?18:t<6?14:t<7.5?5:3.5);
+    const focus=-point.applyMatrix4(camera.matrixWorldInverse).z;
+    photo(t,focus,t<3?6:t<4.875?18:mix(14-9*smooth((t-4.875)/2.625),3.5,follow));
   }
   return render;
 };
