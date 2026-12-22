@@ -1,42 +1,40 @@
-"""index.html을 그대로 렌더해 1200x630 소셜 공유 이미지(og-image.png)를 만든다.
+"""assets/plates의 세밀화 다섯 장으로 1200x630 소셜 공유 이미지(og-image.png)를 만든다.
 
-사용법: python3 og/make-og.py   (프로젝트 루트에서, playwright + Chrome 필요)
-갱신 기준: index.html의 카드 구성이나 문구가 바뀌면 다시 실행한다.
-페이지는 위 두 장, 아래 세 장이지만 공유 이미지는 가로 1200px에 맞춰 다섯 장을 한 줄로 놓는다.
-원본은 건드리지 않고, 공유 이미지용 CSS만 렌더 시점에 덧씌운다.
+사용법: python3 og/make-og.py   (Chrome, ffmpeg 필요)
+갱신 기준: 제목이나 PICKS의 그림이 바뀌면 다시 실행하고, index.html의 og:image 주소 끝 v 값과 og:image:alt를 함께 고친다.
 """
-import pathlib
-from playwright.sync_api import sync_playwright
+import os, pathlib, subprocess, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "og-image.png"
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+PICKS = [("fable51", "Claude Fable 5.1"), ("opus55", "Claude Opus 5.5"), ("sol6", "GPT-6 Sol"),
+         ("astra63", "GPT-6.3 Astra"), ("carbon4", "Gemini 4 Carbon")]
 
-OG_CSS = """
-body { min-height: 630px; height: 630px; padding: 0 60px; justify-content: center; }
-body::after { position: absolute; }
-.wrap { max-width: none; }
-header { padding-bottom: 26px; }
-.eyebrow { font-size: 15px; margin-bottom: 14px; }
-h1 { font-size: 44px; }
-.cards { margin-top: 28px; gap: 18px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.card, .card:nth-child(-n+2) { padding: 18px 18px 20px; grid-column: auto; }
-.meta { flex-wrap: nowrap; gap: 6px; }
-.pill { height: 22px; padding: 0 9px; font-size: 11px; letter-spacing: .02em; }
-.art { padding: 16px 0 18px; }
-.plate { width: 92%; }
-.tag { font-size: 14px; margin-top: 6px; }
-.desc, .go, footer { display: none; }
-"""
+cells = "".join(f'<li><img src="{(ROOT / "assets/plates" / (f + ".svg")).as_uri()}"><b>{n}</b></li>' for f, n in PICKS)
+HTML = f"""<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+* {{ box-sizing: border-box; margin: 0; }}
+body {{ width: 1200px; height: 630px; padding: 84px 56px 0; background: #fff; color: #16181c; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; }}
+p {{ font-size: 24px; color: #50555d; }}
+h1 {{ margin-top: 10px; font-size: 54px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }}
+.ruler {{ height: 9px; margin-top: 40px; border-top: 2px solid #16181c; background: repeating-linear-gradient(90deg, #50555d 0 1px, transparent 1px 8px); }}
+ul {{ list-style: none; padding: 0; margin: 26px -46px 0; display: grid; grid-template-columns: repeat(5, 1fr); }}
+li {{ padding: 6px 8px 0; text-align: center; }}
+li + li {{ border-left: 1px solid #cfd2d7; }}
+img {{ display: block; width: 100%; aspect-ratio: 1; }}
+b {{ display: block; margin-top: 24px; font-size: 25px; letter-spacing: -.02em; white-space: nowrap; }}
+</style>
+<p>모델의 자기소개</p><h1>“너를 소개하는 가장 화려한 웹사이트를 만들어 줘”</h1>
+<div class="ruler"></div><ul>{cells}</ul>"""
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome")
-    # reduced motion: 모든 등장 애니메이션을 건너뛰고 완성된 상태(새 떼, 획, 해, 마블링)로 바로 그린다
-    page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, reduced_motion="reduce")
-    page.goto((ROOT / "index.html").as_uri())
-    page.wait_for_load_state("networkidle")
-    page.add_style_tag(content=OG_CSS)
-    page.evaluate("document.fonts.ready")
-    page.wait_for_timeout(1000)
-    page.screenshot(path=str(OUT))
-    browser.close()
+with tempfile.TemporaryDirectory() as t:
+    page = pathlib.Path(t) / "og.html"
+    page.write_text(HTML, encoding="utf-8")
+    subprocess.run([CHROME, "--headless", f"--user-data-dir={t}/profile", "--no-first-run", "--hide-scrollbars",
+                    "--force-device-scale-factor=3", "--window-size=1200,630", "--virtual-time-budget=8000",
+                    f"--screenshot={t}/og.png", page.as_uri()], check=True, stderr=subprocess.DEVNULL, timeout=60)
+    # 가는 선이 뭉개지지 않게 세 배로 그린 뒤 줄인다
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{t}/og.png", "-vf", "scale=1200:630:flags=area", "-pix_fmt", "rgb24", str(OUT)], check=True)
 print(OUT)
