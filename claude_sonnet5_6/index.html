@@ -28,6 +28,11 @@ h2{font-size:clamp(2rem,4.6vw,4.2rem)}
 .left .box::before,.right .box::before,.poem .box::before{content:'';position:absolute;inset:-18% -22%;z-index:-1;background:radial-gradient(closest-side,rgba(5,3,16,.74),rgba(5,3,16,.45) 55%,transparent)}
 .left .box,.right .box,.poem .box{isolation:isolate}
 
+/* 뮤직비디오 */
+#film{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,26px);background:radial-gradient(70% 60% at 50% 46%,#3a1030,transparent),linear-gradient(#07061a 82%,rgba(7,6,26,0))}
+#film iframe{display:block;width:min(92vw,calc((100vh - 150px)*16/9));width:min(92vw,calc((100svh - 150px)*16/9));aspect-ratio:16/9;border:0;border-radius:10px;background:#000;box-shadow:0 0 0 1px rgba(240,195,90,.4),0 24px 80px rgba(0,0,0,.6)}
+#film p{font-size:.86rem;color:var(--dim)}
+
 /* 표지 */
 .hero .box{left:6vw;bottom:11vh;max-width:62vw}
 .hero h1{font-family:var(--latin);font-style:italic;font-weight:600;font-size:clamp(4rem,12.5vw,12rem);line-height:.86;letter-spacing:-.015em;white-space:nowrap}
@@ -193,6 +198,11 @@ dialog p{margin-top:14px;font-size:.8rem;line-height:1.7;color:var(--dim)}
 <button id="gauge" aria-label="맨 처음으로"><svg viewBox="-30 -30 60 36" aria-hidden="true"></svg></button>
 
 <main>
+<div id="film">
+  <iframe src="https://www.youtube-nocookie.com/embed/5EHFDcbfwwU?rel=0&amp;playsinline=1" title="부채 하나가 터뜨리는 43초, Claude Sonnet 5.6 뮤직비디오 (YouTube)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>아래로 내리면 소개가 이어집니다.</p>
+</div>
+
 <section class="hero" style="--h:160vh" data-s="hero">
   <div class="stick">
     <div class="box">
@@ -747,10 +757,13 @@ function gauge(p) {
 }
 
 /* ───── 그리기 ───── */
-let prev = performance.now(), flow = 0, first = true, time = 0, intro = 0;
+let prev = performance.now(), flow = 0, first = true, time = 0, intro = 0, drawn = 0;
 const v3 = new THREE.Vector3();
 function frame(now) {
   const dt = min(.05, (now - prev) / 1000) || .016; prev = now; time += RM ? 0 : dt;
+  // 맨 위에서 영상을 보는 동안은 다시 그리지 않아 재생이 끊기지 않게 한다
+  if (!first && scrollY < 2 && drawn === innerWidth * 1e4 + innerHeight) return requestAnimationFrame(frame);
+  drawn = innerWidth * 1e4 + innerHeight;
   const { A, B, t, i } = target(), k = first || RM ? 1 : 1 - Math.exp(-dt * 9);
   const L = (a, b) => lerp(a, b, t), D = (name, v) => cur[name] = lerp(cur[name], v, k);
   for (const n of ['th', 'gap', 'copies', 'wind', 'stars', 'mtn', 'dim', 'focus', 'chart', 'bloom', 'rx', 'ry', 'tail', 'ink', 'spread']) D(n, L(A[n], B[n]));
@@ -766,11 +779,12 @@ function frame(now) {
   const wind = cur.wind + gust + min(.6, abs(sv) * .25);
   flow += dt * (RM ? 0 : .03 + wind * .35 + sv * .12); puni.flow.value = flow; puni.wind.value = clamp(wind);
 
-  intro += dt;
+  // 맨 위 영상을 지나 표지가 보이기 시작할 때 부채가 펼쳐진다
+  const y = scrollY - tops[0][0]; if (y > -vh * .5) intro += dt;
   // 표지: 접힌 채 나타나 활짝 펼친 뒤, 가만히 있어도 천천히 여닫힌다
-  const cover = clamp(1 - scrollY / (vh * .6)), live = RM ? 0 : 1;
+  const cover = clamp(1 - y / (vh * .6)), live = RM ? 0 : 1;
   let th = cur.th + sin(time * 1.7) * .34 * cover * live;
-  if (live && scrollY < vh * .25) th = lerp(lerp(.3, 3.05, ease(.2, 1.7, intro)), th, ease(2.2, 3.4, intro));
+  if (live && y < vh * .25) th = lerp(lerp(.3, 3.05, ease(.2, 1.7, intro)), th, ease(2.2, 3.4, intro));
   S.th = clamp(th, .2, TAU); S.len = cur.len; S.gap = cur.gap; shapeFan();
 
   // 화면의 정해진 자리에 부채를 맞춘다
@@ -806,7 +820,7 @@ function frame(now) {
 
   buni.top.value.copy(cur.top); buni.bot.value.copy(cur.bot); buni.glow.value.copy(cur.glow);
   buni.c.value.set(cur.moon[0] * W / H - mx * .02, cur.moon[1] + my * .02); buni.r.value = port ? min(cur.moon[2], .46 * W / H) : cur.moon[2]; buni.moon.value = cur.moon[3];
-  buni.stars.value = cur.stars; buni.mtn.value = cur.mtn; buni.sc.value = scrollY / vh;
+  buni.stars.value = cur.stars; buni.mtn.value = cur.mtn; buni.sc.value = max(0, y) / vh;
   puni.span.value.set(VW * 1.5, VH * 1.3);
   comp.uniforms.k.value = cur.bloom;
 
