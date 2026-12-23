@@ -18,6 +18,7 @@ class B{constructor(){this.p=[];this.n=[];this.a=[];this.l=[];this.h=[];this.i=[
   if(cap){const c=this.v(b.toArray(),d.toArray(),[mat,seed,1,0],[L,0,0],[99,99,99]);const e=[];for(let i=0;i<=n;i++){const j=id[n+1+i]*3;e.push(this.v([this.p[j],this.p[j+1],this.p[j+2]],d.toArray(),[mat,seed,.7,0],[L,.1,0],[99,99,99]))}for(let i=0;i<n;i++)this.i.push(c,e[i],e[i+1])}}
  grid(nu,nv,f){const id=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)id.push(this.v(...f(i/nu,j/nv)));for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=id[i*(nv+1)+j],b=id[(i+1)*(nv+1)+j],c=id[(i+1)*(nv+1)+j+1],d=id[i*(nv+1)+j+1];this.i.push(a,b,c,a,c,d)}}
  geo(){const g=new T.BufferGeometry(),f=(n,a,s)=>g.setAttribute(n,new T.Float32BufferAttribute(a,s));f('position',this.p,3);f('normal',this.n,3);f('aA',this.a,4);f('aL',this.l,3);f('aH',this.h,3);g.setIndex(this.i);return g}}
+const hj=p=>{p=abs(p)*.1031%1;p*=p+33.33;p*=p+p;return p%1};
 let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 const sh=x=>.62*pow(abs(x)/12,2.3);                      // 위로 휘는 선(현호)
 const fx=u=>1-.34*pow(abs(u),2.6);
@@ -40,13 +41,24 @@ export function buildShip(pan=0){sd=7;const b=new B();
  for(let j=0;j<12;j++)for(let i=0;i<6;i++){const x=-10.2+i*4;b.box([x,2.12+sh(x),-4.6+j*.84],[2,.04,.41],1,new T.Euler(0,0,(sh(x+2)-sh(x-2))/4),rnd())}
  // 방패판: 세로 널, 기둥, 포문
  const panel=(cx,cz,ry,i)=>{const R=new T.Euler(0,ry,0),X=new T.Vector3(1,0,0).applyEuler(R),Z=new T.Vector3(0,0,1).applyEuler(R),at=(u,y,o)=>[cx+X.x*u+Z.x*o,y+sh(cx+X.x*u),cz+X.z*u+Z.z*o];const Q=new T.Quaternion().setFromEuler(R).multiply(new T.Quaternion().setFromEuler(new T.Euler(0,0,PI/2)));const V=new T.Euler().setFromQuaternion(Q);
-  b.box(at(0,3.3,-.42),[.78,1.02,.02],15,R,.5);for(const u of[-.62,-.30,0,.30,.62]){const c=abs(u)<.4;if(!c)b.box(at(u,3.22,0),[.88,.155,.045],1,V,rnd());else{b.box(at(u,2.66,0),[.32,.15,.045],1,V,rnd());b.box(at(u,3.83,0),[.27,.15,.045],1,V,rnd())}}
-  b.box(at(0,3.27,-.16),[.36,.34,.02],11,R,rnd());                    // 포문 안쪽 불빛
+  // 손으로 켠 널이라 두께와 기울기가 저마다 조금씩 다르다
+  const j=(k,a)=>(hj(cx*3.1+cz*7.7+k*1.37)-.5)*a,VJ=k=>new T.Euler().setFromQuaternion(new T.Quaternion().setFromEuler(R).multiply(new T.Quaternion().setFromEuler(new T.Euler(j(k,.05),0,PI/2+j(k+9,.016)))));
+  for(const u of[-.62,-.30,0,.30,.62]){const c=abs(u)<.4,k=u*10;if(!c)b.box(at(u,3.22,j(k,.035)),[.88,.153,.045],1,VJ(k),rnd());else{b.box(at(u,2.66,j(k,.035)),[.32,.149,.045],1,VJ(k),rnd());b.box(at(u,3.83,j(k+3,.035)),[.27,.149,.045],1,VJ(k+3),rnd())}}
+  // 포문 안쪽의 방: 뒷벽과 기둥. 불빛은 셰이더의 lampIn이 방 안의 등불에서 계산한다
+  const sIn=rnd();if(pan){for(let k=0;k<4;k++)b.box(at(-.585+k*.39,3.2,-1.55+j(k+20,.04)),[1.05,.192,.03],1,V,(sIn+k*.37)%1);b.box(at(-.77,3.2,-1.42),[1.05,.07,.07],1,V,.2);b.box(at(0,3.86,-1.42),[.78,.06,.06],1,R,.7)}
+  else{ // 거북선은 포문을 닫았다: 널 셋을 이은 덮개, 가로띠쇠 둘, 위쪽 돌쩌귀, 고리
+   const o=.012+j(40,.012);b.box(at(0,3.27,-.09),[.42,.38,.02],15,R,.5);for(let k=0;k<3;k++)b.box(at(-.212+k*.212,3.27+j(41+k,.012),o+j(44+k,.012)),[.315,.1045,.032],1,VJ(k+50),(sIn+k*.31)%1);
+   for(const y of[3.09,3.45]){b.box(at(0,y,o+.040),[.305,.022,.010],16,R,.4);for(const u of[-.25,-.085,.085,.25])b.cyl(at(u,y,o+.045),at(u,y,o+.064),.017,.010,16,8)}
+   for(const u of[-.2,.2]){b.box(at(u,3.545,o+.045),[.028,.085,.012],16,R,.3);b.cyl(at(u-.045,3.60,.075),at(u+.045,3.60,.075),.022,.022,16,10)}
+   for(let k=0;k<10;k++){const p=k/10*2*PI,q=(k+1)/10*2*PI,c=t=>at(.042*sin(t),3.228-.042*cos(t),o+.055);b.cyl(c(p),c(q),.0065,.0065,16,6,.4,false)}b.cyl(at(0,3.27,o+.03),at(0,3.27,o+.075),.016,.012,16,8)}
   for(const y of[2.95,3.59])b.box(at(0,y,.04),[.40,.045,.06],1,R,rnd());for(const u of[-.36,.36])b.box(at(u,3.27,.04),[.36,.045,.06],1,V,rnd());
   b.box(at(-.77,3.22,.05),[.95,.075,.08],1,V,rnd());for(const y of[2.42,4.02])b.box(at(0,y,.07),[.80,.07,.05],1,R,rnd());
-  if(i%2){const a=at(0,3.2,-.3),c=at(0,3.24,.62);b.cyl(a,c,.13,.115,9,14);b.cyl(at(0,3.235,.52),at(0,3.243,.66),.15,.15,9,14);b.cyl(at(0,3.24,.6),at(0,3.243,.668),.085,.085,15,12)}};
+  // 판옥선의 총통은 포문 안으로 들여 놓았다. 포구가 판벽보다 한 뼘 안쪽에 있다
+  if(pan&&i%2){const d=-.17+j(31,.08),y=3.19,q=j(33,.05),c=o=>at(q*(o-d),y-.02*(o-d),o);b.cyl(c(d-1.05),c(d-.02),.150,.118,16,24);for(const[o,r]of[[-.98,.172],[-.66,.158],[-.36,.146]])b.cyl(c(d+o),c(d+o+.05),r,r,16,24);b.cyl(c(d-.11),c(d-.03),.128,.150,16,24);b.cyl(c(d-.03),c(d),.150,.140,16,24);b.cyl(c(d-.01),c(d+.002),.078,.078,15,20);
+   for(const u of[-.15,.15])b.box(at(u,2.98,d-.62),[.05,.16,.5],1,R,.35);b.box(at(0,2.86,d-.62),[.24,.05,.5],1,R,.6)}};
  for(let i=0;i<15;i++){const x=-11.1+i*1.55;panel(x,5.0,0,i);panel(x,-5.0,PI,i+1)}
  for(let i=0;i<6;i++){const z=-3.87+i*1.55;panel(11.45,z,PI/2,0);panel(-12.05,z,-PI/2,i)}
+ for(const x of[11.45,-12.05])b.box([x,2.27+sh(x),0],[5.1,.15,.13],1,new T.Euler(0,PI/2,0),.42); // 앞뒤 판벽 밑을 막는 가로목
  for(const s of[-1,1])for(const x of[11.5,-12.1])b.box([x,3.2+sh(x),s*4.95],[1.05,.14,.14],1,new T.Euler(0,0,PI/2),rnd());
  // 판옥선은 여기서 갈라진다: 개판 대신 상장 갑판과 여장, 장대를 올린다
  if(pan){sd=pan>1?4242:77;return panTop(b,pan)}

@@ -175,20 +175,38 @@ in vec3 vW,vN,vS,vL,vH;in vec4 vA;out vec4 o;
 float shadow(vec3 p){vec4 c=uShM*vec4(p,1.);vec3 q=c.xyz/c.w*.5+.5;if(any(lessThan(q,vec3(0)))||any(greaterThan(q,vec3(1))))return 1.;float s=0.;for(int i=0;i<4;i++){vec2 of=vec2(float(i&1)-.5,float(i>>1)-.5)*1.4/2048.;s+=step(q.z-.0012,texture(uShadow,q.xy+of).r);}return s*.25;}
 vec3 bump(vec3 N,vec3 p,float h,float k){vec3 dx=dFdx(p),dy=dFdy(p);float hx=dFdx(h),hy=dFdy(h);vec3 r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(hx*r1+hy*r2)*k/max(abs(det),1e-9);float l=length(g);g*=min(1.,.8/max(l,1e-6));return normalize(N-g);}
 vec2 hexC(vec2 p,out float e){const float S=.9;vec2 r=vec2(S,S*1.7320508);vec2 a=mod(p,r)-r*.5,b=mod(p-r*.5,r)-r*.5;vec2 g=dot(a,a)<dot(b,b)?a:b;vec2 q=abs(g);e=S*.5-max(q.x,dot(q,vec2(.5,.8660254)));return p-g;}
+float sheer(float x){return .62*pow(abs(x)/12.,2.3);}
+// 판벽 안쪽의 등불. 옆줄은 x를 따라, 앞뒤 줄은 z를 따라 띄엄띄엄 걸려 있다
+vec3 lampIn(vec3 p,vec3 n){vec3 c=vec3(0);float sg=p.z<0.?-1.:1.,ex=p.x<0.?-1.:1.;for(int i=0;i<4;i++){bool e=i>1;float st=e?2.4:2.9,q=(e?p.z:p.x)/st-.5,k=floor(q)+float(i&1),id=k*7.3+sg*(e?0.:31.)+ex*(e?57.:0.)+uVar.y*91.;float u=(k+.5+(h11(id)-.5)*.5)*st;vec3 L=e?vec3(ex*10.45-.3,0,u):vec3(u,0,sg*4.05);L.y=3.72+sheer(L.x);vec3 d=L-p;float d2=dot(d,d),fl=.85+.15*sin(uT*7.3+id)*sin(uT*4.1+id*1.7);c+=vec3(1.,.33,.075)*fl*mix(.10,1.,pow(h11(id+3.),1.4))*(.22+.78*sat(dot(n,d)/sqrt(d2)))/(.16+d2*1.25);}return c*uLamp;}
 void main(){if(uRefPass>.5&&vW.y<-.05)discard;
  vec3 V=normalize(uCam-vW);float D=length(uCam-vW);vec3 N=normalize(vN);int m=int(vA.x+.5);if(m!=4&&dot(N,V)<0.&&(m==12||m==1&&false))N=-N;
  vec3 Ng=N;vec3 alb=vec3(.1);float ro=.6,F0=.04,ao=vA.z,met=0.;vec3 em=vec3(0);float seed=vA.y;float hgt=0.,bk=1.;vec3 tl=vec3(0);
  vec3 g=vL;vec4 w1=n3(vec3(g.x*.05,g.y*.9,g.z*.9)+seed*7.3),w2=n3(vec3(g.x*.22,g.y*3.7,g.z*3.7)+seed*3.1),w3=n3(vS*.21+.3),w4=n3(vS*1.3);
  float lod=sat(1.-D/70.);
+ float yr=vS.y-sheer(vS.x);bool band=m==1&&yr>2.25&&yr<4.35&&abs(vS.x)<12.4,room=(m==1||m==15||m==16)&&yr>2.15&&yr<4.0&&abs(vS.z)<4.80&&vS.x<11.25&&vS.x>-11.85,wall=band&&!room;
  if(m==0||m==1||m==13){ // 나무
   float gr=w1.r*.55+w2.r*.45;float ln=abs(fract(gr*5.+g.y*3.)-.5)*2.;vec3 a=mix(vec3(.060,.038,.024),vec3(.185,.122,.074),gr*.75+ln*.25);a*=.62+.76*h11(seed*91.7);a=mix(a,vec3(.125,.120,.108)*(.6+gr*.8),smoothstep(.48,.72,w3.r)*.55);
   if(m==13)a=mix(a,vec3(.20,.135,.08)*(.5+gr),.5);
-  vec3 ed=vH-abs(vL);float e=min(ed.y,ed.z>1.?9.:max(ed.z,ed.y));e=min(e,ed.x);float gap=smoothstep(0.,.022,ed.y);a*=mix(.32,1.,gap);
+  vec3 ed=vH-abs(vL);float e=min(ed.y,ed.z>1.?9.:max(ed.z,ed.y));e=min(e,ed.x);float gap=smoothstep(0.,.022,ed.y);if(wall||room){float wv=n3(vec3(g.x*.9,seed*5.,g.y*2.)).r;gap=mix(1.,smoothstep(-.004,.006+.030*wv*wv,ed.y),.55+.45*wv);}a*=mix(.32,1.,gap);
   alb=a;float near=sat(1.-D/16.);hgt=((gr*.012+ln*.006)*near+gap*.010*sat(1.-D/40.))*(m==13?.05:1.);ro=mix(.66,.50,near)-.12*w3.g;alb*=mix(vec3(.78,.80,.84),vec3(1.28,1.16,1.02),uVar.x);
   float wl=smoothstep(1.7,.3,vW.y+(w3.r-.5)*1.3+(w4.g-.5)*.5);alb*=mix(1.,.42,wl);ro=mix(ro,.16,wl);if(m==0)alb=mix(alb,vec3(.05,.065,.03)*(.5+w2.g),wl*.45*smoothstep(.4,.6,w4.r));
+  if(wall){ // 바닷바람을 맞은 판벽: 가는 결, 갈라진 틈, 처마에서 흘러내린 빗물 자국, 소금기
+   float al=vS.x+vS.z*1.3,nr=sat(1.-D/60.);float fb=n3(vec3(g.x*.42,g.y*9.,g.z*9.)+seed*5.7).r,f2=n3(vec3(g.x*1.3,g.y*23.,g.z*23.)+seed*2.3).b;
+   float ck=smoothstep(.60,.74,n3(vec3(g.x*.30,g.y*6.5,g.z*6.5)+seed*11.).a)*smoothstep(.35,.6,w2.b);
+   float dr=n3(vec3(al*1.15,yr*.10,.37)).r*.6+n3(vec3(al*3.9,yr*.16,.71)).b*.4;float run=smoothstep(.46,.66,dr)*smoothstep(2.3,4.,yr);
+   float blo=n3(vec3(al*.33,yr*.5,.13)).r;
+   alb*=mix(1.,(.45+1.1*fb)*(.72+.56*f2),.35+.65*nr);alb*=mix(1.42,.46,run);alb=mix(alb,vec3(dot(alb,vec3(.35,.45,.2)))*vec3(1.05,1.03,1.),.45);
+   alb=mix(alb,vec3(.135,.136,.132)*(.5+fb),.42*smoothstep(.50,.66,blo)*smoothstep(3.4,2.4,yr));alb*=mix(1.,.22,ck*nr);
+   hgt+=(fb*.011+f2*.003-ck*.012)*nr;ro=mix(.74,.34,run*.8+.2*smoothstep(.55,.7,w4.r));
+   ao*=mix(.30,1.,smoothstep(4.20,3.45,yr))*mix(.62,1.,smoothstep(2.35,2.75,yr));
+   // 쇠못 머리와 녹물
+   if(D<40.&&ed.z<9.){vec2 nq=vec2(mod(vL.x+.31,.62)-.31,abs(vL.y)-vH.y*.55);float nd=length(nq);float hd=smoothstep(.017,.010,nd)*step(.06,vH.y);alb=mix(alb,vec3(.022,.018,.016),hd);alb=mix(alb,vec3(.060,.030,.016),.4*smoothstep(.020,0.,abs(nq.y))*smoothstep(.20,0.,abs(nq.x))*(1.-hd)*step(.06,vH.y));}}
+  else if(m!=13&&!room){float nr=sat(1.-D/60.);float fb=n3(vec3(g.x*.30,g.y*8.,g.z*8.)+seed*5.7).r,f2=n3(vec3(g.x*.9,g.y*21.,g.z*21.)+seed*2.3).b,al=abs(Ng.x)>.55?vS.z:vS.x;
+   float st=smoothstep(.44,.74,n3(vec3(al*.9,vS.y*.12,.53)).r*.6+n3(vec3(al*3.1,vS.y*.2,.17)).b*.4);
+   alb*=mix(1.,(.50+1.0*fb)*(.74+.52*f2),.75*nr);if(m==0)alb*=mix(1.15,.74,st);hgt+=(fb*.009+f2*.002)*nr*(m==0?1.:.6);}
   if(m==13){float wet=smoothstep(3.6,5.2,vL.x);ro=mix(ro,.62,wet);alb*=mix(1.,.38,wet);ao*=mix(1.,.45,wet);}
  }else if(m==2||m==3){ // 철갑과 쇠못
-  float e=0.;float id=0.;if(m==2){vec2 c=hexC(vL.xy,e);id=h12(floor(c*7.)+3.);float r=smoothstep(0.,.05,e);hgt=r*.045+.012*sat((e)*2.2)+w4.r*.010;vec2 dv=vL.xy-c;float bolt=0.;for(int i=0;i<6;i++){float an=float(i)*1.0472+.5236;bolt+=smoothstep(.030,.018,length(dv-.345*vec2(cos(an),sin(an))));}hgt+=bolt*.022*lod;ao*=mix(.35,1.,r);}
+  float e=0.;float id=0.;if(m==2){vec2 c=hexC(vL.xy,e);id=h12(floor(c*7.)+3.);float r=smoothstep(0.,.05,e);hgt=r*.045+.012*sat((e)*2.2)+w4.r*.010;vec2 dv=vL.xy-c;float bolt=0.;for(int i=0;i<6;i++){float an=float(i)*1.0472+.5236;bolt+=smoothstep(.030,.018,length(dv-.345*vec2(cos(an),sin(an))));}hgt+=bolt*.022*lod*(D>12.?smoothstep(.25,.75,dot(Ng,V))*.6:1.);ao*=mix(.35,1.,r);}
   float ru=smoothstep(.45,.70,w3.r*.6+w2.g*.25+id*.22);alb=mix(vec3(.060,.064,.070),vec3(.155,.070,.032),ru*.62)*(.75+.5*id);if(m==3)alb=mix(vec3(.10,.105,.11),vec3(.11,.055,.03),.35*w3.r);met=.75*(1.-ru*.7);F0=.35;if(m==2){tl=(h31(id*91.7+3.)-.5)*.13;}if(m==3)F0=.16;ro=mix(.30,.62,ru)+.10*w4.g;
  }else if(m==4||m==8||m==7){ // 용머리: 두드려 만든 검은 쇠. 골은 그을음, 모서리는 닳아 번득인다
   vec4 q1=n3(vS*1.1),q2=n3(vS*3.7),q3=n3(vS*9.);float gr=n3(vec3(vS.x*.35,vS.y*2.6,vS.z*2.6)).r;
@@ -199,6 +217,7 @@ void main(){if(uRefPass>.5&&vW.y<-.05)discard;
  }else if(m==5){alb=mix(vec3(.02),vec3(.15,.155,.165),smoothstep(.35,.85,ao)*(.7+.3*w4.r));met=1.;F0=.45;ro=.20+.10*w4.g; // 이빨과 뿔: 벼린 쇠
  }else if(m==6){vec3 q=vec3(vS.x-.80,vS.y-1.215,abs(vS.z)-.475)/.185;vec3 ax=normalize(vec3(.62,-.02,.78));float d=dot(normalize(q),ax);vec3 tv=normalize(cross(ax,vec3(0,1,0)));float pu=smoothstep(.13,.09,length(vec2(dot(q,tv)*.8,dot(q,cross(ax,tv))*.33)))*step(0.,d);float ir=smoothstep(.2,.9,d);alb=mix(vec3(.07,.018,.005),vec3(.25,.080,.006),ir);alb=mix(alb,vec3(.004),pu);ro=.07;F0=.03;float lid=smoothstep(.55,-.25,normalize(q).y);alb*=mix(.25,1.,lid);em=vec3(1.,.22,.012)*pow(ir,3.)*(1.-pu)*(.35+.65*n3(q*2.1).g)*.115*uLamp*mix(.15,1.,lid);
  }else if(m==7){alb=vec3(.15,.016,.011)*(.6+.6*w4.r);ro=.22;
+ }else if(m==16){float ru=smoothstep(.42,.66,n3(vS*1.9).r*.6+w4.g*.4);alb=mix(vec3(.030,.030,.031),vec3(.075,.040,.022),ru*.7)*(.6+.8*n3(vS*5.).r);met=.8*(1.-ru*.8);F0=.22;ro=mix(.42,.72,ru);hgt=n3(vS*4.).r*.004*lod;if(!room){ao*=.62;ro=max(ro,.6);alb=mix(alb,vec3(.075,.058,.046)*(.5+w4.r),.55);met*=.5;} // 무쇠 총통과 띠쇠
  }else if(m==9){alb=vec3(.11,.085,.045);met=.8;F0=.4;ro=.38;
  }else if(m==10){alb=vec3(.16,.12,.075)*(.6+.8*step(.5,fract(vL.x*9.+vL.y*3.)));ro=.8;
  }else if(m==11){float fl=.8+.2*sin(uT*7.3+seed*40.)*sin(uT*4.1+seed*17.);alb=vec3(.01);vec2 q=vec2(vH.x>vH.z?vL.x/vH.x:vL.z/vH.z,vL.y/vH.y);float on=step(.38+.25*uVar.y,h11(seed*57.+uVar.y*31.));vec2 c=q-vec2((h11(seed*33.)-.5)*.9,-.38);float bx=smoothstep(1.,.62,abs(q.x))*smoothstep(1.,.70,abs(q.y));em=vec3(1.,.30,.055)*fl*uLamp*(.018+.40*exp(-dot(c,c)*2.6)+2.7*exp(-dot(c*vec2(1.5,.9),c*vec2(1.5,.9))*11.))*mix(.10,1.,on)*mix(.25,1.,bx);
@@ -210,7 +229,7 @@ void main(){if(uRefPass>.5&&vW.y<-.05)discard;
  if(hgt!=0.)N=bump(N,vW,hgt,(m==4||m==8||m==7)?1.5:1.);N=normalize(N+tl);
  {vec3 a_=dFdx(N),b_=dFdy(N);ro=sqrt(ro*ro+min(.20,.55*(dot(a_,a_)+dot(b_,b_))));}
  // 선체 위치에서 계산한 가림
- if(m==0||m==1||m==13||m==9){float un=smoothstep(2.4,1.7,vS.y)*smoothstep(.9,1.9,vS.y);if(m!=13)ao*=mix(1.,.38,un*step(vA.x,.5));ao*=mix(.55,1.,sat(vW.y*.4+.45));}
+ if(!room&&(m==0||m==1||m==13||m==9)){float un=smoothstep(2.4,1.7,vS.y)*smoothstep(.9,1.9,vS.y);if(m!=13)ao*=mix(1.,.38,un*step(vA.x,.5));ao*=mix(.55,1.,sat(vW.y*.4+.45));}
  float sh=shadow(vW+Ng*.03);vec3 sc=sunCol();float nl=sat(dot(N,uSun));vec3 amb=mix(fogAmb()*.40,mix(fogAmb(),sky(vec3(0,1,0)),.4)*1.25,N.y*.5+.5)+fogSun(N)*.55;
  float tr=exp(-uSigma*9.);vec3 c=alb*(1.-met)*(amb*ao*1.7+sc*nl*sh*.36*mix(.5,1.,tr));
  vec3 Ns=N;if(m==2)Ns=normalize(mix(N,normalize(Ng+tl),.72));else if(m==4)Ns=normalize(mix(N,Ng,.38));vec3 R=reflect(-V,Ns);float ry=R.y;R.y=max(R.y,-.1);vec3 H=normalize(V+uSun);float nv=clamp(dot(N,V),.001,1.),a=ro*ro,a2=a*a,nh=sat(dot(N,H)),dd=nh*nh*(a2-1.)+1.;vec3 f0=mix(vec3(F0),alb*3.+.15,met);bool irn=m==4||m==7||m==8;if(irn)f0*=.72;
@@ -220,6 +239,7 @@ void main(){if(uRefPass>.5&&vW.y<-.05)discard;
  if(m==2||m==3)er=mix(er,vec3(dot(er,vec3(.3,.5,.2)))*vec3(1.02,1.,.98),.55);if(m==2){float hb=exp(-pow((R.y-.16)/.13,2.));er=er*.80+vec3(.60,.57,.56)*hb*.36;}
  c+=er*Fe*ao*mix(1.,.45,ro)*(m==2?smoothstep(-.55,.45,ry):smoothstep(-.35,.15,ry))*(irn&&uT>25.6&&uT<32.?.55:1.);
  if(uHero>.5){vec3 l=uMouth-vW;float d2=dot(l,l);float fl=.85+.15*sin(uT*9.)*sin(uT*5.3);vec3 la=(m==4||m==5||m==7||m==8)?f0*.7:alb;c+=la*vec3(1.,.32,.07)*uLamp*fl*1.15*(.25+.75*sat(dot(N,normalize(l))))/(.22+d2*2.2)*smoothstep(9.,2.,d2);}
+ if(room)c*=.10;if(room&&uHero<.5){c+=(alb*(1.-met*.5)+(met>.0?.012:0.))*lampIn(vS,N)*(m==16?1.1:3.3)*mix(.35,1.,vA.z);if(m==16)c+=vec3(1.,.36,.09)*.030*pow(1.-nv,3.)*uLamp;}
  c+=em;
  if(uRefPass>.5){float f=1.-exp(-uSigma*D*.9);vec3 dr=normalize(vW-uCam);c=mix(c,fogAmb()+fogSun(vec3(dr.x,max(dr.y,0.),dr.z)),f);}
  o=vec4(c,1.);}`};
