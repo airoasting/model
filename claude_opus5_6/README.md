@@ -4,6 +4,7 @@
 
 - `Opus-5.6-Geobukseon.mp4`: 완성본. 1920x1080, 초당 24장, 53.6초. 저장소에는 올라가지 않는다(`.gitignore`).
 - `index.html`: 소개 페이지. 영상은 [유튜브](https://youtu.be/4P3-j0dKHCU)로 재생하고, 파일을 직접 열면 같은 폴더의 mp4를 쓴다.
+- `banryeo/`: 고치라고 한 열세 가지를 코미디로 옮긴 1분 55초짜리 영상. 소개 페이지에는 "제작 비하인드"라는 제목으로 [유튜브](https://youtu.be/LdVRgGHs58o)를 넣었다. 대본은 `banryeo/대본.md`다.
 - `youtube/`: 유튜브 제목, 설명, 썸네일과 편집용 원본.
 - `Opus-5.6-Geobukseon-thumbnail.jpg`: 대표 화면.
 - `mv/`: 만드는 데 쓴 것 전부.

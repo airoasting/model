@@ -44,6 +44,11 @@ h2 { margin: 80px 0 8px; font-size: 1.6rem; letter-spacing: -.02em; } .sub { mar
     <h1>거북선</h1>
     <p class="lead">해가 뜰 듯 말 듯한 새벽, 해무 속에서 북소리가 먼저 다가옵니다. 바다의 물결과 노에서 떨어지는 물방울, 검은 쇠로 두드린 용머리까지 <strong>Claude Opus 5.6이 코드로 그렸습니다.</strong> 음악은 힉스필드에서 만든 곡을 장면에 맞춰 이었습니다.</p>
     <p class="lead">거북선이 처음 싸움에 나선 1592년 사천해전으로 가는 길입니다. 마지막 장면에는 이순신의 전선 23척과 원균의 3척을 합친 26척이 함께 갑니다.</p>
+    <section aria-labelledby="making">
+      <h2 id="making">제작 비하인드: 거북선이 마침내 포효하는 날</h2>
+      <p class="sub">이 뮤직비디오를 만들며 사람이 고치라고 한 것은 열세 가지였습니다. 머리 색과 조명, 음악, 역사까지 지적받은 과정을 1분 55초짜리 코미디로 옮겼습니다.</p>
+      <div class="frame" id="frame2"><iframe src="https://www.youtube.com/embed/LdVRgGHs58o?playsinline=1&rel=0" title="거북선이 마침내 포효하는 날, 열세 번의 수정" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </section>
     <h2>Opus 5.5와 비교한 벤치마크</h2>
     <p class="sub"><time datetime="2026-12-21">2026년 12월 21일</time> 출시. API 가격은 100만 토큰당 입력 4달러, 출력 20달러로 Opus 5.5와 같습니다.</p>
     <div id="bench"></div>
@@ -60,6 +65,7 @@ h2 { margin: 80px 0 8px; font-size: 1.6rem; letter-spacing: -.02em; } .sub { mar
   if (location.protocol === 'file:') {
     // 파일을 직접 열면 유튜브 재생기가 막히므로 같은 폴더의 mp4를 쓴다
     document.getElementById('frame').innerHTML = '<video id="v" src="Opus-5.6-Geobukseon.mp4" poster="Opus-5.6-Geobukseon-thumbnail.jpg" controls playsinline preload="metadata"></video>';
+    document.getElementById('frame2').innerHTML = '<video src="banryeo/youtube/반려_1080p.mp4" poster="banryeo/youtube/반려_썸네일.jpg" controls playsinline preload="metadata"></video>';
     const v = document.getElementById('v');
     bs.forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t; v.play(); });
     v.ontimeupdate = () => mark(v.currentTime);
